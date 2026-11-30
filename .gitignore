@@ -1,0 +1,24 @@
+# secrets
+.env
+
+# environments / build
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+# full raw incident data is NOT committed or submitted
+data/raw/
+data/clean/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

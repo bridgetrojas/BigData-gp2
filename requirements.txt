@@ -1,0 +1,8 @@
+# PySpark does not support Python 3.14 yet: use Python 3.12 or 3.13 and Java 17 or 21.
+pyspark>=3.5
+pandas>=2.0,<3
+pyarrow>=14
+requests>=2.31
+streamlit>=1.40
+python-dotenv>=1.0
+google-genai>=1.0
