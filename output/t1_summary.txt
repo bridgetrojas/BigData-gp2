@@ -1,0 +1,24 @@
+=== Task 1 cleaning log - San Francisco (SFPD Incident Reports, wg3w-h783) ===
+Requested window: 2022-01-01 to 2024-12-31
+
+Step                                                       Rows
+0.  raw rows ingested                                   374,147
+1a. drop exact duplicates (row_id)                      374,147  (removed 0)
+1b. drop duplicate offences (incident_no + code)        352,301  (removed 21,846)
+2.  drop rows with no date (or outside 2022-2024)       352,301  (removed 0)
+3.  drop rows with no neighbourhood                     330,569  (removed 21,732)
+4.  drop rows with invalid coordinates                  330,569  (removed 0)
+5.  drop rows outside San Francisco                     330,569  (removed 0)
+
+Rows kept: 330,569 of 374,147 (88.4%)
+Number of neighbourhoods: 41
+Date range of clean data: 2022-01-01 00:00 to 2024-12-31 23:59
+neighbourhood_month rows: 1,476 (41 neighbourhoods x 36 months)
+
+Incidents by crime category:
+  Other        121,567
+  Persons       35,191
+  Property     173,811
+
+Demographic fields: none ingested (SF publishes none; explicit column list used).
+City boundary used: lat 37.7..37.84, lon -122.52..-122.35

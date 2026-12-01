@@ -1,0 +1,51 @@
+incident_category,crime_category,count
+Other Miscellaneous,Other,22337
+Non-Criminal,Other,12877
+Drug Offense,Other,11313
+Recovered Vehicle,Other,10893
+Warrant,Other,10103
+Lost Property,Other,8242
+Missing Person,Other,7623
+Suspicious Occ,Other,7505
+Disorderly Conduct,Other,6673
+Miscellaneous Investigation,Other,5220
+Other,Other,3356
+Weapons Offense,Other,2766
+Other Offenses,Other,2579
+Traffic Violation Arrest,Other,2500
+Weapons Carrying Etc,Other,1927
+Case Closure,Other,1236
+Courtesy Report,Other,1209
+Traffic Collision,Other,1008
+Fire Report,Other,600
+Unknown,Other,500
+Vehicle Impounded,Other,313
+Prostitution,Other,176
+Suicide,Other,173
+Vehicle Misplaced,Other,170
+Drug Violation,Other,108
+Liquor Laws,Other,90
+Suspicious,Other,35
+Gambling,Other,20
+Civil Sidewalks,Other,10
+Weapons Offence,Other,5
+Assault,Persons,22946
+Robbery,Persons,7272
+Offences Against The Family And Children,Persons,4361
+Sex Offense,Persons,416
+Rape,Persons,98
+Homicide,Persons,80
+"Human Trafficking (A), Commercial Sex Acts",Persons,12
+"Human Trafficking, Commercial Sex Acts",Persons,4
+"Human Trafficking (B), Involuntary Servitude",Persons,2
+Larceny Theft,Property,92339
+Malicious Mischief,Property,23905
+Motor Vehicle Theft,Property,22976
+Burglary,Property,18094
+Fraud,Property,11462
+Stolen Property,Property,1576
+Vandalism,Property,1039
+Forgery And Counterfeiting,Property,1013
+Arson,Property,996
+Embezzlement,Property,388
+Motor Vehicle Theft?,Property,23
