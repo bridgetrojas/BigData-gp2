@@ -27,7 +27,7 @@ import pandas as pd
 from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 
-from categories import CATEGORY_MAP, DEFAULT_CATEGORY
+from tasks.t1_categories import CATEGORY_MAP, DEFAULT_CATEGORY
 
 RAW_DIR = "data/raw"   #read the folder
 OUT_DIR = Path("output")
