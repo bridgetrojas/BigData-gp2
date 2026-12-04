@@ -42,12 +42,12 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 # Model names used across the project. The main model is fixed by the assignment;
 # the others can be changed with environment variables without editing code.
 MAIN_MODEL = config.MAIN_MODEL                                     # openai/gpt-oss-120b
-GEMINI_MODEL = config.get("GEMINI_MODEL") or "gemini-2.5-flash"     # Task 3 second model
+GEMINI_MODEL = config.get("GEMINI_MODEL") or "gemini-3.5-flash"     # Task 3 second model (2.5 is closed to new keys)
 OLLAMA_MODEL = config.get("OLLAMA_MODEL") or "llama3.2"             # Task 3 alternative
-OPENROUTER_MODEL = config.get("OPENROUTER_MODEL") or "openai/gpt-oss-120b:free"  # backup only
+OPENROUTER_MODEL = config.get("OPENROUTER_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b:free"  # backup only (gpt-oss-120b:free was withdrawn)
 
 RETRIES = 3            # attempts per provider when the service answers with an error
-RETRY_WAIT = 5.0       # seconds, doubled after each failed attempt (rate limits are per minute)
+RETRY_WAIT = 20.0      # seconds, doubled after each failed attempt: 20 + 40 s covers a per-minute rate limit
 
 # Filled in by every chat() call: which provider/model answered and whether it came from cache.
 LAST_CALL = {}

@@ -62,7 +62,8 @@ Copy `city_temperature.csv` from the course dataset zip into `data/`.
 | `SOCRATA_APP_TOKEN` | Task 1 | data.sf.gov, Developer Settings |
 | `GROQ_API_KEY` | Tasks 2, 3, 5, 8 | console.groq.com |
 | `GEMINI_API_KEY` | Task 3 (second model) | Google AI Studio |
-| `GEMINI_MODEL`, `OLLAMA_MODEL` | optional: Task 3 second model name (defaults `gemini-2.5-flash`, `llama3.2`) | - |
+| `GEMINI_MODEL`, `OLLAMA_MODEL` | optional: Task 3 second model name (defaults `gemini-3.5-flash`, `llama3.2`) | - |
+| `OPENROUTER_MODEL` | optional: free backup model used when Groq fails (default `nvidia/nemotron-3-ultra-550b-a55b:free`) | - |
 | `OPENROUTER_API_KEY` | backup only | openrouter.ai |
 | `SERPAPI_KEY` | Task 4 backup | serpapi.com |
 
