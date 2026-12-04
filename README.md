@@ -62,6 +62,7 @@ Copy `city_temperature.csv` from the course dataset zip into `data/`.
 | `SOCRATA_APP_TOKEN` | Task 1 | data.sf.gov, Developer Settings |
 | `GROQ_API_KEY` | Tasks 2, 3, 5, 8 | console.groq.com |
 | `GEMINI_API_KEY` | Task 3 (second model) | Google AI Studio |
+| `GEMINI_MODEL`, `OLLAMA_MODEL` | optional: Task 3 second model name (defaults `gemini-2.5-flash`, `llama3.2`) | - |
 | `OPENROUTER_API_KEY` | backup only | openrouter.ai |
 | `SERPAPI_KEY` | Task 4 backup | serpapi.com |
 
@@ -74,8 +75,8 @@ Run everything from the repo root. Each owner fills in their rows.
 | Task 1 ingest | `python -m tasks.t1_ingest` | `data/raw/*.parquet` (not submitted) |
 | Task 1 clean | `python -m tasks.t1_clean` | `output/neighbourhood_month.parquet`, `output/t1_summary.txt` |
 | Task 6 | `python -m tasks.t6_best_month` | `output/t6_best_months.csv` |
-| Task 2 | `python -m tasks.t2_outlook` | _TODO (Andrew)_ |
-| Task 3 | `python -m tasks.t3_llm_check` | _TODO (Andrew)_ |
+| Task 2 | `python -m tasks.t2_outlook` (July and December; `--months 3 7` for others) | `output/t2_outlook_<month>.csv`, `output/t2_summary_<month>.md` |
+| Task 3 | `python -m tasks.t3_llm_check` (second model Gemini; `--second ollama` for a local model) | `output/t3_llm_answers.json`, `output/t3_comparison.csv`, `output/t3_metrics.txt` |
 | Task 4 | `python -m tasks.t4_hotels` | _TODO (Akshay)_ |
 | Task 8 | `python -m tasks.t8_places` | _TODO (Akshay)_ |
 | Task 5 (command line) | `python -m tasks.t5_assistant` | chat in the terminal (optional; the web app is the demo) |
