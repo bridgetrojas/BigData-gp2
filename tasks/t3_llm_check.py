@@ -239,6 +239,9 @@ def _metrics_text(runs, real, retrieved):
                   f"  invented ({len(m['invented'])}): {', '.join(m['invented']) or 'none'}"]
         if run["record"].get("backup_used"):
             lines.append("  note: Groq was unavailable; answered by the OpenRouter backup")
+        if run["record"].get("long_answer_retry"):
+            lines.append("  note: first reply was cut off while reasoning; asked again with a "
+                         "larger length limit and low reasoning effort")
     return "\n".join(lines) + "\n"
 
 
@@ -264,6 +267,8 @@ def run_all(second="gemini", table=None, write=True):
             record["mode"] = mode
             record["backup_used"] = any(a.get("answered_by", {}).get("backup_used")
                                         for a in record["attempts"])
+            record["long_answer_retry"] = any(a.get("answered_by", {}).get("long_answer_retry")
+                                              for a in record["attempts"])
             run = {"record": record}
             if "answer" in record:
                 run["metrics"], run["matched"] = compare(real, record["answer"])

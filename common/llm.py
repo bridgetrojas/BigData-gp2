@@ -22,6 +22,11 @@ Temperature is always 0, so the same request gives the same answer (ground rules
 If Groq fails after its retries and an OPENROUTER_API_KEY is set, the same request goes to the
 OpenRouter backup with the same model. LAST_CALL records which provider actually answered, so
 the report and the app can say when the backup was used.
+
+Reasoning models (gpt-oss-120b) think before they answer, and the thinking counts towards the
+reply's length limit. On a long task the limit can run out before any answer is written: the
+reply comes back with finish_reason "length" and no content. When that happens we ask once more
+with a larger limit and less thinking (LONG_ANSWER below), and LAST_CALL records it.
 """
 import json
 import re
@@ -49,6 +54,13 @@ OPENROUTER_MODEL = config.get("OPENROUTER_MODEL") or "nvidia/nemotron-3-ultra-55
 RETRIES = 3            # attempts per provider when the service answers with an error
 RETRY_WAIT = 20.0      # seconds, doubled after each failed attempt: 20 + 40 s covers a per-minute rate limit
 
+# Used only to repeat a request whose reply was cut off before any answer was written.
+LONG_ANSWER = {
+    "groq": {"max_completion_tokens": 16384, "reasoning_effort": "low"},
+    "openrouter": {"max_tokens": 16384},
+    "ollama": {"max_tokens": 16384},
+}
+
 # Filled in by every chat() call: which provider/model answered and whether it came from cache.
 LAST_CALL = {}
 
@@ -57,14 +69,22 @@ class LLMError(RuntimeError):
     """The LLM could not be reached, or its reply could not be read."""
 
 
+class CutOffReply(LLMError):
+    """The reply hit its length limit before any answer text was written."""
+
+
 # ---------------------------------------------------------------------------- request bodies
 
-def _openai_body(model, system, user):
+def _openai_body(model, system, user, extra=None):
     # The standard chat request: a system message with the rules, a user message with the
     # question and any data. temperature=0 so the same request gives the same answer.
-    return {"model": model, "temperature": 0,
+    # `extra` (LONG_ANSWER) is only added when a reply was cut off; normal requests are unchanged,
+    # so their cached answers stay valid.
+    body = {"model": model, "temperature": 0,
             "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": user}]}
+    body.update(extra or {})
+    return body
 
 
 def _openai_text(data):
@@ -93,7 +113,7 @@ def _gemini_text(data):
 
 # ---------------------------------------------------------------------------- one provider
 
-def _call_once(provider, model, system, user, max_age_hours):
+def _call_once(provider, model, system, user, max_age_hours, long_answer=False):
     """One cached POST to one provider. Returns (text, meta)."""
     if provider == "gemini":
         key = config.get("GEMINI_API_KEY")
@@ -114,20 +134,28 @@ def _call_once(provider, model, system, user, max_age_hours):
         if not key:
             raise LLMError(f"{key_name} is not set (see .env.example)")
         headers["Authorization"] = f"Bearer {key}"
-    data, meta = cache.cached_post(url, json_body=_openai_body(model, system, user),
+    extra = LONG_ANSWER.get(provider) if long_answer else None
+    data, meta = cache.cached_post(url, json_body=_openai_body(model, system, user, extra),
                                    headers=headers, max_age_hours=max_age_hours,
                                    service=provider, timeout=180)
     if isinstance(data, dict) and data.get("error"):
         raise LLMError(f"{provider} error: {str(data['error'])[:300]}")
-    return _openai_text(data), meta
+    text = _openai_text(data)
+    if not text.strip():
+        finish = (data.get("choices") or [{}])[0].get("finish_reason")
+        if finish == "length":
+            raise CutOffReply(f"{provider} reply was cut off (finish_reason=length) before any "
+                              f"answer; it used {data.get('usage', {}).get('completion_tokens')} tokens")
+        raise LLMError(f"{provider} returned an empty reply (finish_reason={finish})")
+    return text, meta
 
 
-def _call_with_retries(provider, model, system, user, max_age_hours):
+def _call_with_retries(provider, model, system, user, max_age_hours, long_answer=False):
     """Retry a failing provider a few times, waiting longer each time (free-tier rate limits)."""
     wait, last_error = RETRY_WAIT, None
     for attempt in range(1, RETRIES + 1):
         try:
-            return _call_once(provider, model, system, user, max_age_hours)
+            return _call_once(provider, model, system, user, max_age_hours, long_answer)
         except cache.ServiceUnavailable as exc:   # HTTP error or no answer, and nothing cached
             last_error = exc
             if attempt < RETRIES:
@@ -144,19 +172,33 @@ def chat(provider, model, system, user, max_age_hours=None):
     max_age_hours follows common.cache: None reuses a saved reply whenever one exists,
     0 always asks the provider again.
     """
+    long_answer = False
     try:
-        text, meta = _call_with_retries(provider, model, system, user, max_age_hours)
+        try:
+            text, meta = _call_with_retries(provider, model, system, user, max_age_hours)
+        except CutOffReply:
+            # Ran out of length while thinking: ask again with room for the answer.
+            long_answer = True
+            text, meta = _call_with_retries(provider, model, system, user, max_age_hours,
+                                            long_answer=True)
         used_provider, used_model = provider, model
     except LLMError:
         # Ground rules: if Groq is unavailable, use a free OpenRouter model as a backup and say so.
         if provider != "groq" or not config.has("OPENROUTER_API_KEY"):
             raise
         used_provider, used_model = "openrouter", OPENROUTER_MODEL
-        text, meta = _call_with_retries(used_provider, used_model, system, user, max_age_hours)
+        try:
+            text, meta = _call_with_retries(used_provider, used_model, system, user,
+                                            max_age_hours, long_answer=long_answer)
+        except CutOffReply:
+            long_answer = True
+            text, meta = _call_with_retries(used_provider, used_model, system, user,
+                                            max_age_hours, long_answer=True)
 
     LAST_CALL.clear()
     LAST_CALL.update({"provider": used_provider, "model": used_model,
                       "backup_used": used_provider != provider,
+                      "long_answer_retry": long_answer,
                       "source": meta.get("source"), "retrieved_at": meta.get("retrieved_at")})
     return _strip_reasoning(text)
 
