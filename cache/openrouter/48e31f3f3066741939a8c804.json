@@ -1,0 +1,76 @@
+{
+ "retrieved_at": "2026-12-04T20:00:19+00:00",
+ "service": "openrouter",
+ "method": "POST",
+ "url": "https://openrouter.ai/api/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short, traveler-friendly summaries of police incident data for San Francisco.\nRules:\n- Use ONLY numbers that appear in the CSV rows you are given. Do not add, subtract, average or\n  otherwise calculate new numbers, and do not use numbers from your own knowledge.\n- You may round a number from the rows, or write a ratio such as 1.25 as \"25% higher\".\n- Talk about \"reported incidents\", never about \"dangerous\", \"unsafe\" or \"safe\" neighbourhoods.\n  Reported incidents are not the same as risk to a visitor; say this once, briefly.\n- Do not describe the people who live in any neighbourhood.\n- Write 120 to 180 words of Markdown: one short paragraph, then three short bullet groups\n  (most reported incidents, largest seasonal rise, fewest reported incidents). No tables."
+   },
+   {
+    "role": "user",
+    "content": "Month: July. Data: SFPD incident reports, 2022-2024, averaged over the three years.\n\nColumns: list = which list the row belongs to (most, rise, fewest); avg_incidents = average reported incidents in this month; share_pct = percent of the city's reported incidents this month; seasonal_ratio = this month's average divided by the neighbourhood's average month (above 1 means more incidents than usual); avg_persons / persons_pct and avg_property / property_pct = crimes against persons and against property; top_offence = most common offence type.\n\nRows (CSV):\nlist,rank,neighbourhood,avg_incidents,share_pct,seasonal_ratio,avg_persons,persons_pct,avg_property,property_pct,top_offence\nmost,1,Tenderloin,1192.0,11.9,1.15,160.7,13.5,307.7,25.8,Drug Offense\nmost,2,Mission,1005.7,10.1,1.04,143.0,14.2,471.7,46.9,Larceny Theft\nmost,3,South of Market,945.0,9.4,1.06,110.3,11.7,348.7,36.9,Larceny Theft\nmost,4,Bayview Hunters Point,683.7,6.8,1.11,82.0,12.0,308.7,45.1,Motor Vehicle Theft\nmost,5,Financial District/South Beach,610.3,6.1,1.1,67.0,11.0,376.0,61.6,Larceny Theft\nrise,1,Haight Ashbury,153.0,1.5,1.19,11.7,7.6,103.7,67.8,Larceny Theft\nrise,2,Marina,300.3,3.0,1.19,17.3,5.8,209.3,69.7,Larceny Theft\nrise,3,Hayes Valley,299.7,3.0,1.18,26.3,8.8,204.0,68.1,Larceny Theft\nrise,4,Noe Valley,139.3,1.4,1.17,6.0,4.3,104.3,74.9,Larceny Theft\nrise,5,Presidio Heights,73.7,0.7,1.16,2.7,3.6,53.3,72.4,Larceny Theft\nfewest,1,Presidio,7.0,0.1,1.0,0.0,0.0,5.7,81.0,Larceny Theft\nfewest,2,Lincoln Park,13.7,0.1,0.89,0.0,0.0,12.0,87.8,Larceny Theft\nfewest,3,Seacliff,14.3,0.1,1.16,0.7,4.7,9.0,62.8,Larceny Theft\nfewest,4,McLaren Park,19.3,0.2,1.41,2.0,10.3,7.7,39.7,Motor Vehicle Theft\nfewest,5,Treasure Island,39.0,0.4,1.15,7.7,19.7,16.0,41.0,Assault\n\nWrite the summary now."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "gen-1796414393-twe1RLqueDlcKAMgNfUB",
+  "object": "chat.completion",
+  "created": 1796414393,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "July incident reports are concentrated in a handful of neighbourhoods. Reported incidents reflect police records, not visitor risk.\n\n- **Most reported incidents:** Tenderloin (1,192), Mission (1,006), South of Market (945), Bayview Hunters Point (684), Financial District/South Beach (610). Tenderloin accounts for 11.9% of citywide reports; its top offence is Drug Offense, while Larceny Theft leads the other four.\n\n- **Largest seasonal rise:** Haight Ashbury and Marina both run 19% above their monthly averages (ratio 1.19), followed by Hayes Valley (18%), Noe Valley (17%), and Presidio Heights (16%). Larceny Theft is the top offence in each.\n\n- **Fewest reported incidents:** Presidio (7), Lincoln Park (14), Seacliff (14), McLaren Park (19), Treasure Island (39). Presidio and Lincoln Park each represent about 0.1% of citywide reports.",
+     "refusal": null,
+     "reasoning": "The user wants a summary of police incident data for San Francisco in July, based on the provided CSV rows. I need to follow the rules:\n\n1. Use ONLY numbers from the CSV rows\n2. Talk about \"reported incidents\" not \"dangerous/unsafe/safe\"\n3. Reported incidents \u2260 risk to visitor (say once briefly)\n4. 120-180 words of Markdown: one short paragraph, then three short bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents)\n5. No tables\n\nLet me analyze the data:\n\n**Most reported incidents (top 5):**\n1. Tenderloin: 1192.0 avg incidents, 11.9% share, seasonal ratio 1.15, top offence Drug Offense\n2. Mission: 1005.7, 10.1%, 1.04, Larceny Theft\n3. South of Market: 945.0, 9.4%, 1.06, Larceny Theft\n4. Bayview Hunters Point: 683.7, 6.8%, 1.11, Motor Vehicle Theft\n5. Financial District/South Beach: 610.3, 6.1%, 1.1, Larceny Theft\n\n**Largest seasonal rise (top 5 by seasonal_ratio):**\n1. Haight Ashbury: 153.0, 1.5%, 1.19, Larceny Theft\n2. Marina: 300.3, 3.0%, 1.19, Larceny Theft\n3. Hayes Valley: 299.7, 3.0%, 1.18, Larceny Theft\n4. Noe Valley: 139.3, 1.4%, 1.17, Larceny Theft\n5. Presidio Heights: 73.7, 0.7%, 1.16, Larceny Theft\n\n**Fewest reported incidents (bottom 5):**\n1. Presidio: 7.0, 0.1%, 1.0, Larceny Theft\n2. Lincoln Park: 13.7, 0.1%, 0.89, Larceny Theft\n3. Seacliff: 14.3, 0.1%, 1.16, Larceny Theft\n4. McLaren Park: 19.3, 0.2%, 1.41, Motor Vehicle Theft\n5. Treasure Island: 39.0, 0.4%, 1.15, Assault\n\nNow I need to write 120-180 words. Let me draft:\n\nParagraph: July sees elevated incident reports in several neighbourhoods. Reported incidents reflect police records, not visitor risk.\n\nBullets:\n- Most reported incidents: Tenderloin (1,192), Mission (1,006), South of Market (945), Bayview Hunters Point (684), Financial District/South Beach (610). Tenderloin leads with 11.9% of citywide reports; Drug Offense is top there, Larceny Theft elsewhere.\n- Largest seasonal rise: Haight Ashbury and Marina both 19% above their monthly averages (ratio 1.19), followed by Hayes Valley (18%), Noe Valley (17%), Presidio Heights (16%). Larceny Theft dominates.\n- Fewest reported incidents: Presidio (7), Lincoln Park (14), Seacliff (14), McLaren Park (19), Treasure Island (39). Presidio and Lincoln Park each under 0.2% of citywide reports.\n\nLet me count words... This looks like it might be around 130-150 words. Good.\n\nI need to make sure I only use numbers from the CSV. Let me verify:\n- Tenderloin 1192.0 \u2192 1,192 \u2713\n- Mission 1005.7 \u2192 1,006 (rounded) \u2713\n- South of Market 945.0 \u2192 945 \u2713\n- Bayview Hunters Point 683.7 \u2192 684 (rounded) \u2713\n- Financial District/South Beach 610.3 \u2192 610 \u2713\n- Tenderloin share 11.9% \u2713\n- Haight Ashbury ratio 1.19 \u2192 19% above \u2713\n- Marina ratio 1.19 \u2192 19% above \u2713\n- Hayes Valley ratio 1.18 \u2192 18% above \u2713\n- Noe Valley ratio 1.17 \u2192 17% above \u2713\n- Presidio Heights ratio 1.16 \u2192 16% above \u2713\n- Presidio 7.0 \u2713\n- Lincoln Park 13.7 \u2192 14 \u2713\n- Seacliff 14.3 \u2192 14 \u2713\n- McLaren Park 19.3 \u2192 19 \u2713\n- Treasure Island 39.0 \u2713\n- Presidio share 0.1% \u2713\n- Lincoln Park share 0.1% \u2713\n\nGood. Now write the final response.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user wants a summary of police incident data for San Francisco in July, based on the provided CSV rows. I need to follow the rules:\n\n1. Use ONLY numbers from the CSV rows\n2. Talk about \"reported incidents\" not \"dangerous/unsafe/safe\"\n3. Reported incidents \u2260 risk to visitor (say once briefly)\n4. 120-180 words of Markdown: one short paragraph, then three short bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents)\n5. No tables\n\nLet me analyze the data:\n\n**Most reported incidents (top 5):**\n1. Tenderloin: 1192.0 avg incidents, 11.9% share, seasonal ratio 1.15, top offence Drug Offense\n2. Mission: 1005.7, 10.1%, 1.04, Larceny Theft\n3. South of Market: 945.0, 9.4%, 1.06, Larceny Theft\n4. Bayview Hunters Point: 683.7, 6.8%, 1.11, Motor Vehicle Theft\n5. Financial District/South Beach: 610.3, 6.1%, 1.1, Larceny Theft\n\n**Largest seasonal rise (top 5 by seasonal_ratio):**\n1. Haight Ashbury: 153.0, 1.5%, 1.19, Larceny Theft\n2. Marina: 300.3, 3.0%, 1.19, Larceny Theft\n3. Hayes Valley: 299.7, 3.0%, 1.18, Larceny Theft\n4. Noe Valley: 139.3, 1.4%, 1.17, Larceny Theft\n5. Presidio Heights: 73.7, 0.7%, 1.16, Larceny Theft\n\n**Fewest reported incidents (bottom 5):**\n1. Presidio: 7.0, 0.1%, 1.0, Larceny Theft\n2. Lincoln Park: 13.7, 0.1%, 0.89, Larceny Theft\n3. Seacliff: 14.3, 0.1%, 1.16, Larceny Theft\n4. McLaren Park: 19.3, 0.2%, 1.41, Motor Vehicle Theft\n5. Treasure Island: 39.0, 0.4%, 1.15, Assault\n\nNow I need to write 120-180 words. Let me draft:\n\nParagraph: July sees elevated incident reports in several neighbourhoods. Reported incidents reflect police records, not visitor risk.\n\nBullets:\n- Most reported incidents: Tenderloin (1,192), Mission (1,006), South of Market (945), Bayview Hunters Point (684), Financial District/South Beach (610). Tenderloin leads with 11.9% of citywide reports; Drug Offense is top there, Larceny Theft elsewhere.\n- Largest seasonal rise: Haight Ashbury and Marina both 19% above their monthly averages (ratio 1.19), followed by Hayes Valley (18%), Noe Valley (17%), Presidio Heights (16%). Larceny Theft dominates.\n- Fewest reported incidents: Presidio (7), Lincoln Park (14), Seacliff (14), McLaren Park (19), Treasure Island (39). Presidio and Lincoln Park each under 0.2% of citywide reports.\n\nLet me count words... This looks like it might be around 130-150 words. Good.\n\nI need to make sure I only use numbers from the CSV. Let me verify:\n- Tenderloin 1192.0 \u2192 1,192 \u2713\n- Mission 1005.7 \u2192 1,006 (rounded) \u2713\n- South of Market 945.0 \u2192 945 \u2713\n- Bayview Hunters Point 683.7 \u2192 684 (rounded) \u2713\n- Financial District/South Beach 610.3 \u2192 610 \u2713\n- Tenderloin share 11.9% \u2713\n- Haight Ashbury ratio 1.19 \u2192 19% above \u2713\n- Marina ratio 1.19 \u2192 19% above \u2713\n- Hayes Valley ratio 1.18 \u2192 18% above \u2713\n- Noe Valley ratio 1.17 \u2192 17% above \u2713\n- Presidio Heights ratio 1.16 \u2192 16% above \u2713\n- Presidio 7.0 \u2713\n- Lincoln Park 13.7 \u2192 14 \u2713\n- Seacliff 14.3 \u2192 14 \u2713\n- McLaren Park 19.3 \u2192 19 \u2713\n- Treasure Island 39.0 \u2713\n- Presidio share 0.1% \u2713\n- Lincoln Park share 0.1% \u2713\n\nGood. Now write the final response.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1097,
+   "completion_tokens": 1437,
+   "total_tokens": 2534,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1199,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

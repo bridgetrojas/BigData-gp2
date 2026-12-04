@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-04T20:13:56+00:00",
+ "service": "gemini",
+ "method": "POST",
+ "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+ "params": {},
+ "request_body": {
+  "systemInstruction": {
+   "parts": [
+    {
+     "text": "You are helping evaluate what language models know about reported police incidents in San Francisco.\nAnswer with JSON only: no explanation, no Markdown fences.\nThe JSON must be an object with one key, \"neighbourhoods\", holding a list with exactly one entry for\neach neighbourhood you are given, using the names exactly as written. Each entry has:\n  \"name\": the neighbourhood name, copied exactly\n  \"rating\": an integer from 1 (fewest reported incidents) to 5 (most reported incidents)\n  \"incidents_per_month\": your estimate of the average number of police incident reports per month\n                         in 2022-2024, as a number"
+    }
+   ]
+  },
+  "contents": [
+   {
+    "role": "user",
+    "parts": [
+     {
+      "text": "Here are San Francisco's 41 Analysis Neighborhoods with their average number of reported police\nincidents per month in 2022-2024, from the SFPD Incident Reports dataset (CSV):\nneighbourhood,avg_incidents_per_month\nBayview Hunters Point,618.1\nBernal Heights,218.1\nCastro/Upper Market,225.0\nChinatown,168.2\nExcelsior,175.9\nFinancial District/South Beach,556.9\nGlen Park,53.9\nGolden Gate Park,126.5\nHaight Ashbury,129.0\nHayes Valley,253.4\nInner Richmond,109.8\nInner Sunset,107.9\nJapantown,71.9\nLakeshore,139.6\nLincoln Park,15.4\nLone Mountain/USF,114.5\nMarina,251.6\nMcLaren Park,13.7\nMission,964.9\nMission Bay,167.9\nNob Hill,262.8\nNoe Valley,118.9\nNorth Beach,290.0\nOceanview/Merced/Ingleside,100.8\nOuter Mission,133.8\nOuter Richmond,182.6\nPacific Heights,163.2\nPortola,113.8\nPotrero Hill,146.0\nPresidio,7.0\nPresidio Heights,63.2\nRussian Hill,205.4\nSeacliff,12.3\nSouth of Market,887.7\nSunset/Parkside,281.0\nTenderloin,1032.7\nTreasure Island,34.1\nTwin Peaks,45.2\nVisitacion Valley,95.8\nWest of Twin Peaks,189.9\nWestern Addition,334.0\n\nUsing this data, rate each neighbourhood from 1 (fewest reported incidents) to 5 (most), and give\nits average number of reported incidents per month. Return the JSON object described in your\ninstructions."
+     }
+    ]
+   }
+  ],
+  "generationConfig": {
+   "temperature": 0
+  }
+ },
+ "status": 200,
+ "data": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"neighbourhoods\": [{\"name\": \"Bayview Hunters Point\", \"rating\": 5, \"incidents_per_month\": 618.1}, {\"name\": \"Bernal Heights\", \"rating\": 4, \"incidents_per_month\": 218.1}, {\"name\": \"Castro/Upper Market\", \"rating\": 4, \"incidents_per_month\": 225.0}, {\"name\": \"Chinatown\", \"rating\": 3, \"incidents_per_month\": 168.2}, {\"name\": \"Excelsior\", \"rating\": 3, \"incidents_per_month\": 175.9}, {\"name\": \"Financial District/South Beach\", \"rating\": 5, \"incidents_per_month\": 556.9}, {\"name\": \"Glen Park\", \"rating\": 1, \"incidents_per_month\": 53.9}, {\"name\": \"Golden Gate Park\", \"rating\": 3, \"incidents_per_month\": 126.5}, {\"name\": \"Haight Ashbury\", \"rating\": 3, \"incidents_per_month\": 129.0}, {\"name\": \"Hayes Valley\", \"rating\": 4, \"incidents_per_month\": 253.4}, {\"name\": \"Inner Richmond\", \"rating\": 2, \"incidents_per_month\": 109.8}, {\"name\": \"Inner Sunset\", \"rating\": 2, \"incidents_per_month\": 107.9}, {\"name\": \"Japantown\", \"rating\": 2, \"incidents_per_month\": 71.9}, {\"name\": \"Lakeshore\", \"rating\": 3, \"incidents_per_month\": 139.6}, {\"name\": \"Lincoln Park\", \"rating\": 1, \"incidents_per_month\": 15.4}, {\"name\": \"Lone Mountain/USF\", \"rating\": 2, \"incidents_per_month\": 114.5}, {\"name\": \"Marina\", \"rating\": 4, \"incidents_per_month\": 251.6}, {\"name\": \"McLaren Park\", \"rating\": 1, \"incidents_per_month\": 13.7}, {\"name\": \"Mission\", \"rating\": 5, \"incidents_per_month\": 964.9}, {\"name\": \"Mission Bay\", \"rating\": 3, \"incidents_per_month\": 167.9}, {\"name\": \"Nob Hill\", \"rating\": 4, \"incidents_per_month\": 262.8}, {\"name\": \"Noe Valley\", \"rating\": 2, \"incidents_per_month\": 118.9}, {\"name\": \"North Beach\", \"rating\": 5, \"incidents_per_month\": 290.0}, {\"name\": \"Oceanview/Merced/Ingleside\", \"rating\": 2, \"incidents_per_month\": 100.8}, {\"name\": \"Outer Mission\", \"rating\": 3, \"incidents_per_month\": 133.8}, {\"name\": \"Outer Richmond\", \"rating\": 4, \"incidents_per_month\": 182.6}, {\"name\": \"Pacific Heights\", \"rating\": 3, \"incidents_per_month\": 163.2}, {\"name\": \"Portola\", \"rating\": 2, \"incidents_per_month\": 113.8}, {\"name\": \"Potrero Hill\", \"rating\": 3, \"incidents_per_month\": 146.0}, {\"name\": \"Presidio\", \"rating\": 1, \"incidents_per_month\": 7.0}, {\"name\": \"Presidio Heights\", \"rating\": 1, \"incidents_per_month\": 63.2}, {\"name\": \"Russian Hill\", \"rating\": 4, \"incidents_per_month\": 205.4}, {\"name\": \"Seacliff\", \"rating\": 1, \"incidents_per_month\": 12.3}, {\"name\": \"South of Market\", \"rating\": 5, \"incidents_per_month\": 887.7}, {\"name\": \"Sunset/Parkside\", \"rating\": 5, \"incidents_per_month\": 281.0}, {\"name\": \"Tenderloin\", \"rating\": 5, \"incidents_per_month\": 1032.7}, {\"name\": \"Treasure Island\", \"rating\": 1, \"incidents_per_month\": 34.1}, {\"name\": \"Twin Peaks\", \"rating\": 1, \"incidents_per_month\": 45.2}, {\"name\": \"Visitacion Valley\", \"rating\": 2, \"incidents_per_month\": 95.8}, {\"name\": \"West of Twin Peaks\", \"rating\": 4, \"incidents_per_month\": 189.9}, {\"name\": \"Western Addition\", \"rating\": 5, \"incidents_per_month\": 334.0}]}",
+       "thoughtSignature": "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"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "usageMetadata": {
+   "promptTokenCount": 644,
+   "candidatesTokenCount": 1179,
+   "totalTokenCount": 3787,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 644
+    }
+   ],
+   "thoughtsTokenCount": 1964,
+   "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "3R4Ta82tMbKyqtsPrsW9yQg"
+ }
+}
