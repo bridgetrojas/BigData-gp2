@@ -18,7 +18,8 @@ year and month, 2022-2024):
   top_offence       the most common offence type in that month over the three years
 Then three lists of 5 neighbourhoods (15 rows; a neighbourhood can appear in two lists):
   most        the 5 with the most incidents in the month
-  rise        the 5 with the largest seasonal increase (highest seasonal_ratio)
+  rise        the 5 with the largest seasonal increase (highest seasonal_ratio), among
+              neighbourhoods averaging at least MIN_AVG_FOR_RISE incidents a month
   fewest      the 5 with the fewest incidents in the month
 
 Grounded explanation: the 15 rows go to the main LLM as CSV text in the user message, with the
@@ -38,6 +39,10 @@ from common.numcheck import check_numbers
 TABLE = config.OUTPUT_DIR / "neighbourhood_month.parquet"
 DATA_YEARS = (2022, 2023, 2024)
 LIST_SIZE = 5
+# The "rise" list only considers neighbourhoods averaging at least this many incidents a month
+# over all 36 months. Below that, a change of a few incidents gives a big ratio that is noise
+# (e.g. 14 -> 19 incidents reads as a 41% rise).
+MIN_AVG_FOR_RISE = 50
 MAX_TRIES = 3            # first try + 2 retries with feedback
 
 # Columns sent to the LLM (and saved to the CSV), in this order.
@@ -130,7 +135,8 @@ def outlook_table(table, month):
     for name, sort_col, ascending in (("most", "avg_incidents", False),
                                       ("rise", "seasonal_ratio", False),
                                       ("fewest", "avg_incidents", True)):
-        top = (stats.sort_values([sort_col, "neighbourhood"], ascending=[ascending, True])
+        pool = stats[stats["overall_avg"] >= MIN_AVG_FOR_RISE] if name == "rise" else stats
+        top = (pool.sort_values([sort_col, "neighbourhood"], ascending=[ascending, True])
                     .head(LIST_SIZE).copy())
         top.insert(0, "rank", range(1, LIST_SIZE + 1))
         top.insert(0, "list", name)
