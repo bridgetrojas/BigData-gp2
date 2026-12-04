@@ -1,0 +1,42 @@
+neighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel
+Financial District/South Beach,49,554.7,9,165.0,0.608,True
+Nob Hill,18,272.7,12,139.0,0.448,True
+North Beach,27,314.7,7,195.0,0.408,True
+Tenderloin,18,1044.3,13,135.0,0.397,True
+Chinatown,15,169.0,2,141.5,0.31,True
+South of Market,13,947.0,7,117.0,0.258,True
+Pacific Heights,7,160.7,1,195.0,0.251,True
+Marina,9,246.3,2,175.5,0.191,True
+Presidio,22,6.0,0,,0.53,False
+Treasure Island,15,39.0,0,,0.429,False
+Lincoln Park,8,21.7,0,,0.389,False
+McLaren Park,6,11.7,0,,0.381,False
+Golden Gate Park,20,129.3,0,,0.365,False
+Twin Peaks,6,37.0,0,,0.364,False
+Seacliff,1,10.3,0,,0.349,False
+Glen Park,7,69.3,0,,0.346,False
+Haight Ashbury,13,115.7,0,,0.342,False
+Potrero Hill,19,156.0,0,,0.339,False
+Presidio Heights,5,59.0,0,,0.338,False
+Inner Sunset,14,117.7,0,,0.337,False
+Oceanview/Merced/Ingleside,7,96.0,0,,0.328,False
+Russian Hill,27,231.7,0,,0.325,False
+Japantown,3,81.3,0,,0.304,False
+Noe Valley,6,109.0,0,,0.294,False
+Visitacion Valley,3,99.7,0,,0.287,False
+Mission Bay,13,164.7,0,,0.272,False
+Outer Richmond,16,195.7,0,,0.271,False
+Mission,31,973.0,0,,0.262,False
+Portola,1,102.0,0,,0.262,False
+Lone Mountain/USF,4,117.7,0,,0.256,False
+Lakeshore,11,166.0,0,,0.247,False
+West of Twin Peaks,14,221.7,0,,0.237,False
+Inner Richmond,3,121.3,0,,0.234,False
+Bernal Heights,14,224.7,0,,0.228,False
+Outer Mission,4,131.3,0,,0.225,False
+Bayview Hunters Point,24,613.3,0,,0.222,False
+Castro/Upper Market,16,242.3,0,,0.218,False
+Sunset/Parkside,15,289.0,0,,0.184,False
+Excelsior,6,198.3,0,,0.18,False
+Hayes Valley,10,235.0,0,,0.178,False
+Western Addition,6,348.0,0,,0.093,False

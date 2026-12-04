@@ -1,0 +1,123 @@
+near_hotel,name,cheapest_price,cheapest_site,distance_km,neighbourhood,retrieved_at
+The Mosser,Music City Hotel,97.0,Agoda.com,1.324,Nob Hill,2026-12-04T21:23:12+00:00
+The Mosser,Grant Plaza Hotel,100.0,Agoda.com,0.715,Financial District/South Beach,2026-12-04T21:19:18+00:00
+The Mosser,"Golden Gate Hotel, San Francisco",105.0,Agoda.com,0.68,Nob Hill,2026-12-04T21:22:19+00:00
+The Mosser,Pickwick Hotel San Francisco,109.0,Agoda.com,0.249,South of Market,2026-12-04T21:22:11+00:00
+The Mosser,Nob Hill Hotel,113.0,Agoda.com,1.123,Nob Hill,2026-12-04T21:21:35+00:00
+The Mosser,The Herbert Hotel,114.0,Vio.com,0.299,Tenderloin,2026-12-04T21:21:24+00:00
+The Mosser,"Bei San Francisco, Trademark Collection By Wyndham",119.0,Agoda.com,1.134,South of Market,2026-12-04T21:22:35+00:00
+The Mosser,Hotel Epik,122.0,Trip.com,1.243,Tenderloin,2026-12-04T21:21:28+00:00
+The Mosser,Tilden Hotel,124.0,Agoda.com,0.552,Tenderloin,2026-12-04T21:22:05+00:00
+The Mosser,Hotel Garrett,125.0,Booking.com,0.836,South of Market,2026-12-04T19:23:51+00:00
+The Mosser,Hotel Fiona,131.0,Agoda.com,0.849,South of Market,2026-12-04T21:19:25+00:00
+The Mosser,SoMa House,132.0,Agoda.com,0.791,South of Market,2026-12-04T21:19:57+00:00
+The Mosser,Hotel Mayflower,134.0,Vio.com,0.883,Nob Hill,2026-12-04T21:20:58+00:00
+The Mosser,Handlery Union Square Hotel,142.0,Agoda.com,0.412,Tenderloin,2026-12-04T21:18:57+00:00
+The Mosser,Chancellor Hotel on Union Square,146.0,Agoda.com,0.517,Nob Hill,2026-12-04T19:23:24+00:00
+The Mosser,Hotel Griffon,146.0,Agoda.com,1.432,Financial District/South Beach,2026-12-04T19:24:31+00:00
+The Mosser,Axiom Hotel,150.0,Vio.com,0.254,Tenderloin,2026-12-04T21:20:30+00:00
+The Mosser,Kensington Park Hotel,158.0,Booking.com,0.512,Nob Hill,2026-12-04T21:21:52+00:00
+The Mosser,Hilton San Francisco Financial District,162.0,Booking.com,1.15,Chinatown,2026-12-04T19:24:22+00:00
+The Mosser,Hotel Spero,169.0,Agoda.com,0.584,Tenderloin,2026-12-04T21:21:21+00:00
+The Mosser,"Hotel Adagio, Autograph Collection",171.0,Agoda.com,0.687,Tenderloin,2026-12-04T21:21:59+00:00
+The Mosser,"Staypineapple, An Elegant Hotel, Union Square",174.0,Vio.com,0.718,Tenderloin,2026-12-04T21:19:03+00:00
+The Mosser,Hotel Emblem San Francisco,177.0,Booking.com,0.618,Nob Hill,2026-12-04T19:24:38+00:00
+The Mosser,Hotel Triton Union Square San Francisco,178.0,Agoda.com,0.597,Financial District/South Beach,2026-12-04T21:21:55+00:00
+The Mosser,Parc 55 San Francisco - a Hilton Hotel,178.0,Booking.com,0.345,Tenderloin,2026-12-04T21:19:32+00:00
+The Mosser,Hotel Zelos San Francisco,185.0,Agoda.com,0.063,South of Market,2026-12-04T21:20:33+00:00
+The Mosser,YOTEL San Francisco,186.0,Booking.com,0.793,South of Market,2026-12-04T21:22:29+00:00
+The Mosser,Grand Hyatt San Francisco,189.0,Trip.com,0.497,Financial District/South Beach,2026-12-04T21:21:31+00:00
+The Mosser,Holiday Inn San Francisco-Golden Gateway by IHG,195.0,Booking.com,1.57,Nob Hill,2026-12-04T21:19:06+00:00
+The Mosser,Petite Auberge,198.0,Agoda.com,0.77,Nob Hill,2026-12-04T21:22:46+00:00
+The Mosser,Marines' Memorial Club & Hotel,201.0,Booking.com,0.633,Nob Hill,2026-12-04T21:20:08+00:00
+The Mosser,"Club Quarters Hotel Embarcadero, San Francisco",204.0,Trip.com,1.206,Chinatown,2026-12-04T19:24:26+00:00
+The Mosser,Hilton San Francisco Union Square,208.0,Booking.com,0.453,Tenderloin,2026-12-04T21:20:23+00:00
+The Mosser,"Timbri Hotel San Francisco, Curio Collection by Hilton",214.0,Booking.com,0.465,Tenderloin,2026-12-04T21:22:50+00:00
+The Mosser,White Swan Inn,220.0,Agoda.com,0.753,Nob Hill,2026-12-04T21:23:15+00:00
+The Mosser,Harbor Court Hotel,220.0,Trip.com,1.42,Financial District/South Beach,2026-12-04T21:20:50+00:00
+The Mosser,The Orchard Garden Hotel,224.0,Booking.com,0.645,Financial District/South Beach,2026-12-04T21:20:11+00:00
+The Mosser,Stanford Court San Francisco,228.0,Agoda.com,0.852,Nob Hill,2026-12-04T19:24:35+00:00
+The Mosser,Hotel Nikko San Francisco,231.0,Agoda.com,0.377,Tenderloin,2026-12-04T19:24:50+00:00
+The Mosser,Hotel Julian,231.0,Official Hotel,1.031,Nob Hill,2026-12-04T21:19:47+00:00
+The Mosser,Galleria Park Hotel,247.0,Booking.com,0.545,Financial District/South Beach,2026-12-04T21:19:50+00:00
+The Mosser,Hyatt Place San Francisco Downtown,252.0,Vio.com,1.314,Mission Bay,2026-12-04T21:20:54+00:00
+The Mosser,Beacon Grand A Union Square Hotel,252.0,Agoda.com,0.529,Financial District/South Beach,2026-12-04T19:23:37+00:00
+The Mosser,Hyatt Regency San Francisco,255.0,Trip.com,1.323,Financial District/South Beach,2026-12-04T21:19:53+00:00
+The Mosser,Hotel VIA,257.0,Agoda.com,1.376,Mission Bay,2026-12-04T21:19:12+00:00
+The Mosser,InterContinental Mark Hopkins San Francisco by IHG,267.0,IHG,0.863,Nob Hill,2026-12-04T19:23:45+00:00
+The Mosser,InterContinental San Francisco by IHG,286.0,IHG,0.337,South of Market,2026-12-04T21:20:26+00:00
+The Mosser,San Francisco Marriott Marquis,300.0,Booking.com,0.11,Financial District/South Beach,2026-12-04T21:20:43+00:00
+The Mosser,The Westin St. Francis San Francisco on Union Square,302.0,Westin.com,0.45,Tenderloin,2026-12-04T21:20:04+00:00
+The Mosser,LUMA Hotel San Francisco,305.0,Vio.com,1.725,Mission Bay,2026-12-04T19:24:15+00:00
+The Mosser,The Marker Union Square San Francisco,311.0,Agoda.com,0.607,Tenderloin,2026-12-04T19:23:42+00:00
+The Mosser,San Francisco Proper Hotel,312.0,Booking.com,0.803,Tenderloin,2026-12-04T21:22:53+00:00
+The Mosser,Fairmont San Francisco,325.0,Trip.com,0.959,Nob Hill,2026-12-04T19:23:33+00:00
+The Mosser,"Palace Hotel, A Luxury Collection Hotel, San Francisco",419.0,Booking.com,0.487,Financial District/South Beach,2026-12-04T19:24:47+00:00
+The Mosser,1 Hotel San Francisco,1004.0,Booking.com,1.437,Financial District/South Beach,2026-12-04T21:22:15+00:00
+The Mosser,The Hotel Majestic,,,1.798,Pacific Heights,2026-12-04T21:20:19+00:00
+The Mosser,"The Jay, Autograph Collection",,,1.139,Chinatown,2026-12-04T21:21:13+00:00
+The Mosser,The Grant Hotel,,,0.677,Nob Hill,2026-12-04T21:21:43+00:00
+The Mosser,Club Wyndham Canterbury,,,0.787,Nob Hill,2026-12-04T21:22:43+00:00
+The Mosser,The Orchard Hotel,,,0.629,Financial District/South Beach,2026-12-04T21:23:05+00:00
+The Mosser,Phoenix Hotel,,,1.13,Tenderloin,2026-12-04T21:23:23+00:00
+Music City Hotel,The Mosser,77.0,Agoda.com,1.324,South of Market,2026-12-04T21:19:43+00:00
+Music City Hotel,Grant Plaza Hotel,100.0,Agoda.com,1.242,Financial District/South Beach,2026-12-04T21:19:18+00:00
+Music City Hotel,"Golden Gate Hotel, San Francisco",105.0,Agoda.com,0.849,Nob Hill,2026-12-04T21:22:19+00:00
+Music City Hotel,Pickwick Hotel San Francisco,109.0,Agoda.com,1.292,South of Market,2026-12-04T21:22:11+00:00
+Music City Hotel,Nob Hill Hotel,113.0,Agoda.com,0.216,Nob Hill,2026-12-04T21:21:35+00:00
+Music City Hotel,The Herbert Hotel,114.0,Vio.com,1.032,Tenderloin,2026-12-04T21:21:24+00:00
+Music City Hotel,"Bei San Francisco, Trademark Collection By Wyndham",119.0,Agoda.com,1.294,South of Market,2026-12-04T21:22:35+00:00
+Music City Hotel,Hotel Epik,122.0,Trip.com,0.593,Tenderloin,2026-12-04T21:21:28+00:00
+Music City Hotel,Tilden Hotel,124.0,Agoda.com,0.787,Tenderloin,2026-12-04T21:22:05+00:00
+Music City Hotel,Hotel Garrett,125.0,Booking.com,1.313,South of Market,2026-12-04T19:23:51+00:00
+Music City Hotel,Hotel Fiona,131.0,Agoda.com,1.368,South of Market,2026-12-04T21:19:25+00:00
+Music City Hotel,SoMa House,132.0,Agoda.com,1.37,South of Market,2026-12-04T21:19:57+00:00
+Music City Hotel,Hotel Mayflower,134.0,Vio.com,0.551,Nob Hill,2026-12-04T21:20:58+00:00
+Music City Hotel,Handlery Union Square Hotel,142.0,Agoda.com,0.943,Tenderloin,2026-12-04T21:18:57+00:00
+Music City Hotel,Chancellor Hotel on Union Square,146.0,Agoda.com,0.956,Nob Hill,2026-12-04T19:23:24+00:00
+Music City Hotel,Axiom Hotel,150.0,Vio.com,1.088,Tenderloin,2026-12-04T21:20:30+00:00
+Music City Hotel,Comfort Inn by the Bay,151.0,Vio.com,1.465,Marina,2026-12-04T21:21:46+00:00
+Music City Hotel,Kensington Park Hotel,158.0,Booking.com,0.906,Nob Hill,2026-12-04T21:21:52+00:00
+Music City Hotel,Hilton San Francisco Financial District,162.0,Booking.com,1.553,Chinatown,2026-12-04T19:24:22+00:00
+Music City Hotel,Hotel Spero,169.0,Agoda.com,0.743,Tenderloin,2026-12-04T21:21:21+00:00
+Music City Hotel,"Hotel Adagio, Autograph Collection",171.0,Agoda.com,0.638,Tenderloin,2026-12-04T21:21:59+00:00
+Music City Hotel,"Staypineapple, An Elegant Hotel, Union Square",174.0,Vio.com,0.606,Tenderloin,2026-12-04T21:19:03+00:00
+Music City Hotel,Hotel Emblem San Francisco,177.0,Booking.com,0.859,Nob Hill,2026-12-04T19:24:38+00:00
+Music City Hotel,Hotel Triton Union Square San Francisco,178.0,Agoda.com,1.253,Financial District/South Beach,2026-12-04T21:21:55+00:00
+Music City Hotel,Parc 55 San Francisco - a Hilton Hotel,178.0,Booking.com,1.009,Tenderloin,2026-12-04T21:19:32+00:00
+Music City Hotel,Hotel Zelos San Francisco,185.0,Agoda.com,1.274,South of Market,2026-12-04T21:20:33+00:00
+Music City Hotel,YOTEL San Francisco,186.0,Booking.com,1.124,South of Market,2026-12-04T21:22:29+00:00
+Music City Hotel,Grand Hyatt San Francisco,189.0,Trip.com,1.083,Financial District/South Beach,2026-12-04T21:21:31+00:00
+Music City Hotel,Holiday Inn San Francisco-Golden Gateway by IHG,195.0,Booking.com,0.253,Nob Hill,2026-12-04T21:19:06+00:00
+Music City Hotel,Petite Auberge,198.0,Agoda.com,0.72,Nob Hill,2026-12-04T21:22:46+00:00
+Music City Hotel,Marines' Memorial Club & Hotel,201.0,Booking.com,0.797,Nob Hill,2026-12-04T21:20:08+00:00
+Music City Hotel,"Club Quarters Hotel Embarcadero, San Francisco",204.0,Trip.com,1.814,Chinatown,2026-12-04T19:24:26+00:00
+Music City Hotel,Hilton San Francisco Union Square,208.0,Booking.com,0.875,Tenderloin,2026-12-04T21:20:23+00:00
+Music City Hotel,"Timbri Hotel San Francisco, Curio Collection by Hilton",214.0,Booking.com,1.044,Tenderloin,2026-12-04T21:22:50+00:00
+Music City Hotel,White Swan Inn,220.0,Agoda.com,0.741,Nob Hill,2026-12-04T21:23:15+00:00
+Music City Hotel,The Orchard Garden Hotel,224.0,Booking.com,1.276,Financial District/South Beach,2026-12-04T21:20:11+00:00
+Music City Hotel,Stanford Court San Francisco,228.0,Agoda.com,0.941,Nob Hill,2026-12-04T19:24:35+00:00
+Music City Hotel,Hotel Nikko San Francisco,231.0,Agoda.com,0.948,Tenderloin,2026-12-04T19:24:50+00:00
+Music City Hotel,Hotel Julian,231.0,Official Hotel,0.313,Nob Hill,2026-12-04T21:19:47+00:00
+Music City Hotel,Galleria Park Hotel,247.0,Booking.com,1.419,Financial District/South Beach,2026-12-04T21:19:50+00:00
+Music City Hotel,Beacon Grand A Union Square Hotel,252.0,Agoda.com,0.976,Financial District/South Beach,2026-12-04T19:23:37+00:00
+Music City Hotel,InterContinental Mark Hopkins San Francisco by IHG,267.0,IHG,0.868,Nob Hill,2026-12-04T19:23:45+00:00
+Music City Hotel,"Marriott Vacation Club, San Francisco",268.0,Agoda.com,1.882,North Beach,2026-12-04T21:23:08+00:00
+Music City Hotel,InterContinental San Francisco by IHG,286.0,IHG,1.492,South of Market,2026-12-04T21:20:26+00:00
+Music City Hotel,San Francisco Marriott Marquis,300.0,Booking.com,1.429,Financial District/South Beach,2026-12-04T21:20:43+00:00
+Music City Hotel,The Westin St. Francis San Francisco on Union Square,302.0,Westin.com,0.943,Tenderloin,2026-12-04T21:20:04+00:00
+Music City Hotel,Holiday Inn Express & Suites San Francisco Fishermans Wharf by IHG,310.0,IHG,2.0,North Beach,2026-12-04T19:24:42+00:00
+Music City Hotel,The Marker Union Square San Francisco,311.0,Agoda.com,0.718,Tenderloin,2026-12-04T19:23:42+00:00
+Music City Hotel,San Francisco Proper Hotel,312.0,Booking.com,1.045,Tenderloin,2026-12-04T21:22:53+00:00
+Music City Hotel,Hotel Caza Fisherman's Wharf,315.0,Booking.com,1.976,North Beach,2026-12-04T21:19:22+00:00
+Music City Hotel,Hotel Kabuki - JDV by Hyatt,320.0,Agoda.com,0.892,Japantown,2026-12-04T21:20:39+00:00
+Music City Hotel,Fairmont San Francisco,325.0,Trip.com,0.873,Nob Hill,2026-12-04T19:23:33+00:00
+Music City Hotel,"Palace Hotel, A Luxury Collection Hotel, San Francisco",419.0,Booking.com,1.538,Financial District/South Beach,2026-12-04T19:24:47+00:00
+Music City Hotel,Star Motel,465.0,Agoda.com,1.615,Marina,2026-12-04T21:20:46+00:00
+Music City Hotel,The Hotel Majestic,,,0.538,Pacific Heights,2026-12-04T21:20:19+00:00
+Music City Hotel,San Remo Hotel,,,1.829,North Beach,2026-12-04T21:21:06+00:00
+Music City Hotel,"The Jay, Autograph Collection",,,1.814,Chinatown,2026-12-04T21:21:13+00:00
+Music City Hotel,The Grant Hotel,,,0.883,Nob Hill,2026-12-04T21:21:43+00:00
+Music City Hotel,Club Wyndham Canterbury,,,0.596,Nob Hill,2026-12-04T21:22:43+00:00
+Music City Hotel,The Orchard Hotel,,,0.989,Financial District/South Beach,2026-12-04T21:23:05+00:00
+Music City Hotel,Phoenix Hotel,,,0.645,Tenderloin,2026-12-04T21:23:23+00:00

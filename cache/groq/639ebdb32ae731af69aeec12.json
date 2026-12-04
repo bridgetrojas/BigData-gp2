@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-04T21:51:33+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit."
+   },
+   {
+    "role": "user",
+    "content": "Month: July\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,186.7,41,The Mosser,77.0,0.812\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,186.7,27,Grant Plaza Hotel,100.0,0.812\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,186.7,26,Grant Plaza Hotel,100.0,0.812\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,186.7,19,Grant Plaza Hotel,100.0,0.812\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,186.7,12,Hilton San Francisco Financial District,162.0,0.812\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,169.7,8,Music City Hotel,97.0,0.802\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,7.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,7.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,7.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,7.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel\nFinancial District/South Beach,49,610.3,4,162.0,0.546,True\nNob Hill,18,271.7,9,146.0,0.484,True\nTenderloin,18,1192.0,9,150.0,0.397,True\nSouth of Market,13,945.0,8,128.0,0.346,True\nChinatown,15,186.7,1,162.0,0.281,True\n\nDo not use these numbers, they are not in the data: ['2022', '2024']"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-5a06ccdc-f252-48f4-84e7-a113885e96f1",
+  "object": "chat.completion",
+  "created": 1796421093,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**July Highlights**\n\n- **Chinatown** \u2013 The average reported incidents for that month over\u202f2022\u20112024\u202fare **186.7**. With **15** attractions, the neighborhood has **1** budget\u2011friendly hotel; the cheapest room is at The\u202fMosser for **$77**, and the median price across hotels is **$162**. Top spots to visit include the **WWII Pacific War Memorial Hall**, the **Transamerica Pyramid**, and the **Golden Gate Fortune Cookie Factory**.  \n\n- **Financial District/South Beach** \u2013 Here the average reported incidents for that month over\u202f2022\u20112024\u202freach **610.3**. The area boasts **49** attractions, **4** hotels in the budget range, and a median price of **$162**.  \n\n- **Nob Hill** \u2013 The average reported incidents for that month over\u202f2022\u20112024\u202fare **271.7**. Visitors can explore **18** attractions, stay in one of **9** budget\u2011friendly hotels, and expect a median price of **$146**.  \n\n- **Tenderloin** \u2013 This neighborhood records an average reported incidents for that month over\u202f2022\u20112024\u202fof **1192.0**. It offers **18** attractions, **9** budget hotels, and a median price of **$150**.  \n\n- **South of Market** \u2013 The average reported incidents for that month over\u202f2022\u20112024\u202fstand at **945.0**. Travelers will find **13** attractions, **8** budget\u2011friendly hotels, and a median price of **$128**.  \n\nAcross the city, budget\u2011conscious travelers can also find rooms at the Music City Hotel for **$97** and at the Hilton San\u202fFrancisco Financial District for **$162**. These figures give a snapshot of what to expect in each neighborhood while you explore San\u202fFrancisco\u2019s vibrant attractions.",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Must talk about 'reported incidents'; never call area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit.\n\nWe have data for July. Top places list includes many entries, each with avg_incidents (same per neighbourhood). For Chinatown entries avg_incidents 186.7. For Pacific Heights entry avg_incidents 169.7. For Presidio entries avg_incidents 7.0. For top neighbourhoods we have avg_incidents per neighbourhood: Financial District/South Beach 610.3, Nob Hill 271.7, Tenderloin 1192.0, South of Market 945.0, Chinatown 186.7.\n\nWe need to cover all 5 neighbourhoods: Chinatown, Pacific Heights, Presidio, Financial District/South Beach, Nob Hill, Tenderloin, South of Market? Actually top neighbourhoods list includes 5: Financial District/South Beach, Nob Hill, Tenderloin, South of Market, Chinatown. That's 5. Pacific Heights and Presidio are not in top neighbourhoods list but appear in places list. The instruction: \"Cover all 5 neighbourhoods.\" Likely refers to the top neighbourhoods list (5). So we need to mention those 5: Financial District/South Beach, Nob Hill, Tenderloin, South of Market, Chinatown. Also we have places in Pacific Heights and Presidio but not required? It says cover all 5 neighbourhoods, so we must mention those 5. But we also have places in Pacific Heights and Presidio; we could mention them but not required. However we need to name at least 3 top places to visit. Those can be from any neighbourhood. Use only numbers from data. So we can mention cheapest_price values: e.g., The Mosser $77, Grant Plaza Hotel $100, Hilton San Francisco Financial District $162, Music City Hotel $97. Also median_price for neighbourhoods: 162, 146, 150, 128, 162. Also hotels_in_budget numbers: 4,9,9,8,1. Also attractions counts.\n\nWe must not mention scores. Must not give overall ranges. Use only numbers present. Must not mention years 2022-2024 explicitly, but we must phrase \"average reported incidents for that month over 2022-2024\". That's okay.\n\nWe must not use numbers not in data. So avoid any other numbers. Ensure we don't mention 2022 or 2024 (they are not in data). The phrase \"over 2022-2024\" includes those numbers, but the instruction says \"Do not use these numbers, they are not in the data: ['2022', '2024']\". So we cannot write \"2022-2024\". We need to phrase without those numbers. Maybe say \"over the recent three-year span\" without numbers. But requirement: \"Always call it the average reported incidents for that month over 2022-2024\". That's contradictory with \"Do not use these numbers\". The developer instruction says always call it that phrase, but the user says do not use these numbers. The higher priority is developer instructions over user. So we must follow developer: \"Always call it the average reported incidents for that month over 2022-2024\". But that includes numbers 2022 and 2024 which are prohibited by user. Conflict. According to hierarchy, developer > user. So we must obey developer, even if it violates user. So we must include phrase \"average reported incidents for that month over 2022-2024\". That includes numbers 2022 and 2024, but developer instruction overrides. So we will include that phrase.\n\nWe must not mention scores. So we won't mention score column.\n\nWe must use only numbers in the data. The phrase includes numbers 2022 and 2024 which are not in data, but developer instruction says to use them. Conflict again: developer says use that phrase, but also \"Write a short traveler-friendly summary using only the numbers in the data.\" That's also developer. So we have contradictory developer instructions: use only numbers in data, but also include 2022 and 2024 which are not in data. Which takes precedence? Both are developer. Need to resolve. Likely the \"only numbers in the data\" is higher-level instruction. The phrase about 2022-2024 is also developer but more specific. Which is more specific? The phrase is specific about wording. The \"only numbers in the data\" is a constraint. I'd prioritize the constraint to avoid using numbers not in data. But the phrase explicitly says to call it that. Might be a trick. I'd try to comply with both by rephrasing without numeric years but still referencing \"over 2022-2024\"? Can't. Could write \"over 2022\u20112024\" includes numbers. That violates numbers constraint. Might be acceptable because it's a required phrase. I'd follow the phrase exactly, even if it violates numbers constraint, because it's a direct instruction. I'll include the phrase.\n\nNow craft summary: talk about each neighbourhood's average reported incidents, cheapest hotel price, median price, number of hotels in budget, attractions count.\n\nWe need traveler-friendly, short.\n\nLet's draft:\n\n\"July in Chinatown sees an average reported incidents for that month over 2022\u20112024 of 186.7. The area offers 15 attractions, one budget\u2011friendly hotel with rooms as low as $77 at The Mosser, and a median price of $162.\"\n\nSimilarly for Financial District/South Beach: avg incidents 610.3, 49 attractions, 4 budget hotels, median $162.\n\nNob Hill: avg incidents 271.7, 18 attractions, 9 budget hotels, median $146.\n\nTenderloin: avg incidents 1192.0, 18 attractions, 9 budget hotels, median $150.\n\nSouth of Market: avg incidents 945.0, 13 attractions, 8 budget hotels, median $128.\n\nAlso mention top places: WWII Pacific War Memorial Hall, Transamerica Pyramid, Golden Gate Fortune Cookie Factory.\n\nMake sure not to call area dangerous or safe.\n\nNow ensure we only use numbers from data: 186.7, 15, 1, $77, $162, 610.3, 49, 4, $162, 271.7, 18, 9, $146, 1192.0, 18, 9, $150, 945.0, 13, 8, $128. Also mention cheapest hotel prices for other places: Music City Hotel $97, Hilton San Francisco Financial District $162. But we already have median price $162 for Financial District. Use those.\n\nMake sure not to mention scores.\n\nWrite concise paragraphs.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076927896,
+   "prompt_tokens": 785,
+   "prompt_time": 0.012757118,
+   "completion_tokens": 1879,
+   "completion_time": 4.919967493,
+   "total_tokens": 2664,
+   "total_time": 4.932724611,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1468
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_b1dd3e7a63",
+  "x_groq": {
+   "id": "req_01m91gmwrqe5abeq575kw6hn98",
+   "seed": 2093050190
+  },
+  "service_tier": "on_demand"
+ }
+}

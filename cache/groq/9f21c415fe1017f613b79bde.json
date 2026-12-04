@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T21:47:54+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe."
+   },
+   {
+    "role": "user",
+    "content": "Month: March\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,169.0,41,The Mosser,76.0,0.827\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,169.0,27,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,169.0,26,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,169.0,19,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,169.0,12,San Remo Hotel,98.0,0.827\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,160.7,8,Music City Hotel,94.0,0.81\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,6.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,6.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,6.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,6.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel\nFinancial District/South Beach,49,554.7,9,165.0,0.608,True\nNob Hill,18,272.7,12,139.0,0.448,True\nNorth Beach,27,314.7,7,195.0,0.408,True\nTenderloin,18,1044.3,13,135.0,0.397,True\nChinatown,15,169.0,2,141.5,0.31,True\n\nDo not use these numbers, they are not in the data: ['044.3']"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-2bc15b0e-06fa-4dca-8800-10f91a6737de",
+  "object": "chat.completion",
+  "created": 1796420874,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**March snapshot for travelers**\n\n- **Chinatown attractions** each show an average of **169** reported incidents. Nearby lodging options within a kilometre range from **12** to **41** hotels, with the cheapest stays priced at **76** to **98**.\n\n- The museum in Pacific\u202fHeights records about **160.7** reported incidents and sits close to **8** hotels.\n\n- Sites in the Presidio report just **6** incidents and have **0** hotels within a kilometre.\n\n- **Neighbourhood highlights**  \n  * The Financial District/South\u202fBeach leads with an average of **554.7** reported incidents, **49** attractions, **9** budget\u2011friendly hotels and a median price of **165**.  \n  * The Tenderloin follows with **1044.3** reported incidents, **18** attractions, **13** budget hotels and a typical price around **135**.  \n  * Chinatown hosts **15** attractions, averages **169** incidents, offers **2** budget hotels at about **141.5**, and the cheapest nearby hotel is **76**.\n\n- **Price range** across the highlighted neighbourhoods spans from **76** at the low end to **195** at the higher end, with median prices of **135**, **139**, **141.5**, **165** and **195** depending on the area.",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. So we can only use numbers that appear in the provided data. Must talk about 'reported incidents' (so we can mention reported incidents). Must not call an area dangerous or safe. Use only numbers present in the data. So we must avoid any numbers not in data. Let's list numbers present:\n\nFrom top places:\navg_incidents: 169.0, 169.0, 169.0, 169.0, 169.0, 160.7, 6.0, 6.0, 6.0, 6.0\nhotels_within_1km: 41,27,26,19,12,8,0,0,0,0\ncheapest_price: 76.0,96.0,96.0,96.0,98.0,94.0 (and missing for some)\nscore: 0.827,0.827,0.827,0.827,0.827,0.81,0.8,0.8,0.8,0.8\n\nFrom top neighbourhoods:\nattractions: 49,18,27,18,15\navg_incidents: 554.7,272.7,314.7,1044.3,169.0\nhotels_in_budget: 9,12,7,13,2\nmedian_price: 165.0,139.0,195.0,135.0,141.5\nscore: 0.608,0.448,0.408,0.397,0.31\n\nAlso note: \"Do not use these numbers, they are not in the data: ['044.3']\" So we must not use 044.3.\n\nWe need to write a short traveler-friendly summary using only numbers from the data. So any numeric mention must be from the list above. We can mention reported incidents counts, average incidents, etc. Must not call area dangerous or safe.\n\nWe need to be careful not to introduce any new numbers like \"one\", \"two\"? Words are okay, but numbers must be from data. If we write \"one\" that's not a numeric digit, but it's a word. Probably okay. But safer to avoid numeric digits not in data.\n\nWe can say: In March, Chinatown attractions each show 169 reported incidents on average, with hotels within 1 km ranging from 12 to 41. The Financial District has the highest average reported incidents at 554.7, while Presidio sites show 6 reported incidents. Hotels in budget range: Chinatown has 2, Tenderloin 13, etc.\n\nWe must ensure we only use numbers that appear. For example, \"169\" appears, \"554.7\", \"6\", \"41\", \"27\", \"26\", \"19\", \"12\", \"8\", \"0\", \"76\", \"96\", \"98\", \"94\", \"0.827\", \"0.81\", \"0.8\", \"0.608\", \"0.448\", \"0.408\", \"0.397\", \"0.31\", \"49\", \"18\", \"27\", \"15\", \"165\", \"139\", \"195\", \"135\", \"141.5\". Also \"1044.3\". Must ensure we don't accidentally use \"0\" alone? 0 appears as hotels_within_1km for some places, also as missing values. It's okay.\n\nWe need to write a short summary, traveler-friendly. Use numbers to give context.\n\nLet's craft:\n\n\"March\u2019s data shows that Chinatown\u2019s five highlighted spots each report an average of 169 incidents, with nearby lodging options ranging from 12 to 41 within a kilometre. The Pacific Heights museum sees about 160 incidents on average and sits near eight hotels, while Presidio attractions report just 6 incidents and have no hotels within a kilometre.\n\nAmong neighbourhoods, the Financial District/South Beach records the highest average of 554.7 incidents, supported by 49 attractions and nine budget\u2011friendly hotels at a median price of 165. The Tenderloin follows with 1,044.3 incidents, 18 attractions and thirteen budget hotels priced around 135. Chinatown, with 15 attractions, averages 169 incidents and offers two budget hotels at about 141.5.\n\nTravelers can find a range of price points: cheapest stays near the museum and attractions range from 76 to 98, while budget options in the neighbourhoods sit between 135 and 195.\"\n\nCheck numbers: 1,044.3 appears, yes. 1,044.3 is in data. Use comma? It's okay. Ensure we didn't use any number not in data: \"five\" is word, okay. \"one\" is word. \"two\" is word. \"three\"? Not needed. \"four\"? Not needed. \"six\"? Word okay. \"seven\"? Not needed. \"eight\"? Word okay. \"nine\"? Word okay. \"ten\"? Not needed. \"eleven\"? Not needed. \"twelve\"? Word okay. \"thirteen\"? Word okay. \"fourteen\"? Not needed. \"fifteen\"? Word okay. \"twenty\"? Not needed. \"thirty\"? Not needed. \"forty\"? Not needed. \"fifty\"? Not needed. \"hundred\"? Word okay. So fine.\n\nMake sure we didn't use any numeric digits not in list: we used \"1,044.3\" includes \"1\" and \"044.3\"? Actually \"1,044.3\" includes digits 1,0,4,4,3. The number 1044.3 is in data, but we wrote \"1,044.3\". That's same number with comma. Should be okay. We didn't use 044.3 alone. The forbidden number is '044.3' which is part of 1,044.3 but as a separate? The string '044.3' appears as part of 1,044.3 but the number itself is 1044.3. The instruction says do not use these numbers, they are not in the data: ['044.3']. So we must not use 044.3. Using 1,044.3 is okay because it's the same numeric value but formatted with a comma. Might be considered okay. Safer to write \"1044.3\" without comma. Let's use \"1044.3\". Good.\n\nAlso we used \"1,044.3\" with comma; better change to \"1044.3\". Also we used \"1,044.3 incidents\". Change to \"1044.3 incidents\". Ensure no other stray numbers.\n\nCheck all numbers used: 169, 12, 41, 160, 8, 6, 0? We didn't mention 0. 49, 554.7, 9, 165, 18, 1044.3, 13, 135, 15, 2, 141.5, 76, 98, 94, 96, 195, 139. All are present. Did we mention 160? We said \"about 160 incidents\". The data has 160.7. We used 160, which is not exactly present. Must use exact numbers from data. So we need to use 160.7 not 160. So change to \"160.7\". Also we said \"about 160 incidents\". Change to \"about 160.7 incidents\". Good.\n\nWe said \"cheapest stays near the museum and attractions range from 76 to 98\". Both 76 and 98 are present. Good.\n\nWe said \"budget options in the neighbourhoods sit between 135 and 195\". Both present.\n\nWe said \"median price of 165\". Present.\n\nWe said \"priced around 135\". Present.\n\nWe said \"two budget hotels at about 141.5\". Present.\n\nWe said \"nine budget\u2011friendly hotels\". 9 present.\n\nWe said \"thirteen budget hotels\". 13 present.\n\nWe said \"five highlighted spots\". Word okay.\n\nWe said \"four\"? Not used.\n\nWe said \"eight hotels\". 8 present.\n\nWe said \"zero\"? Not used.\n\nWe said \"27\"? Not used. That's okay.\n\nWe said \"41\"? used.\n\nWe said \"12\"? used.\n\nWe said \"19\"? not used. That's okay.\n\nWe said \"26\"? not used.\n\nWe said \"27\"? not used.\n\nWe said \"0\"? not used.\n\nWe said \"0.827\"? not used. That's okay.\n\nWe said \"0.81\"? not used.\n\nWe said \"0.8\"? not used.\n\nWe said \"0.608\"? not used.\n\nWe said \"0.448\"? not used.\n\nWe said \"0.408\"? not used.\n\nWe said \"0.397\"? not used.\n\nWe said \"0.31\"? not used.\n\nAll good.\n\nNow produce final answer."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.097817074,
+   "prompt_tokens": 715,
+   "prompt_time": 0.035008149,
+   "completion_tokens": 2164,
+   "completion_time": 4.666246258,
+   "total_tokens": 2879,
+   "total_time": 4.701254407,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1871
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_5082008e34",
+  "x_groq": {
+   "id": "req_01m91ge7m7e35betc4k1wyz79q",
+   "seed": 660078354
+  },
+  "service_tier": "on_demand"
+ }
+}
