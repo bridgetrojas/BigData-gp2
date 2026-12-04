@@ -1,0 +1,28 @@
+=== Task 3: LLM crime levels vs SFPD data (San Francisco) ===
+Run at 2026-12-04 20:30 UTC. Real figures: average reported incidents per month, 2022-2024 (Task 1 table), 41 neighbourhoods.
+Real top 5: Tenderloin, Mission, South of Market, Bayview Hunters Point, Financial District/South Beach
+
+run                                        answered  spearman  top-5  median % err
+----------------------------------------------------------------------------------
+main groq/gpt-oss-120b no_data                   41     0.583    4/5          67.9
+main groq/gpt-oss-120b with_data                 41     0.978    5/5           0.0
+second gemini/gemini-3.5-flash no_data           41     0.846    5/5          29.0
+second gemini/gemini-3.5-flash with_data         41     0.980    5/5           0.0
+
+main groq/gpt-oss-120b no_data:
+  LLM top 5: Tenderloin, South of Market, Mission, Bayview Hunters Point, Western Addition
+  skipped (0): none
+  invented (0): none
+main groq/gpt-oss-120b with_data:
+  LLM top 5: Tenderloin, Mission, South of Market, Bayview Hunters Point, Financial District/South Beach
+  skipped (0): none
+  invented (0): none
+  note: first reply was cut off while reasoning; asked again with a larger length limit and low reasoning effort
+second gemini/gemini-3.5-flash no_data:
+  LLM top 5: Tenderloin, South of Market, Mission, Financial District/South Beach, Bayview Hunters Point
+  skipped (0): none
+  invented (0): none
+second gemini/gemini-3.5-flash with_data:
+  LLM top 5: Tenderloin, Mission, South of Market, Bayview Hunters Point, Financial District/South Beach
+  skipped (0): none
+  invented (0): none

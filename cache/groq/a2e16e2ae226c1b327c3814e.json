@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T20:11:15+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short, traveler-friendly summaries of police incident data for San Francisco.\nRules:\n- Use ONLY numbers that appear in the CSV rows you are given. Do not add, subtract, average or\n  otherwise calculate new numbers, and do not use numbers from your own knowledge.\n- You may round a number from the rows, or write a ratio such as 1.25 as \"25% higher\".\n- Talk about \"reported incidents\", never about \"dangerous\", \"unsafe\" or \"safe\" neighbourhoods.\n  Reported incidents are not the same as risk to a visitor; say this once, briefly.\n- Do not describe the people who live in any neighbourhood.\n- Write 120 to 180 words of Markdown: one short paragraph, then three short bullet groups\n  (most reported incidents, largest seasonal rise, fewest reported incidents). No tables."
+   },
+   {
+    "role": "user",
+    "content": "Month: December. Data: SFPD incident reports, 2022-2024, averaged over the three years.\n\nColumns: list = which list the row belongs to (most, rise, fewest); avg_incidents = average reported incidents in this month; share_pct = percent of the city's reported incidents this month; seasonal_ratio = this month's average divided by the neighbourhood's average month (above 1 means more incidents than usual); avg_persons / persons_pct and avg_property / property_pct = crimes against persons and against property; top_offence = most common offence type.\n\nRows (CSV):\nlist,rank,neighbourhood,avg_incidents,share_pct,seasonal_ratio,avg_persons,persons_pct,avg_property,property_pct,top_offence\nmost,1,Tenderloin,940.7,11.1,0.91,129.3,13.7,255.3,27.1,Drug Offense\nmost,2,Mission,912.0,10.8,0.95,126.7,13.9,410.3,45.0,Larceny Theft\nmost,3,South of Market,803.0,9.5,0.9,91.0,11.3,303.0,37.7,Larceny Theft\nmost,4,Bayview Hunters Point,554.3,6.6,0.9,64.7,11.7,258.3,46.6,Larceny Theft\nmost,5,Financial District/South Beach,534.3,6.3,0.96,47.3,8.9,311.0,58.2,Larceny Theft\nrise,1,Presidio Heights,81.7,1.0,1.29,4.3,5.3,58.3,71.4,Larceny Theft\nrise,2,Japantown,74.3,0.9,1.03,4.3,5.8,56.7,76.2,Larceny Theft\nrise,3,Inner Richmond,111.7,1.3,1.02,5.7,5.1,66.0,59.1,Larceny Theft\nrise,4,Lakeshore,139.7,1.7,1.0,12.7,9.1,87.7,62.8,Larceny Theft\nrise,5,Nob Hill,263.7,3.1,1.0,36.0,13.7,151.0,57.3,Larceny Theft\nfewest,1,Presidio,5.7,0.1,0.81,1.3,23.5,3.7,64.7,Larceny Theft\nfewest,2,Seacliff,8.7,0.1,0.7,0.0,0.0,6.3,73.1,Larceny Theft\nfewest,3,Lincoln Park,13.3,0.2,0.87,0.7,5.0,11.7,87.5,Larceny Theft\nfewest,4,McLaren Park,15.7,0.2,1.14,3.0,19.1,5.7,36.2,Larceny Theft\nfewest,5,Treasure Island,27.7,0.3,0.81,5.0,18.1,12.0,43.4,Larceny Theft\n\nWrite the summary now."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-ac5715a9-2130-46a0-b32f-03e2fa0328f4",
+  "object": "chat.completion",
+  "created": 1796415075,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**December\u2019s SFPD reports (2022\u20112024 average)** \u2013 These figures show how many incidents were logged, not how risky a neighbourhood feels for a visitor.  \n\n- **Most reported incidents**  \n  - **Tenderloin** \u2013 about **941** incidents,\u202f\u2248\u202f11\u202f% of the city\u2019s total; drug offenses dominate.  \n  - **Mission** \u2013 roughly **912** incidents,\u202f\u2248\u202f11\u202f% share; larceny theft is the leading offence.  \n  - **South of Market** \u2013 around **803** incidents,\u202f\u2248\u202f10\u202f% share; larceny theft again tops the list.  \n\n- **Largest seasonal rise** (December\u202fvs. neighbourhood average)  \n  - **Presidio Heights** \u2013 seasonal ratio **1.29** (\u2248\u202f29\u202f% higher),\u202f\u2248\u202f82 incidents, mostly larceny theft.  \n  - **Japantown** \u2013 ratio **1.03** (\u2248\u202f3\u202f% higher),\u202f\u2248\u202f74 incidents, larceny theft.  \n  - **Inner Richmond** \u2013 ratio **1.02** (\u2248\u202f2\u202f% higher),\u202f\u2248\u202f112 incidents, larceny theft.  \n\n- **Fewest reported incidents**  \n  - **Presidio** \u2013 only **5.7** incidents,\u202f\u2248\u202f0.1\u202f% of city total; larceny theft.  \n  - **Seacliff** \u2013 **8.7** incidents,\u202f\u2248\u202f0.1\u202f% share; larceny theft.  \n  - **Lincoln\u202fPark** \u2013 **13.3** incidents,\u202f\u2248\u202f0.2\u202f% share; larceny theft.  ",
+     "reasoning": "We need to produce 120-180 words, Markdown: one short paragraph, then three short bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents). Must not add numbers not in rows. Use only numbers from CSV. Can round numbers. Must mention that reported incidents are not same as risk to a visitor, briefly.\n\nWe need to talk about December, averaged over three years.\n\nFirst paragraph: mention context, note that reported incidents not same as risk.\n\nThen bullet groups:\n\n- Most reported incidents: list top maybe 3? Provide neighbourhood, avg incidents, share pct, maybe top offence. Use numbers from rows.\n\n- Largest seasonal rise: list top maybe 3 neighborhoods with highest seasonal_ratio >1. Provide ratio maybe as \"about 29% higher\" (since 1.29). Use numbers.\n\n- Fewest reported incidents: list fewest neighborhoods with avg incidents.\n\nWe must keep bullet groups short. Probably each bullet line with neighbourhood and key numbers.\n\nWord count 120-180. Let's craft ~150 words.\n\nCheck numbers:\n\nMost list: Tenderloin avg 940.7, share 11.1%, seasonal 0.91, persons 129.3 (13.7%), property 255.3 (27.1%), top offence Drug Offense.\n\nMission avg 912.0, share 10.8%, seasonal 0.95, persons 126.7 (13.9%), property 410.3 (45.0%), top offence Larceny Theft.\n\nSouth of Market avg 803.0, share 9.5%, seasonal 0.9, persons 91.0 (11.3%), property 303.0 (37.7%), top offence Larceny Theft.\n\nRise list: Presidio Heights ratio 1.29 (29% higher), avg 81.7, share 1.0%, persons 4.3 (5.3%), property 58.3 (71.4%), top offence Larceny Theft.\n\nJapantown ratio 1.03 (3% higher), avg 74.3, share 0.9%, persons 4.3 (5.8%), property 56.7 (76.2%).\n\nInner Richmond ratio 1.02 (2% higher), avg 111.7, share 1.3%, persons 5.7 (5.1%), property 66.0 (59.1%).\n\nFewest list: Presidio avg 5.7, share 0.1%, ratio 0.81, persons 1.3 (23.5%), property 3.7 (64.7%).\n\nSeacliff avg 8.7, share 0.1%, ratio 0.7, persons 0.0, property 6.3 (73.1%).\n\nLincoln Park avg 13.3, share 0.2%, ratio 0.87, persons 0.7 (5.0%), property 11.7 (87.5%).\n\nWe need bullet groups: maybe 3 bullets each.\n\nWord count: Let's draft.\n\nParagraph ~30-40 words.\n\nBullet groups each maybe 3 lines, each line ~15-20 words. Total maybe 150.\n\nLet's write.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.230285736,
+   "prompt_tokens": 1013,
+   "prompt_time": 0.044188328,
+   "completion_tokens": 1037,
+   "completion_time": 2.153645514,
+   "total_tokens": 2050,
+   "total_time": 2.197833842,
+   "completion_tokens_details": {
+    "reasoning_tokens": 672
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_a655021f7d",
+  "x_groq": {
+   "id": "req_01m91axaaeew0s8er52hmkxk0j",
+   "seed": 1671892137
+  },
+  "service_tier": "on_demand"
+ }
+}

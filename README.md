@@ -62,6 +62,8 @@ Copy `city_temperature.csv` from the course dataset zip into `data/`.
 | `SOCRATA_APP_TOKEN` | Task 1 | data.sf.gov, Developer Settings |
 | `GROQ_API_KEY` | Tasks 2, 3, 5, 8 | console.groq.com |
 | `GEMINI_API_KEY` | Task 3 (second model) | Google AI Studio |
+| `GEMINI_MODEL`, `OLLAMA_MODEL` | optional: Task 3 second model name (defaults `gemini-3.5-flash`, `llama3.2`) | - |
+| `OPENROUTER_MODEL` | optional: free backup model used when Groq fails (default `nvidia/nemotron-3-ultra-550b-a55b:free`) | - |
 | `OPENROUTER_API_KEY` | backup only | openrouter.ai |
 | `SERPAPI_KEY` | Task 4 backup | serpapi.com |
 
@@ -74,12 +76,46 @@ Run everything from the repo root. Each owner fills in their rows.
 | Task 1 ingest | `python -m tasks.t1_ingest` | `data/raw/*.parquet` (not submitted) |
 | Task 1 clean | `python -m tasks.t1_clean` | `output/neighbourhood_month.parquet`, `output/t1_summary.txt` |
 | Task 6 | `python -m tasks.t6_best_month` | `output/t6_best_months.csv` |
-| Task 2 | `python -m tasks.t2_outlook` | _TODO (Andrew)_ |
-| Task 3 | `python -m tasks.t3_llm_check` | _TODO (Andrew)_ |
+| Task 2 | `python -m tasks.t2_outlook` (July and December; `--months 3 7` for others) | `output/t2_outlook_<month>.csv`, `output/t2_summary_<month>.md` |
+| Task 3 | `python -m tasks.t3_llm_check` (second model Gemini; `--second ollama` for a local model) | `output/t3_llm_answers.json`, `output/t3_comparison.csv`, `output/t3_metrics.txt` |
 | Task 4 | `python -m tasks.t4_hotels` | _TODO (Akshay)_ |
 | Task 8 | `python -m tasks.t8_places` | _TODO (Akshay)_ |
-| Task 7 | `python -m tasks.t7_evaluate` | _TODO (Zina)_ |
+| Task 5 (command line) | `python -m tasks.t5_assistant` | chat in the terminal (optional; the web app is the demo) |
+| Task 7 | `python -m tasks.t7_evaluate` | `output/t7_evaluation.csv`, `output/t7_results.md` |
+| Task 7 (cheap check) | `python -m tasks.t7_evaluate --parse-only` | extraction only, 1 LLM call per message |
 | Web app | `streamlit run app.py` | opens http://localhost:8501 |
+
+### Web app (Task 5)
+
+`streamlit run app.py` opens two pages:
+
+- **Chat**: type a request. The assistant asks a follow-up question when a detail it needs is missing
+  (check-in date, nights, guests, nightly budget, or month), and declines other cities and topics.
+  The sidebar shows the details collected so far. **New conversation** clears them.
+  **Save transcript** appends the current conversation to `output/t5_transcripts.md`.
+- **Map**: pick a month and a nightly budget. Blue dots are Task 4 hotels within budget and red dots
+  are Task 8 attractions. The top 10 places and top 5 neighbourhoods are listed below the map.
+
+Every answer lists its sources, and hotel prices show whether they are live or cached, and how old.
+
+Sidebar switches for the demo:
+- **Live hotel prices** on: calls Xotelo now. Off (default): reuses cached prices.
+- **Offline (cache only)**: uses only saved API responses, in case the Wi-Fi or a service is down.
+  The same switch works from the shell: `SAFESTAY_OFFLINE=1 streamlit run app.py`.
+
+How the pieces connect: `app.py` only draws pages. `tasks/t5_assistant.py` parses each message
+with the LLM, validates and merges the fields in code, then calls `t2_outlook`, `t4_hotels`,
+`t6` output and `t8_places`. It sends only their results to the LLM and runs `common/numcheck`
+on the reply. Every HTTP call goes through `common/cache.py`, which saves each response under
+`cache/<service>/` with its retrieval time and waits 1 second between calls to the same host.
+
+### Demo checklist (D)
+
+1. Clone `main` into a fresh folder, copy in `cache/` and `.env`, `pip install -r requirements.txt`.
+2. `streamlit run app.py`, then walk the scripted order: Task 2 outlook for a month, then a hotel
+   search (live, then the same request from cache), nearby hotels, Task 6 and a Task 3 comparison,
+   then the Task 8 map.
+3. Try a request with a missing field ("Book me something nice in San Francisco") and Miami.
 
 ## Data sources
 
