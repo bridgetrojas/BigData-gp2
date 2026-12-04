@@ -1,0 +1,81 @@
+hotel_key,name,lat,lon,neighbourhood,retrieved_at,source,price_Agoda.com,cheapest_site,cheapest_price,total,price_Booking.com,price_Trip.com,price_IHG,price_Official Hotel,price_Vio.com,price_Hilton,price_LuxuryCollection,price_The Mosser,price_Westin.com,price_Marriott Hotels,price_Official Hotel Site,price_Autograph,price_Kimpton,price_Wyndham,price_Curio,price_designhotels.com,price_Tapestry,price_Marriott,price_Official Site,check_in,nights,guests,within_budget,in_top5_incident_area
+g60713-d81169,The Mosser,37.784985,-122.40515,South of Market,2026-12-04T21:19:43+00:00,cache,77.0,Agoda.com,77.0,231.0,87.0,,,,,,,87.0,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d1134288,Music City Hotel,37.78857,-122.41952,Nob Hill,2026-12-04T21:23:12+00:00,cache,97.0,Agoda.com,97.0,291.0,108.0,121.0,,,,,,,,,,,,,,,,,102.0,2027-07-10,3,2,True,False
+g60713-d81004,Grant Plaza Hotel,37.791393,-122.405846,Financial District/South Beach,2026-12-04T21:19:18+00:00,cache,100.0,Agoda.com,100.0,300.0,107.0,,,,113.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d74052,"Golden Gate Hotel, San Francisco",37.78976,-122.40998,Nob Hill,2026-12-04T21:22:19+00:00,cache,105.0,Agoda.com,105.0,315.0,130.0,114.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d218776,Pickwick Hotel San Francisco,37.783047,-122.40658,South of Market,2026-12-04T21:22:11+00:00,cache,109.0,Agoda.com,109.0,327.0,127.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d119637,Nob Hill Hotel,37.788643,-122.41706,Nob Hill,2026-12-04T21:21:35+00:00,cache,113.0,Agoda.com,113.0,339.0,162.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d80771,The Herbert Hotel,37.786263,-122.40815,Tenderloin,2026-12-04T21:21:24+00:00,cache,135.0,Vio.com,114.0,342.0,142.0,,,166.0,114.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d81035,"Bei San Francisco, Trademark Collection By Wyndham",37.77772,-122.41421,South of Market,2026-12-04T21:22:35+00:00,cache,119.0,Agoda.com,119.0,357.0,180.0,,,,146.0,,,,,,,,,212.0,,,,,,2027-07-10,3,2,True,True
+g60713-d21400988,Hotel Epik,37.78325,-122.41912,Tenderloin,2026-12-04T21:21:28+00:00,cache,141.0,Trip.com,122.0,366.0,159.0,122.0,,,,,,,,,187.0,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d141997,Tilden Hotel,37.785625,-122.41138,Tenderloin,2026-12-04T21:22:05+00:00,cache,124.0,Agoda.com,124.0,372.0,152.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d81959,Hotel Garrett,37.77896,-122.410835,South of Market,2026-12-04T19:23:51+00:00,cache,171.0,Booking.com,125.0,375.0,125.0,,,169.0,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d80864,Hotel Fiona,37.778587,-122.410416,South of Market,2026-12-04T21:19:25+00:00,cache,131.0,Agoda.com,131.0,393.0,207.0,,,207.0,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d119625,SoMa House,37.778915,-122.409836,South of Market,2026-12-04T21:19:57+00:00,cache,132.0,Agoda.com,132.0,396.0,190.0,133.0,,190.0,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d501344,Hotel Mayflower,37.78955,-122.41337,Nob Hill,2026-12-04T21:20:58+00:00,cache,149.0,Vio.com,134.0,402.0,149.0,,,,134.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d81019,Handlery Union Square Hotel,37.78718,-122.40893,Tenderloin,2026-12-04T21:18:57+00:00,cache,142.0,Agoda.com,142.0,426.0,172.0,,,206.0,146.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d115644,Chancellor Hotel on Union Square,37.788727,-122.40864,Nob Hill,2026-12-04T19:23:24+00:00,cache,146.0,Agoda.com,146.0,438.0,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d113928,Hotel Griffon,37.79285,-122.39225,Financial District/South Beach,2026-12-04T19:24:31+00:00,cache,146.0,Agoda.com,146.0,438.0,223.0,186.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d7624213,Axiom Hotel,37.784912,-122.40804,Tenderloin,2026-12-04T21:20:30+00:00,cache,156.0,Vio.com,150.0,450.0,220.0,210.0,,,150.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d80930,Comfort Inn by the Bay,37.801052,-122.42487,Marina,2026-12-04T21:21:46+00:00,cache,156.0,Vio.com,151.0,453.0,180.0,,,,151.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d112347,Kensington Park Hotel,37.788277,-122.40922,Nob Hill,2026-12-04T21:21:52+00:00,cache,,Booking.com,158.0,474.0,158.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d81038,Hilton San Francisco Financial District,37.795288,-122.40402,Chinatown,2026-12-04T19:24:22+00:00,cache,162.0,Booking.com,162.0,486.0,162.0,,,,,162.0,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d80802,Hotel Spero,37.78621,-122.41161,Tenderloin,2026-12-04T21:21:21+00:00,cache,169.0,Agoda.com,169.0,507.0,177.0,,177.0,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d279426,"Hotel Adagio, Autograph Collection",37.7871,-122.4125,Tenderloin,2026-12-04T21:21:59+00:00,cache,171.0,Agoda.com,171.0,513.0,209.0,,,,216.0,,,,,,,210.0,,,,,,,,2027-07-10,3,2,True,True
+g60713-d81363,"Staypineapple, An Elegant Hotel, Union Square",37.786865,-122.41297,Tenderloin,2026-12-04T21:19:03+00:00,cache,249.0,Vio.com,174.0,522.0,256.0,,,,174.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d112307,Hotel Emblem San Francisco,37.78918,-122.40977,Nob Hill,2026-12-04T19:24:38+00:00,cache,177.0,Booking.com,177.0,531.0,177.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d81514,Hotel Triton Union Square San Francisco,37.790348,-122.40544,Financial District/South Beach,2026-12-04T21:21:55+00:00,cache,178.0,Agoda.com,178.0,534.0,183.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d81192,Parc 55 San Francisco - a Hilton Hotel,37.784824,-122.409065,Tenderloin,2026-12-04T21:19:32+00:00,cache,178.0,Booking.com,178.0,534.0,178.0,178.0,,,178.0,178.0,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d80797,Hotel Zelos San Francisco,37.785435,-122.40558,South of Market,2026-12-04T21:20:33+00:00,cache,185.0,Agoda.com,185.0,555.0,218.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d12823020,YOTEL San Francisco,37.780373,-122.41204,South of Market,2026-12-04T21:22:29+00:00,cache,,Booking.com,186.0,558.0,186.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d80999,Grand Hyatt San Francisco,37.789143,-122.40722,Financial District/South Beach,2026-12-04T21:21:31+00:00,cache,246.0,Trip.com,189.0,567.0,246.0,189.0,,,233.0,,,,,,,,,,,,,,,2027-07-10,3,2,True,True
+g60713-d81049,Holiday Inn San Francisco-Golden Gateway by IHG,37.789806,-122.42194,Nob Hill,2026-12-04T21:19:06+00:00,cache,195.0,Booking.com,195.0,585.0,195.0,,220.0,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d112289,Beck's Motor Lodge,37.765488,-122.431854,Castro/Upper Market,2026-12-04T21:19:28+00:00,cache,,Official Hotel,196.0,588.0,216.0,,,196.0,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d113940,Petite Auberge,37.78978,-122.411476,Nob Hill,2026-12-04T21:22:46+00:00,cache,198.0,Agoda.com,198.0,594.0,264.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,True,False
+g60713-d224958,Marines' Memorial Club & Hotel,37.78883,-122.41046,Nob Hill,2026-12-04T21:20:08+00:00,cache,,Booking.com,201.0,603.0,201.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d268240,"Club Quarters Hotel Embarcadero, San Francisco",37.795235,-122.40068,Chinatown,2026-12-04T19:24:26+00:00,cache,222.0,Trip.com,204.0,612.0,222.0,204.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81295,Hilton San Francisco Union Square,37.7858,-122.4102,Tenderloin,2026-12-04T21:20:23+00:00,cache,208.0,Booking.com,208.0,624.0,208.0,,,,,208.0,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d24151760,"Timbri Hotel San Francisco, Curio Collection by Hilton",37.78309,-122.40987,Tenderloin,2026-12-04T21:22:50+00:00,cache,214.0,Booking.com,214.0,642.0,214.0,234.0,,,,,,,,,,,,,233.0,,,,,2027-07-10,3,2,False,True
+g60713-d112373,White Swan Inn,37.789764,-122.41122,Nob Hill,2026-12-04T21:23:15+00:00,cache,220.0,Agoda.com,220.0,660.0,294.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81022,Harbor Court Hotel,37.792595,-122.39217,Financial District/South Beach,2026-12-04T21:20:50+00:00,cache,252.0,Trip.com,220.0,660.0,247.0,220.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d618542,The Orchard Garden Hotel,37.790787,-122.40527,Financial District/South Beach,2026-12-04T21:20:11+00:00,cache,,Booking.com,224.0,672.0,224.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d80747,Stanford Court San Francisco,37.79179,-122.409615,Nob Hill,2026-12-04T19:24:35+00:00,cache,228.0,Agoda.com,228.0,684.0,251.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d80793,Hotel Nikko San Francisco,37.785847,-122.409294,Tenderloin,2026-12-04T19:24:50+00:00,cache,231.0,Agoda.com,231.0,693.0,256.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d81803,Hotel Julian,37.788605,-122.415955,Nob Hill,2026-12-04T21:19:47+00:00,cache,237.0,Official Hotel,231.0,693.0,237.0,,,231.0,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d80990,Galleria Park Hotel,37.789696,-122.40344,Financial District/South Beach,2026-12-04T21:19:50+00:00,cache,,Booking.com,247.0,741.0,247.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d17649155,"Infinity Hotel San Francisco, Tapestry Collection By Hilton",37.79967,-122.43987,Marina,2026-12-04T21:22:57+00:00,cache,247.0,Booking.com,247.0,741.0,247.0,,,,247.0,,,,,,,,,,,,247.0,,,2027-07-10,3,2,False,False
+g60713-d81377,Beacon Grand A Union Square Hotel,37.788982,-122.40842,Financial District/South Beach,2026-12-04T19:23:37+00:00,cache,252.0,Agoda.com,252.0,756.0,296.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d15521276,Hyatt Place San Francisco Downtown,37.77874,-122.39246,Mission Bay,2026-12-04T21:20:54+00:00,cache,255.0,Vio.com,252.0,756.0,255.0,264.0,,,252.0,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81103,Hyatt Regency San Francisco,37.794224,-122.39567,Financial District/South Beach,2026-12-04T21:19:53+00:00,cache,288.0,Trip.com,255.0,765.0,289.0,255.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d81375,Hotel Riu Plaza Fisherman’s Wharf,37.807423,-122.41349,North Beach,2026-12-04T19:23:27+00:00,cache,257.0,Booking.com,257.0,771.0,257.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d12379692,Hotel VIA,37.779408,-122.39117,Mission Bay,2026-12-04T21:19:12+00:00,cache,257.0,Agoda.com,257.0,771.0,258.0,269.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81222,Hotel Zephyr San Francisco,37.807766,-122.41322,North Beach,2026-12-04T19:23:57+00:00,cache,341.0,Vio.com,263.0,789.0,313.0,,,,263.0,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d21510346,Kimpton Alton Hotel - Fisherman's Wharf,37.806858,-122.417114,North Beach,2026-12-04T21:22:26+00:00,cache,267.0,Booking.com,267.0,801.0,267.0,273.0,,,273.0,,,,,,,,267.0,,,,,,,2027-07-10,3,2,False,False
+g60713-d115623,InterContinental Mark Hopkins San Francisco by IHG,37.791553,-122.41039,Nob Hill,2026-12-04T19:23:45+00:00,cache,267.0,IHG,267.0,801.0,267.0,,267.0,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81237,"Marriott Vacation Club, San Francisco",37.805363,-122.41685,North Beach,2026-12-04T21:23:08+00:00,cache,268.0,Agoda.com,268.0,804.0,305.0,,,,,,,,,,,,,,,,,269.0,,2027-07-10,3,2,False,False
+g60713-d676408,InterContinental San Francisco by IHG,37.781975,-122.40473,South of Market,2026-12-04T21:20:26+00:00,cache,286.0,IHG,286.0,858.0,286.0,,286.0,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d81315,San Francisco Marriott Marquis,37.785004,-122.4039,Financial District/South Beach,2026-12-04T21:20:43+00:00,cache,301.0,Booking.com,300.0,900.0,300.0,,,,,,,,,301.0,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d74059,Stanyan Park Hotel,37.7681,-122.45314,Haight Ashbury,2026-12-04T21:21:17+00:00,cache,308.0,Vio.com,301.0,903.0,373.0,,,,301.0,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81461,The Westin St. Francis San Francisco on Union Square,37.7878,-122.40883,Tenderloin,2026-12-04T21:20:04+00:00,cache,304.0,Westin.com,302.0,906.0,332.0,,,,,,,,302.0,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d23791488,LUMA Hotel San Francisco,37.77485,-122.39029,Mission Bay,2026-12-04T19:24:15+00:00,cache,306.0,Vio.com,305.0,915.0,362.0,362.0,,,305.0,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d80780,Hotel Zoe Fisherman's Wharf,37.80617,-122.41412,North Beach,2026-12-04T19:24:19+00:00,cache,306.0,Agoda.com,306.0,918.0,361.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d217813,Holiday Inn Express & Suites San Francisco Fishermans Wharf by IHG,37.806385,-122.416374,North Beach,2026-12-04T19:24:42+00:00,cache,338.0,IHG,310.0,930.0,338.0,310.0,310.0,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81985,The Marker Union Square San Francisco,37.786705,-122.4117,Tenderloin,2026-12-04T19:23:42+00:00,cache,311.0,Agoda.com,311.0,933.0,328.0,340.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d80799,San Francisco Proper Hotel,37.78089,-122.412674,Tenderloin,2026-12-04T21:22:53+00:00,cache,,Booking.com,312.0,936.0,312.0,,,,,,,,,,,,,,,312.0,,,,2027-07-10,3,2,False,True
+g60713-d19065465,Hotel Caza Fisherman's Wharf,37.806316,-122.41834,North Beach,2026-12-04T21:19:22+00:00,cache,329.0,Booking.com,315.0,945.0,315.0,362.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d113923,Hotel Kabuki - JDV by Hyatt,37.785576,-122.42894,Japantown,2026-12-04T21:20:39+00:00,cache,320.0,Agoda.com,320.0,960.0,326.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81397,Fairmont San Francisco,37.792355,-122.41081,Nob Hill,2026-12-04T19:23:33+00:00,cache,356.0,Trip.com,325.0,975.0,435.0,325.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d268533,Argonaut Hotel,37.807487,-122.42046,Russian Hill,2026-12-04T19:24:03+00:00,cache,350.0,Agoda.com,350.0,1050.0,381.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d115617,"Palace Hotel, A Luxury Collection Hotel, San Francisco",37.788597,-122.402016,Financial District/South Beach,2026-12-04T19:24:47+00:00,cache,422.0,Booking.com,419.0,1257.0,419.0,,,,,,420.0,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d16797374,Grand Hyatt at SFO,37.6128,-122.3939,,2026-12-04T21:20:00+00:00,cache,448.0,Booking.com,448.0,1344.0,448.0,448.0,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d33242410,Star Motel,37.80045,-122.4301,Marina,2026-12-04T21:20:46+00:00,cache,465.0,Agoda.com,465.0,1395.0,512.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d506418,1 Hotel San Francisco,37.793667,-122.39304,Financial District/South Beach,2026-12-04T21:22:15+00:00,cache,,Booking.com,1004.0,3012.0,1004.0,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d112293,Cow Hollow Inn & Suites,37.799847,-122.437355,Marina,2026-12-04T19:24:11+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d291669,Alpine Inn & Suites,37.70844,-122.42495,Excelsior,2026-12-04T21:19:40+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81416,The Hotel Majestic,37.787247,-122.42541,Pacific Heights,2026-12-04T21:20:19+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d81360,San Remo Hotel,37.80432,-122.41351,North Beach,2026-12-04T21:21:06+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d26838860,"The Jay, Autograph Collection",37.79447,-122.40027,Chinatown,2026-12-04T21:21:13+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d226834,The Grant Hotel,37.789948,-122.40962,Nob Hill,2026-12-04T21:21:43+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d1193354,Club Wyndham Canterbury,37.788746,-122.41274,Nob Hill,2026-12-04T21:22:43+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,False
+g60713-d217844,The Orchard Hotel,37.790016,-122.40842,Financial District/South Beach,2026-12-04T21:23:05+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True
+g60713-d81209,Phoenix Hotel,37.782944,-122.41775,Tenderloin,2026-12-04T21:23:23+00:00,cache,,,,,,,,,,,,,,,,,,,,,,,,2027-07-10,3,2,False,True

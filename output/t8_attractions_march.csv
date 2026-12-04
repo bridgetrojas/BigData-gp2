@@ -1,0 +1,527 @@
+name,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score
+WWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,169.0,41,The Mosser,76.0,0.827
+Transamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,169.0,27,"Golden Gate Hotel, San Francisco",96.0,0.827
+Golden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,169.0,26,"Golden Gate Hotel, San Francisco",96.0,0.827
+City Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,169.0,19,"Golden Gate Hotel, San Francisco",96.0,0.827
+Marini Plaza,park,37.8004625,-122.4106512,Chinatown,True,169.0,12,San Remo Hotel,98.0,0.827
+Haas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,160.7,8,Music City Hotel,94.0,0.81
+California Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,6.0,0,,,0.8
+House of Air,theme_park,37.8049318,-122.468617,Presidio,True,6.0,0,,,0.8
+Presidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,6.0,0,,,0.8
+Marshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,6.0,0,,,0.8
+Walt Disney Family Museum,museum,37.8013693,-122.4587099,Presidio,True,6.0,0,,,0.8
+Fort Point,attraction,37.8105085,-122.4771042,Presidio,True,6.0,0,,,0.8
+Baker Beach (Clothing-Optional Area),attraction,37.7976374,-122.4818363,Presidio,True,6.0,0,,,0.8
+Presidio of San Francisco,park,37.7989163,-122.4661822,Presidio,True,6.0,0,,,0.8
+Ghirardelli Square,attraction,37.8058709,-122.4229491,Russian Hill,True,231.7,11,San Remo Hotel,98.0,0.79
+Francisco Park,park,37.8039599,-122.4208797,Russian Hill,True,231.7,11,San Remo Hotel,98.0,0.79
+Truhlsen-Marmor Museum of the Eye,museum,37.8065952,-122.4202491,Russian Hill,True,231.7,10,San Remo Hotel,98.0,0.79
+Lombard Street,attraction,37.8021196,-122.418716,Russian Hill,True,231.7,10,San Remo Hotel,98.0,0.79
+San Francisco Maritime Visitor Center,museum,37.8075021,-122.420543,Russian Hill,True,231.7,10,San Remo Hotel,98.0,0.79
+Michelangelo Playground,park,37.801107,-122.4169145,Russian Hill,True,231.7,10,San Remo Hotel,98.0,0.79
+Louis Sutter Playground,park,37.7224769,-122.4136718,McLaren Park,True,11.7,0,,,0.785
+John McLaren Park,park,37.7175539,-122.4181057,McLaren Park,True,11.7,0,,,0.785
+Lands End,park,37.7838469,-122.5042552,Lincoln Park,True,21.7,0,,,0.778
+Lincoln Park,park,37.7842783,-122.4992084,Lincoln Park,True,21.7,0,,,0.778
+Legion of Honor,museum,37.7845503,-122.5007351,Lincoln Park,True,21.7,0,,,0.778
+Midtown Terrace Park and Sutro Recreation Center,park,37.7517528,-122.4553815,Twin Peaks,True,37.0,0,,,0.77
+Twin Peaks,attraction,37.75246,-122.4475858,Twin Peaks,True,37.0,0,,,0.77
+War Memorial Court,park,37.7790394,-122.4210744,Hayes Valley,True,235.0,9,SoMa House,99.0,0.762
+Treasure Island Naval Station,attraction,37.816293,-122.371733,Treasure Island,True,39.0,0,,,0.762
+Treasure Island Museum,museum,37.8170914,-122.3711527,Treasure Island,True,39.0,0,,,0.762
+Top of the Mark,viewpoint,37.7916237,-122.4104078,Nob Hill,True,272.7,43,The Mosser,76.0,0.76
+Huntington Park,park,37.7921736,-122.4121766,Nob Hill,True,272.7,39,Tilden Hotel,82.0,0.76
+Cable Car Powerhouse and Barn,museum,37.7948846,-122.4119197,Nob Hill,True,272.7,31,Music City Hotel,94.0,0.76
+Ina Coolbrith Park,park,37.7982265,-122.4132985,Nob Hill,True,272.7,13,"Golden Gate Hotel, San Francisco",96.0,0.76
+Presidio Heights Playground,park,37.7884749,-122.449617,Presidio Heights,True,59.0,0,,,0.755
+Laurel Hill Playground,park,37.7839773,-122.4509441,Presidio Heights,True,59.0,0,,,0.755
+Gadar Memorial,museum,37.7836016,-122.4496171,Presidio Heights,True,59.0,0,,,0.755
+Helen Wills Park,park,37.7957654,-122.420665,Russian Hill,True,231.7,8,Music City Hotel,94.0,0.75
+Lafayette Park,park,37.7915545,-122.427632,Pacific Heights,True,160.7,5,Music City Hotel,94.0,0.75
+Glen Canyon Park,park,37.740365,-122.4438302,Glen Park,True,69.3,0,,,0.747
+George Christopher Playground,park,37.743635,-122.4398657,Glen Park,True,69.3,0,,,0.747
+Walter Haas Playground,park,37.7406345,-122.434376,Glen Park,True,69.3,0,,,0.747
+Billy Goat Hill,park,37.7413233,-122.4331951,Glen Park,True,69.3,0,,,0.747
+The Beat Museum,museum,37.7980642,-122.4061837,North Beach,True,314.7,15,"Golden Gate Hotel, San Francisco",96.0,0.745
+Washington Square Park,park,37.8008456,-122.4101227,North Beach,True,314.7,10,San Remo Hotel,98.0,0.745
+Merced Heights Playground,park,37.7175067,-122.4702815,Oceanview/Merced/Ingleside,True,96.0,0,,,0.732
+Ocean View Park,park,37.7157682,-122.4575968,Oceanview/Merced/Ingleside,True,96.0,0,,,0.732
+Brooks Park,park,37.717259,-122.4668938,Oceanview/Merced/Ingleside,True,96.0,0,,,0.732
+Union Square,park,37.7879341,-122.4075174,Financial District/South Beach,True,554.7,45,The Mosser,76.0,0.73
+Dragon Gate,attraction,37.7906877,-122.4055936,Financial District/South Beach,True,554.7,44,The Mosser,76.0,0.73
+Gallery Paule Anglim,gallery,37.7880705,-122.4039207,Financial District/South Beach,True,554.7,43,The Mosser,76.0,0.73
+Saint Mary's Square,park,37.7920416,-122.4050094,Financial District/South Beach,True,554.7,40,The Mosser,76.0,0.73
+California Historical Society Museum & Bookstore,museum,37.7868729,-122.4015219,Financial District/South Beach,True,554.7,39,The Mosser,76.0,0.73
+Yerba Buena Gardens,park,37.7846498,-122.4024042,Financial District/South Beach,True,554.7,39,The Mosser,76.0,0.73
+Yerba Buena Center for the Arts Gallery,museum,37.7855957,-122.4021006,Financial District/South Beach,True,554.7,38,The Mosser,76.0,0.73
+Museum of the African Diaspora,museum,37.7864689,-122.4014732,Financial District/South Beach,True,554.7,37,The Mosser,76.0,0.73
+San Francisco Museum of Modern Art,museum,37.7859355,-122.4006294,Financial District/South Beach,True,554.7,31,The Mosser,76.0,0.73
+Crown Point Press,gallery,37.7855267,-122.3991093,Financial District/South Beach,True,554.7,27,The Mosser,76.0,0.73
+Sue Bierman Park,park,37.7959389,-122.3966001,Financial District/South Beach,True,554.7,12,Grant Plaza Hotel,97.0,0.73
+Sydney G. Walton Square,park,37.7975142,-122.3990256,Financial District/South Beach,True,554.7,11,Grant Plaza Hotel,97.0,0.73
+Musée Mécanique,museum,37.8092456,-122.415794,North Beach,True,314.7,9,San Remo Hotel,98.0,0.725
+Pier 45,attraction,37.8100167,-122.417676,North Beach,True,314.7,9,San Remo Hotel,98.0,0.725
+Magowan's Infinite Mirror Maze,attraction,37.8101138,-122.4103257,North Beach,True,314.7,9,San Remo Hotel,98.0,0.725
+Fisherman's Wharf,attraction,37.8081325,-122.4165913,North Beach,True,314.7,9,San Remo Hotel,98.0,0.725
+Skystar Wheel - Fisherman’s Wharf,theme_park,37.8087297,-122.413413,North Beach,True,314.7,9,San Remo Hotel,98.0,0.725
+Joe DiMaggio Playground,park,37.802492,-122.4121593,North Beach,True,314.7,9,San Remo Hotel,98.0,0.725
+Kelloch-Velasco Park,park,37.708542,-122.4131634,Visitacion Valley,True,99.7,0,,,0.725
+Yik Oi Huang Peace and Friendship Park,park,37.7123882,-122.4090258,Visitacion Valley,True,99.7,0,,,0.725
+Buena Vista Park,park,37.7683395,-122.4411038,Haight Ashbury,True,115.7,1,Beck's Motor Lodge,202.0,0.722
+Duboce Park,park,37.7698484,-122.4334013,Haight Ashbury,True,115.7,1,Beck's Motor Lodge,202.0,0.722
+Grattan Playground,park,37.7626013,-122.4514978,Haight Ashbury,True,115.7,1,Stanyan Park Hotel,242.0,0.722
+Sunset Tunnel Park,park,37.7662984,-122.4488064,Haight Ashbury,True,115.7,1,Stanyan Park Hotel,242.0,0.722
+Mish House,attraction,37.7727994,-122.4382846,Haight Ashbury,True,115.7,1,Beck's Motor Lodge,202.0,0.722
+Palega Recreation Center,park,37.729346,-122.4098023,Portola,True,102.0,0,,,0.718
+International Art Museum of America,museum,37.7814568,-122.4107385,South of Market,True,947.0,41,The Mosser,76.0,0.715
+Children's Creativity Museum,museum,37.7830728,-122.4016798,South of Market,True,947.0,33,The Mosser,76.0,0.715
+American Bookbinders Museum,museum,37.7812921,-122.4027103,South of Market,True,947.0,28,The Mosser,76.0,0.715
+San Francisco Railway Museum,museum,37.7938022,-122.3936744,Financial District/South Beach,True,554.7,9,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.71
+Embarcadero Plaza,park,37.7949007,-122.3946478,Financial District/South Beach,True,554.7,9,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.71
+Alhambra Theatre,attraction,37.7983283,-122.4219477,Russian Hill,True,231.7,6,San Remo Hotel,98.0,0.71
+Alta Plaza Park,park,37.7911812,-122.4376738,Pacific Heights,True,160.7,3,Cow Hollow Inn & Suites,187.0,0.71
+Douglass Playground,park,37.7478492,-122.4387947,Noe Valley,True,109.0,0,,,0.71
+South Beach Park,park,37.7808532,-122.3881787,Mission Bay,True,164.7,3,Hotel VIA,213.0,0.702
+China Basin Park,park,37.7761309,-122.3884958,Mission Bay,True,164.7,3,Hotel VIA,213.0,0.702
+Boeddeker Park,park,37.7844987,-122.4121194,Tenderloin,True,1044.3,50,The Mosser,76.0,0.7
+Sergeant John Macaulay Park,park,37.7854071,-122.4182205,Tenderloin,True,1044.3,37,Tilden Hotel,82.0,0.7
+United Nations Plaza,attraction,37.7801415,-122.41389,Tenderloin,True,1044.3,29,The Mosser,76.0,0.7
+Asian Art Museum of San Francisco,museum,37.7802455,-122.4159975,Tenderloin,True,1044.3,25,Tilden Hotel,82.0,0.7
+Civic Center Plaza,park,37.7794895,-122.4176099,Tenderloin,True,1044.3,16,Tilden Hotel,82.0,0.7
+Panhandle,park,37.7723094,-122.44742,Golden Gate Park,True,129.3,1,Stanyan Park Hotel,242.0,0.692
+Conservatory of Flowers,attraction,37.7726146,-122.4602244,Golden Gate Park,True,129.3,1,Stanyan Park Hotel,242.0,0.692
+Ulrich Field,park,37.7769444,-122.4477778,Lone Mountain/USF,True,117.7,0,,,0.691
+Benedetti Diamond,park,37.7769444,-122.4480556,Lone Mountain/USF,True,117.7,0,,,0.691
+Tank Hill,park,37.7598663,-122.4475812,Inner Sunset,True,117.7,0,,,0.691
+J.P. Murphy Playground,park,37.7517695,-122.4649159,Inner Sunset,True,117.7,0,,,0.691
+Grand View Park,park,37.7564502,-122.4718395,Inner Sunset,True,117.7,0,,,0.691
+Muriel Leff Mini Park,park,37.7800704,-122.4650128,Inner Richmond,True,121.3,0,,,0.68
+Mountain Lake Park,park,37.7872473,-122.4694492,Inner Richmond,True,121.3,0,,,0.68
+Steinhart Aquarium,aquarium,37.7694853,-122.465976,Golden Gate Park,True,129.3,0,,,0.672
+California Academy of Sciences,museum,37.7698269,-122.4660916,Golden Gate Park,True,129.3,0,,,0.672
+Spreckels Temple of Music,attraction,37.7698764,-122.468569,Golden Gate Park,True,129.3,0,,,0.672
+Music Concourse,park,37.7705478,-122.4676281,Golden Gate Park,True,129.3,0,,,0.672
+Japanese Tea Garden,attraction,37.7703429,-122.4700521,Golden Gate Park,True,129.3,0,,,0.672
+Rose Garden,attraction,37.7720556,-122.4712934,Golden Gate Park,True,129.3,0,,,0.672
+San Francisco Botanical Garden,attraction,37.7673689,-122.4716324,Golden Gate Park,True,129.3,0,,,0.672
+Golden Gate Park,park,37.7693969,-122.4820237,Golden Gate Park,True,129.3,0,,,0.672
+Dutch Windmill,attraction,37.7704405,-122.5094056,Golden Gate Park,True,129.3,0,,,0.672
+Anglers Lodge,attraction,37.7680069,-122.4965845,Golden Gate Park,True,129.3,0,,,0.672
+Murphy Windmill,attraction,37.7650025,-122.5086973,Golden Gate Park,True,129.3,0,,,0.672
+de Young Museum,museum,37.7714977,-122.4687203,Golden Gate Park,True,129.3,0,,,0.672
+San Francisco Ferry Building,attraction,37.795538,-122.3934296,Financial District/South Beach,True,554.7,7,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.67
+Coit Tower,viewpoint,37.8023773,-122.405834,North Beach,True,314.7,6,San Remo Hotel,98.0,0.665
+Pioneer Park,park,37.8027472,-122.4056779,North Beach,True,314.7,6,San Remo Hotel,98.0,0.665
+Balboa Park,park,37.724891,-122.4444046,Outer Mission,True,131.3,0,,,0.665
+Cayuga Park,park,37.7139607,-122.450369,Outer Mission,True,131.3,0,,,0.665
+Museum of Craft and Design,museum,37.7569273,-122.387959,Potrero Hill,True,156.0,0,,,0.658
+Letterform Archive,museum,37.7598247,-122.388244,Potrero Hill,True,156.0,0,,,0.658
+Jackson Park,park,37.7643289,-122.3996264,Potrero Hill,True,156.0,0,,,0.658
+McKinley Square,park,37.7589605,-122.4047716,Potrero Hill,True,156.0,0,,,0.658
+Warm Water Cove Park,park,37.7539713,-122.3833236,Potrero Hill,True,156.0,0,,,0.658
+Potrero Hill Recreation Center,park,37.7562283,-122.3969203,Potrero Hill,True,156.0,0,,,0.658
+Agua Vista Park,park,37.7661934,-122.3861266,Potrero Hill,True,156.0,0,,,0.658
+Crane Cove Park,park,37.7628344,-122.3869691,Potrero Hill,True,156.0,0,,,0.658
+Museo Italo Americano,museum,37.8069681,-122.4314174,Marina,True,246.3,4,Comfort Inn by the Bay,164.0,0.648
+Moscone Recreation Center,park,37.8021343,-122.4331496,Marina,True,246.3,4,Comfort Inn by the Bay,164.0,0.648
+Allyne Park,park,37.7974664,-122.4276609,Marina,True,246.3,4,Comfort Inn by the Bay,164.0,0.648
+Fort Mason,park,37.8063306,-122.4289965,Marina,True,246.3,4,Comfort Inn by the Bay,164.0,0.648
+Harding Park,park,37.722374,-122.4908797,Lakeshore,True,166.0,0,,,0.635
+Rolph Nicol Jr Playground,park,37.7306268,-122.4802647,Lakeshore,True,166.0,0,,,0.635
+Lake Merced Park,park,37.7199319,-122.4934893,Lakeshore,True,166.0,0,,,0.635
+San Francisco Zoo,zoo,37.7328979,-122.5023202,Lakeshore,True,166.0,0,,,0.635
+Crocker Amazon Playground,park,37.71425,-122.430344,Excelsior,True,198.3,1,,,0.633
+Exploratorium,museum,37.8008982,-122.3985255,Financial District/South Beach,True,554.7,5,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.63
+South Park,park,37.7815913,-122.3939711,Financial District/South Beach,True,554.7,5,Hotel VIA,213.0,0.63
+Sutro Baths,attraction,37.7801415,-122.5137957,Outer Richmond,True,195.7,0,,,0.62
+Rochambeau Playground,park,37.784843,-122.4845589,Outer Richmond,True,195.7,0,,,0.62
+Fulton Playground,park,37.7733869,-122.4869387,Outer Richmond,True,195.7,0,,,0.62
+Richmond Playground,park,37.7851396,-122.4781277,Outer Richmond,True,195.7,0,,,0.62
+Argonne Playground,park,37.7794183,-122.4777096,Outer Richmond,True,195.7,0,,,0.62
+Sutro Heights Park,park,37.7774649,-122.5114115,Outer Richmond,True,195.7,0,,,0.62
+Cabrillo Playground,park,37.7728898,-122.4987387,Outer Richmond,True,195.7,0,,,0.62
+Camera Obscura,attraction,37.7782625,-122.5142287,Outer Richmond,True,195.7,0,,,0.62
+Alice Chalmers Playground,park,37.7098257,-122.4466811,Excelsior,True,198.3,0,,,0.612
+Rincon Park,park,37.7912194,-122.3896091,Financial District/South Beach,True,554.7,4,Hotel Griffon,159.0,0.61
+Pier 24,museum,37.7894816,-122.3877314,Financial District/South Beach,True,554.7,4,Hotel Griffon,159.0,0.61
+Marina Green,park,37.8065987,-122.439129,Marina,True,246.3,2,Cow Hollow Inn & Suites,187.0,0.608
+Aptos Playground,park,37.7284428,-122.4664882,West of Twin Peaks,True,221.7,0,,,0.605
+Dorothy W. Erskine Park,park,37.7338785,-122.4394592,West of Twin Peaks,True,221.7,0,,,0.605
+Sunnyside Playground,park,37.7335513,-122.4475023,West of Twin Peaks,True,221.7,0,,,0.605
+Miraloma Playground,park,37.7386308,-122.44934,West of Twin Peaks,True,221.7,0,,,0.605
+Mount Davidson Park,park,37.7387791,-122.4547898,West of Twin Peaks,True,221.7,0,,,0.605
+Koshland Park,park,37.7732544,-122.4267327,Hayes Valley,True,235.0,1,Beck's Motor Lodge,202.0,0.602
+Bernal Heights Park,park,37.7434241,-122.4135074,Bernal Heights,True,224.7,0,,,0.598
+Holly Park,park,37.7372127,-122.4199461,Bernal Heights,True,224.7,0,,,0.598
+Precita Park,park,37.7470735,-122.4120434,Bernal Heights,True,224.7,0,,,0.598
+Coso Square,park,37.7462769,-122.4181006,Bernal Heights,True,224.7,0,,,0.598
+Bernal Recreation Center,park,37.7384647,-122.416177,Bernal Heights,True,224.7,0,,,0.598
+GLBT History Museum,museum,37.7607664,-122.435607,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Mission Dolores Park,park,37.7597615,-122.4271323,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Noe & Beaver Mini Park Community Garden,park,37.7649315,-122.4334573,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Pink Triangle Memorial,park,37.7623451,-122.4361469,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Corona Heights Park,park,37.7647693,-122.4388981,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Harvey Milk Plaza,park,37.7622753,-122.4356915,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Eureka Valley Recreation Center,park,37.7598956,-122.4365559,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Randall Museum,museum,37.7643906,-122.4381827,Castro/Upper Market,True,242.3,1,Beck's Motor Lodge,202.0,0.595
+Levi's Plaza,park,37.8026552,-122.401338,Financial District/South Beach,True,554.7,3,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.59
+Palace of Fine Arts,attraction,37.8029181,-122.448385,Marina,True,246.3,1,"Infinity Hotel San Francisco, Tapestry Collection By Hilton",256.0,0.588
+Alamo Square Historic District,attraction,37.7771517,-122.4349713,Hayes Valley,True,235.0,0,,,0.582
+Painted Ladies,attraction,37.7762241,-122.4327862,Hayes Valley,True,235.0,0,,,0.582
+Alamo Square,attraction,37.7763606,-122.4346963,Hayes Valley,True,235.0,0,,,0.582
+Raymond Kimbell Playground,park,37.7829894,-122.4352045,Western Addition,True,348.0,2,The Hotel Majestic,195.0,0.578
+McCoppin Square,park,37.7438082,-122.4800818,Sunset/Parkside,True,289.0,0,,,0.552
+Sunset Playground,park,37.756597,-122.4868689,Sunset/Parkside,True,289.0,0,,,0.552
+West Sunset Playground,park,37.7495277,-122.4980607,Sunset/Parkside,True,289.0,0,,,0.552
+Sigmund Stern Recreation Grove,park,37.7360663,-122.4785799,Sunset/Parkside,True,289.0,0,,,0.552
+Pine Lake Park,park,37.7364926,-122.4863802,Sunset/Parkside,True,289.0,0,,,0.552
+Parkside Square,park,37.7379819,-122.4839028,Sunset/Parkside,True,289.0,0,,,0.552
+Larsen Park,park,37.7393058,-122.4760098,Sunset/Parkside,True,289.0,0,,,0.552
+Sunset Dunes,park,37.7497668,-122.5083713,Sunset/Parkside,True,289.0,0,,,0.552
+Milton Myer Recreation Center,park,37.7296529,-122.376915,Bayview Hunters Point,True,613.3,0,,,0.522
+Silver Terrace Playground,park,37.7329239,-122.4031382,Bayview Hunters Point,True,613.3,0,,,0.522
+Candlestick Point State Recreation Area,park,37.7171518,-122.3829973,Bayview Hunters Point,True,613.3,0,,,0.522
+Adam Rodgers Park,park,37.7310335,-122.3839421,Bayview Hunters Point,True,613.3,0,,,0.522
+Bayview Playground,park,37.7259727,-122.3932436,Bayview Hunters Point,True,613.3,0,,,0.522
+Bayview Park,park,37.7151452,-122.3926911,Bayview Hunters Point,True,613.3,0,,,0.522
+Youngblood-Coleman Playground,park,37.7387465,-122.3846014,Bayview Hunters Point,True,613.3,0,,,0.522
+Little Hollywood Park,park,37.7099855,-122.3981991,Bayview Hunters Point,True,613.3,0,,,0.522
+Hilltop Park,park,37.732887,-122.3834937,Bayview Hunters Point,True,613.3,0,,,0.522
+Gilman Playground,park,37.7172465,-122.3881291,Bayview Hunters Point,True,613.3,0,,,0.522
+Southern Exposure,museum,37.759331,-122.4114628,Mission,True,973.0,0,,,0.508
+Rolph Playground,park,37.7498326,-122.4062282,Mission,True,973.0,0,,,0.508
+Garfield Square,park,37.7502172,-122.4122541,Mission,True,973.0,0,,,0.508
+Potrero Del Sol Park,park,37.750457,-122.4051304,Mission,True,973.0,0,,,0.508
+Juri Commons,park,37.7494828,-122.4219967,Mission,True,973.0,0,,,0.508
+Mission Playground,park,37.7593888,-122.4221578,Mission,True,973.0,0,,,0.508
+Japantown Peace Gallery,museum,37.7857378,-122.4294507,Japantown,False,81.3,5,Music City Hotel,94.0,0.34
+Japan Town Peace Plaza,park,37.7852196,-122.4297624,Japantown,False,81.3,5,Music City Hotel,94.0,0.34
+Jessica Silverman,gallery,37.7928438,-122.4061396,Chinatown,False,169.0,41,The Mosser,76.0,0.328
+"Willie ""Woo Woo"" Wong Park",park,37.7935842,-122.4071041,Chinatown,False,169.0,40,The Mosser,76.0,0.328
+Chinese Historical Society of America,museum,37.7938567,-122.4088198,Chinatown,False,169.0,38,Tilden Hotel,82.0,0.328
+Empire Park,park,37.7942695,-122.4038503,Chinatown,False,169.0,30,The Herbert Hotel,83.0,0.328
+Woh Hei Yuen Recreation Center,park,37.795889,-122.4103602,Chinatown,False,169.0,29,"Golden Gate Hotel, San Francisco",96.0,0.328
+San Francisco Historical Society Museum,museum,37.794275,-122.4036121,Chinatown,False,169.0,28,The Herbert Hotel,83.0,0.328
+Bank of Canton (former Chinese Telephone Exchange),attraction,37.7950734,-122.4062668,Chinatown,False,169.0,28,The Herbert Hotel,83.0,0.328
+41ross,gallery,37.7955742,-122.4074209,Chinatown,False,169.0,26,"Golden Gate Hotel, San Francisco",96.0,0.328
+Transamerica Redwood Park,park,37.7952428,-122.4022419,Chinatown,False,169.0,24,"Golden Gate Hotel, San Francisco",96.0,0.328
+Foster Gwin Gallery,gallery,37.7958799,-122.4032543,Chinatown,False,169.0,23,"Golden Gate Hotel, San Francisco",96.0,0.328
+Lyon Steps,viewpoint,37.7928413,-122.4464871,Presidio,False,6.0,1,"Infinity Hotel San Francisco, Tapestry Collection By Hilton",256.0,0.32
+Mary Ellen Pleasant Memorial Park,park,37.787538,-122.4269192,Pacific Heights,False,160.7,8,Music City Hotel,94.0,0.31
+Lover's Rock,attraction,37.7139428,-122.4254366,McLaren Park,False,11.7,1,,,0.305
+Tokaido Arts,gallery,37.7850506,-122.4312607,Japantown,False,81.3,3,Holiday Inn San Francisco-Golden Gateway by IHG,167.0,0.3
+Inspiration Point,viewpoint,37.7922232,-122.4582622,Presidio,False,6.0,0,,,0.3
+Immigrant Point Overlook,viewpoint,37.7961682,-122.477875,Presidio,False,6.0,0,,,0.3
+Golden Gate Overlook,viewpoint,37.8040128,-122.4766999,Presidio,False,6.0,0,,,0.3
+Pacific Overlook,viewpoint,37.8008203,-122.4779624,Presidio,False,6.0,0,,,0.3
+National Cemetery Overlook,viewpoint,37.7974636,-122.465119,Presidio,False,6.0,0,,,0.3
+Golden Gate Bridge overlook,viewpoint,37.804076,-122.4778056,Presidio,False,6.0,0,,,0.3
+Battery East,viewpoint,37.8076013,-122.472601,Presidio,False,6.0,0,,,0.3
+Fort Point Viewpoint,viewpoint,37.8084683,-122.4729743,Presidio,False,6.0,0,,,0.3
+Welcome Center,attraction,37.8077769,-122.4748645,Presidio,False,6.0,0,,,0.3
+Greater Farallones Marine Sanctuary Visitor Center,museum,37.805428,-122.4670591,Presidio,False,6.0,0,,,0.3
+Military Intelligence Service Historic Learning Center,museum,37.8028313,-122.4627073,Presidio,False,6.0,0,,,0.3
+Field Station,museum,37.8036624,-122.4557607,Presidio,False,6.0,0,,,0.3
+Outpost Meadow,park,37.8033975,-122.458105,Presidio,False,6.0,0,,,0.3
+China Beach,park,37.7880625,-122.4912406,Seacliff,False,10.3,0,,,0.292
+Broadway Tunnel West Mini Park,park,37.7964407,-122.4174368,Russian Hill,False,231.7,16,Music City Hotel,94.0,0.29
+Coit Tower & Bay Bridge view,viewpoint,37.7994183,-122.4174012,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+View on Golden Gate Bridge & Richardson Bay,viewpoint,37.8034799,-122.420047,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Alcatraz and Hyde St Pier ships,viewpoint,37.8035004,-122.4216801,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Ghirardelli Chocolate Experience,attraction,37.8059144,-122.42333,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Sue & Phil Marineau View Terrace,viewpoint,37.8041472,-122.421056,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Col Gallery,gallery,37.8061953,-122.423189,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Real Old Paper,gallery,37.8063838,-122.4215609,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+National Maritime Museum,museum,37.80641,-122.4238997,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+George Sterling Park,park,37.8013881,-122.4203426,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Molinari Mana Park,park,37.8000928,-122.4152979,Russian Hill,False,231.7,11,San Remo Hotel,98.0,0.29
+Coit Tower & East Bay,viewpoint,37.8002518,-122.4183953,Russian Hill,False,231.7,10,San Remo Hotel,98.0,0.29
+Cable Car Turntable (Hyde & Beach),attraction,37.8070414,-122.4212372,Russian Hill,False,231.7,10,San Remo Hotel,98.0,0.29
+Umbrella Alley,attraction,37.8063156,-122.4211915,Russian Hill,False,231.7,10,San Remo Hotel,98.0,0.29
+Joseph Conrad Square,park,37.8066119,-122.4191372,Russian Hill,False,231.7,10,San Remo Hotel,98.0,0.29
+Fay Park,park,37.8029028,-122.4178775,Russian Hill,False,231.7,10,San Remo Hotel,98.0,0.29
+Philosopher's Hill and Labyrinth,attraction,37.7199499,-122.4203951,McLaren Park,False,11.7,0,,,0.285
+Gambier Plaza,attraction,37.7243208,-122.4208026,McLaren Park,False,11.7,0,,,0.285
+Hidden Bridge,attraction,37.7213634,-122.4146322,McLaren Park,False,11.7,0,,,0.285
+Lands End Point,viewpoint,37.7877384,-122.5056631,Lincoln Park,False,21.7,0,,,0.278
+Eagle's Point Overlook,viewpoint,37.7867323,-122.494814,Lincoln Park,False,21.7,0,,,0.278
+Dead Man's Point,viewpoint,37.7878794,-122.4996478,Lincoln Park,False,21.7,0,,,0.278
+"Lands End Trail Eagles Point, 916 El Camino Del Mar, San Francisco, CA 94121, USA",viewpoint,37.7866963,-122.4948298,Lincoln Park,False,21.7,0,,,0.278
+Mile Rock Overlook,viewpoint,37.7841261,-122.509293,Lincoln Park,False,21.7,0,,,0.278
+3-way Russian Hill view,viewpoint,37.798486,-122.4172351,Russian Hill,False,231.7,9,San Remo Hotel,98.0,0.27
+Gallery-O-Rama,gallery,37.7944672,-122.4213442,Russian Hill,False,231.7,9,Music City Hotel,94.0,0.27
+Christmas Tree Point,viewpoint,37.7549299,-122.4466425,Twin Peaks,False,37.0,0,,,0.27
+Kite Hill Open Space,park,37.7583453,-122.4415858,Twin Peaks,False,37.0,0,,,0.27
+Seward Mini Park,park,37.7576361,-122.4400041,Twin Peaks,False,37.0,0,,,0.27
+Seward Street Slides,attraction,37.7577828,-122.4399101,Twin Peaks,False,37.0,0,,,0.27
+Bay Bridge Trail Lookout,viewpoint,37.8107934,-122.3633297,Treasure Island,False,39.0,0,,,0.262
+Yerba Buena Island Vista Point,viewpoint,37.8100646,-122.3629542,Treasure Island,False,39.0,0,,,0.262
+Buckeye Grove,park,37.812422,-122.3707313,Treasure Island,False,39.0,0,,,0.262
+Panorama Park,park,37.8105465,-122.3686666,Treasure Island,False,39.0,0,,,0.262
+Clipper Cove Beach,park,37.8141607,-122.3703469,Treasure Island,False,39.0,0,,,0.262
+Cityside Park,park,37.8195749,-122.3739276,Treasure Island,False,39.0,0,,,0.262
+Waterfront Plaza,park,37.8168919,-122.3722123,Treasure Island,False,39.0,0,,,0.262
+Causeway Park,park,37.8154367,-122.3714745,Treasure Island,False,39.0,0,,,0.262
+Signal Point Park,park,37.8101048,-122.3664586,Treasure Island,False,39.0,0,,,0.262
+Cultural Park,park,37.8181477,-122.3719332,Treasure Island,False,39.0,0,,,0.262
+Clipper Cove,park,37.8164108,-122.3702303,Treasure Island,False,39.0,0,,,0.262
+Willow Bridge Park,park,37.8133785,-122.3626464,Treasure Island,False,39.0,0,,,0.262
+Marina Plaza,park,37.8171125,-122.370971,Treasure Island,False,39.0,0,,,0.262
+688 Gallery,gallery,37.7889435,-122.4116382,Nob Hill,False,272.7,48,The Mosser,76.0,0.26
+John Pence Gallery,gallery,37.7877471,-122.4141586,Nob Hill,False,272.7,46,The Mosser,76.0,0.26
+Gallery 444,gallery,37.7883076,-122.4091718,Nob Hill,False,272.7,46,The Mosser,76.0,0.26
+Rebecca Camacho Presents,gallery,37.7887321,-122.4133781,Nob Hill,False,272.7,46,The Mosser,76.0,0.26
+Chloe Gallery,gallery,37.7883209,-122.4090678,Nob Hill,False,272.7,46,The Mosser,76.0,0.26
+Hashimoto Contemporary,gallery,37.788679,-122.4138067,Nob Hill,False,272.7,45,The Mosser,76.0,0.26
+Glass Rice,gallery,37.7886722,-122.4138515,Nob Hill,False,272.7,45,The Mosser,76.0,0.26
+Vanitas Contemporary,gallery,37.7882737,-122.4154287,Nob Hill,False,272.7,44,The Mosser,76.0,0.26
+Soft Times,gallery,37.7882796,-122.4153677,Nob Hill,False,272.7,44,The Mosser,76.0,0.26
+California and Powell streets,attraction,37.7920515,-122.4091846,Nob Hill,False,272.7,43,The Mosser,76.0,0.26
+Smaart Gallery & Studio,gallery,37.7879651,-122.4175972,Nob Hill,False,272.7,38,Tilden Hotel,82.0,0.26
+Modern Eden Gallery,gallery,37.7880596,-122.41866,Nob Hill,False,272.7,37,Tilden Hotel,82.0,0.26
+Antique Vibrator Museum,museum,37.7918896,-122.4207653,Nob Hill,False,272.7,18,Music City Hotel,94.0,0.26
+Skyline,viewpoint,37.7982407,-122.4136364,Nob Hill,False,272.7,14,"Golden Gate Hotel, San Francisco",96.0,0.26
+John Wickett Museum of Exotica,museum,37.7845909,-122.4443124,Presidio Heights,False,59.0,0,,,0.255
+San Francisco Fire Department Pioneer Museum,museum,37.785769,-122.4467992,Presidio Heights,False,59.0,0,,,0.255
+Topaz Open Space,park,37.7417356,-122.4361222,Glen Park,False,69.3,0,,,0.247
+Fairmount Open Space,park,37.7384253,-122.4291652,Glen Park,False,69.3,0,,,0.247
+Bosworth Street Open Space,park,37.7345531,-122.4374179,Glen Park,False,69.3,0,,,0.247
+Cable Car Turntable (Taylor & Bay),attraction,37.8052318,-122.4152364,North Beach,False,314.7,10,San Remo Hotel,98.0,0.245
+Paul Thiebaud Gallery,gallery,37.8035714,-122.4140055,North Beach,False,314.7,10,San Remo Hotel,98.0,0.245
+Shields Orizaba Rocky Outcrop,viewpoint,37.7180883,-122.4625774,Oceanview/Merced/Ingleside,False,96.0,0,,,0.232
+Randolph & Bright Mini Park,park,37.714515,-122.4637039,Oceanview/Merced/Ingleside,False,96.0,0,,,0.232
+Lakeview and Ashton Mini Park,park,37.7180817,-122.4626647,Oceanview/Merced/Ingleside,False,96.0,0,,,0.232
+Tara Street Park,park,37.7212352,-122.4486314,Oceanview/Merced/Ingleside,False,96.0,0,,,0.232
+Cable Car Turntable (Powell & Market),attraction,37.7847109,-122.4076986,Financial District/South Beach,False,554.7,48,The Mosser,76.0,0.23
+Wessling Contemporary,gallery,37.7873048,-122.4051185,Financial District/South Beach,False,554.7,45,The Mosser,76.0,0.23
+The View Lounge,viewpoint,37.7854136,-122.4043265,Financial District/South Beach,False,554.7,44,The Mosser,76.0,0.23
+Speciality Shops Art Gallery,gallery,37.7885093,-122.4060724,Financial District/South Beach,False,554.7,44,The Mosser,76.0,0.23
+Sin Titulo,gallery,37.7894849,-122.407407,Financial District/South Beach,False,554.7,44,The Mosser,76.0,0.23
+Montague Gallery,gallery,37.7891995,-122.4079004,Financial District/South Beach,False,554.7,44,The Mosser,76.0,0.23
+Serge Sorokko Gallery,gallery,37.7903494,-122.4057332,Financial District/South Beach,False,554.7,44,The Mosser,76.0,0.23
+Caldwell Synder Gallery,gallery,37.7893121,-122.4059848,Financial District/South Beach,False,554.7,44,The Mosser,76.0,0.23
+Heaven Art Gallery,gallery,37.7911869,-122.4056061,Financial District/South Beach,False,554.7,43,The Mosser,76.0,0.23
+Gefen Gallery,gallery,37.7892493,-122.4054891,Financial District/South Beach,False,554.7,43,The Mosser,76.0,0.23
+Fraenkel Gallery,gallery,37.7877457,-122.4042966,Financial District/South Beach,False,554.7,42,The Mosser,76.0,0.23
+Blue Stream Gallery & Wine,gallery,37.792195,-122.4059898,Financial District/South Beach,False,554.7,41,The Mosser,76.0,0.23
+Annie St Plaza,park,37.7869717,-122.4014153,Financial District/South Beach,False,554.7,39,The Mosser,76.0,0.23
+111 Minna,gallery,37.7874165,-122.3993312,Financial District/South Beach,False,554.7,33,The Mosser,76.0,0.23
+Ecker Square,park,37.7896269,-122.3987125,Financial District/South Beach,False,554.7,28,The Mosser,76.0,0.23
+Berggruen Gallery,gallery,37.7856328,-122.3992407,Financial District/South Beach,False,554.7,27,The Mosser,76.0,0.23
+Rooftop Park,park,37.7890489,-122.397894,Financial District/South Beach,False,554.7,24,The Mosser,76.0,0.23
+Salesforce Park Cable Car,attraction,37.7902007,-122.3966321,Financial District/South Beach,False,554.7,16,The Mosser,76.0,0.23
+Salesforce Park,park,37.7891167,-122.3968711,Financial District/South Beach,False,554.7,16,The Mosser,76.0,0.23
+Maritime Plaza,park,37.7955872,-122.3996226,Financial District/South Beach,False,554.7,15,Grant Plaza Hotel,97.0,0.23
+50 Beale Street Plaza,park,37.7916178,-122.3969783,Financial District/South Beach,False,554.7,14,Grant Plaza Hotel,97.0,0.23
+Urban Park,park,37.7909754,-122.3953235,Financial District/South Beach,False,554.7,12,Grant Plaza Hotel,97.0,0.23
+Autodesk Gallery,gallery,37.794149,-122.394787,Financial District/South Beach,False,554.7,10,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.23
+PG&E Plaza,park,37.7875204,-122.393955,Financial District/South Beach,False,554.7,10,Hotel Griffon,159.0,0.23
+San Francisco Sea Scout Base,museum,37.8074682,-122.42618,Russian Hill,False,231.7,7,Comfort Inn by the Bay,164.0,0.23
+Musical Stairs,attraction,37.8100175,-122.410352,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Bay Cruise Line,attraction,37.8088929,-122.4113668,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Whale Tours,attraction,37.8087621,-122.4100559,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Museum of 3D Illusions,museum,37.8084086,-122.4132113,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Berz Gallery Of African Art,gallery,37.80119,-122.4076232,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Made in San Francisco,gallery,37.8083805,-122.4136609,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Eden Fine Art,gallery,37.8080243,-122.4163374,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Pier 39,attraction,37.8099279,-122.4101815,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Ripley's Believe it or Not,museum,37.8079817,-122.4154203,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Frank Cresci Plaza,park,37.8071558,-122.4153115,North Beach,False,314.7,9,San Remo Hotel,98.0,0.225
+Visitacion Valley Greenway,park,37.7147743,-122.4058532,Visitacion Valley,False,99.7,0,,,0.225
+Psychedelic SF,gallery,37.7701429,-122.4451402,Haight Ashbury,False,115.7,1,Stanyan Park Hotel,242.0,0.222
+Counterculture Museum,museum,37.7699366,-122.4467696,Haight Ashbury,False,115.7,1,Stanyan Park Hotel,242.0,0.222
+Jimmy Hendrix house,attraction,37.770058,-122.4474656,Haight Ashbury,False,115.7,1,Stanyan Park Hotel,242.0,0.222
+Matter of Trust Eco-Home,attraction,37.7677347,-122.4501479,Haight Ashbury,False,115.7,1,Stanyan Park Hotel,242.0,0.222
+Cityc,viewpoint,37.7702949,-122.4366806,Haight Ashbury,False,115.7,1,Beck's Motor Lodge,202.0,0.222
+Grateful Dead House,attraction,37.768688,-122.4464232,Haight Ashbury,False,115.7,1,Stanyan Park Hotel,242.0,0.222
+Mt. Olympus,park,37.7633216,-122.4455431,Haight Ashbury,False,115.7,1,Stanyan Park Hotel,242.0,0.222
+Adah's Stairway Garden,park,37.7700916,-122.438917,Haight Ashbury,False,115.7,1,Beck's Motor Lodge,202.0,0.222
+Luggage Store Gallery,gallery,37.781934,-122.4103655,South of Market,False,947.0,41,The Mosser,76.0,0.215
+The Parks at 5M,park,37.7813912,-122.4066388,South of Market,False,947.0,37,The Mosser,76.0,0.215
+Siy Gallery,gallery,37.7780953,-122.4064466,South of Market,False,947.0,18,The Mosser,76.0,0.215
+Langton Labs,gallery,37.7770629,-122.4094384,South of Market,False,947.0,17,The Mosser,76.0,0.215
+Alter Space,gallery,37.7770557,-122.4108319,South of Market,False,947.0,15,Tilden Hotel,82.0,0.215
+Victoria Manalo Draves Park,park,37.7770139,-122.4059704,South of Market,False,947.0,14,The Mosser,76.0,0.215
+Cottage Row Mini Park,park,37.7864568,-122.4323255,Pacific Heights,False,160.7,3,Holiday Inn San Francisco-Golden Gateway by IHG,167.0,0.21
+Art Haus,gallery,37.751364,-122.4312389,Noe Valley,False,109.0,0,,,0.21
+Noe Valley Courts,park,37.7514069,-122.4389214,Noe Valley,False,109.0,0,,,0.21
+Duncan-Castro Open Space,park,37.7460853,-122.4334138,Noe Valley,False,109.0,0,,,0.21
+29th & Diamond Open Space,park,37.7436523,-122.4352533,Noe Valley,False,109.0,0,,,0.21
+Noe Valley Town Square,park,37.751374,-122.4289796,Noe Valley,False,109.0,0,,,0.21
+Jack Early Park,park,37.8048739,-122.4081699,North Beach,False,314.7,8,San Remo Hotel,98.0,0.205
+Mission Creek Park,park,37.7722816,-122.3952254,Mission Bay,False,164.7,3,Hotel VIA,213.0,0.202
+Mission Bay Commons,park,37.770984,-122.3879715,Mission Bay,False,164.7,3,Hotel VIA,213.0,0.202
+Mission Bay Kids Park,park,37.7723264,-122.392719,Mission Bay,False,164.7,3,Hotel VIA,213.0,0.202
+Parklab,park,37.7707432,-122.3920774,Mission Bay,False,164.7,3,Hotel VIA,213.0,0.202
+Boom & Bust Course,theme_park,37.7708543,-122.3900545,Mission Bay,False,164.7,3,Hotel VIA,213.0,0.202
+Cityscape Lounge,viewpoint,37.7853003,-122.4109326,Tenderloin,False,1044.3,50,The Mosser,76.0,0.2
+Art Thou Gallery,gallery,37.7870902,-122.4092141,Tenderloin,False,1044.3,49,The Mosser,76.0,0.2
+Mini Mart,gallery,37.7865849,-122.4152527,Tenderloin,False,1044.3,48,The Mosser,76.0,0.2
+Jonathan Carver Moore,gallery,37.7829786,-122.409737,Tenderloin,False,1044.3,48,The Mosser,76.0,0.2
+tiat,gallery,37.7861941,-122.4081308,Tenderloin,False,1044.3,47,The Mosser,76.0,0.2
+Tenderloin Museum,museum,37.783915,-122.4141209,Tenderloin,False,1044.3,46,The Mosser,76.0,0.2
+Tenderloin Children's Playground,park,37.7848382,-122.4153012,Tenderloin,False,1044.3,46,The Mosser,76.0,0.2
+Book & Job Gallery,gallery,37.7863435,-122.4171123,Tenderloin,False,1044.3,41,Tilden Hotel,82.0,0.2
+Turk-Hyde Mini Park,park,37.7827484,-122.4159872,Tenderloin,False,1044.3,41,The Mosser,76.0,0.2
+Urban Alchemy Oasis,park,37.7828319,-122.4155574,Tenderloin,False,1044.3,41,The Mosser,76.0,0.2
+Moth Belly Gallery,gallery,37.7863706,-122.4180377,Tenderloin,False,1044.3,39,Tilden Hotel,82.0,0.2
+Modernism,gallery,37.7843341,-122.4182541,Tenderloin,False,1044.3,37,Tilden Hotel,82.0,0.2
+"Mr. and Mrs. George F. Jewett, Jr. Exhibit Gallery",gallery,37.7789259,-122.415593,Tenderloin,False,1044.3,19,Tilden Hotel,82.0,0.2
+The Commons,park,37.7764648,-122.4164266,South of Market,False,947.0,9,SoMa House,99.0,0.195
+McLaren Lodge,attraction,37.7718586,-122.4547398,Golden Gate Park,False,129.3,1,Stanyan Park Hotel,242.0,0.192
+Hippie Hill,park,37.7698546,-122.457878,Golden Gate Park,False,129.3,1,Stanyan Park Hotel,242.0,0.192
+Angelo Rossi Park,park,37.7788208,-122.4574369,Lone Mountain/USF,False,117.7,0,,,0.191
+Golden Gate Heights Park,park,37.7499585,-122.4695653,Inner Sunset,False,117.7,0,,,0.191
+Green Hairstreak Corridor - Quintara Steps,park,37.7488148,-122.471542,Inner Sunset,False,117.7,0,,,0.191
+Green Hairstreak Corridor - 14th Avenue & Pacheco,park,37.7522533,-122.4707497,Inner Sunset,False,117.7,0,,,0.191
+Green Hairstreak Corridor - 12th and Pacheco,park,37.7519803,-122.4687292,Inner Sunset,False,117.7,0,,,0.191
+Green Hairstreak Corridor - Aerial Steps (access point),park,37.7524594,-122.4705781,Inner Sunset,False,117.7,0,,,0.191
+Green Hairstreak Corridor - Aloha & Lomita,park,37.7580106,-122.4727022,Inner Sunset,False,117.7,0,,,0.191
+Green Hairstreak Corridor - Mount Steps (access point),park,37.7542454,-122.471326,Inner Sunset,False,117.7,0,,,0.191
+Rocky Outcrop,park,37.7537993,-122.4708465,Inner Sunset,False,117.7,0,,,0.191
+Rossi Playground Edward St Annex,park,37.777897,-122.4578276,Lone Mountain/USF,False,117.7,0,,,0.191
+15th Avenue Steps,park,37.7595558,-122.4723501,Inner Sunset,False,117.7,0,,,0.191
+Grandview Open Space,park,37.7549649,-122.4724281,Inner Sunset,False,117.7,0,,,0.191
+Mandalay Lane Park,park,37.7507231,-122.4714214,Inner Sunset,False,117.7,0,,,0.191
+The Crossing at East Cut,park,37.7898462,-122.3933129,Financial District/South Beach,False,554.7,8,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.19
+Filbert Steps,attraction,37.8019269,-122.405035,North Beach,False,314.7,7,San Remo Hotel,98.0,0.185
+Waterfront Plaza,park,37.8059077,-122.4061914,North Beach,False,314.7,7,San Remo Hotel,98.0,0.185
+Avenue 12 Gallery,gallery,37.7862599,-122.4712443,Inner Richmond,False,121.3,0,,,0.18
+Strawberry Hill,viewpoint,37.7686676,-122.4755124,Golden Gate Park,False,129.3,0,,,0.172
+Pioneer Log Cabin,attraction,37.7708127,-122.4751667,Golden Gate Park,False,129.3,0,,,0.172
+Chinese Pavillion,attraction,37.768379,-122.47361,Golden Gate Park,False,129.3,0,,,0.172
+Hamon Tower,viewpoint,37.7720355,-122.4683273,Golden Gate Park,False,129.3,0,,,0.172
+Bay Lights Viewpoint,viewpoint,37.7874795,-122.3913286,Financial District/South Beach,False,554.7,7,Hotel Griffon,159.0,0.17
+Bayside History Walk,attraction,37.7975489,-122.3955776,Financial District/South Beach,False,554.7,7,"Club Quarters Hotel Embarcadero, San Francisco",113.0,0.17
+Emerald Park,park,37.7867988,-122.3915259,Financial District/South Beach,False,554.7,7,Hotel Griffon,159.0,0.17
+Greenwich Steps,attraction,37.8027909,-122.4053428,North Beach,False,314.7,6,San Remo Hotel,98.0,0.165
+Cayuga & Lamartine mini park,park,37.7303526,-122.432957,Outer Mission,False,131.3,0,,,0.165
+Lessing & Sears Mini Park,park,37.708645,-122.4553506,Outer Mission,False,131.3,0,,,0.165
+Misalignment Museum,museum,37.7679085,-122.38891,Mission Bay,False,164.7,1,LUMA Hotel San Francisco,226.0,0.162
+Koret Quad,park,37.7681667,-122.3918695,Mission Bay,False,164.7,1,LUMA Hotel San Francisco,226.0,0.162
+UCSF Mission Bay Park,park,37.7688712,-122.3921469,Mission Bay,False,164.7,1,LUMA Hotel San Francisco,226.0,0.162
+Bayfront Park,park,37.7682045,-122.3856329,Mission Bay,False,164.7,1,LUMA Hotel San Francisco,226.0,0.162
+Jefferson Square,park,37.7818032,-122.4256688,Western Addition,False,348.0,6,Music City Hotel,94.0,0.158
+Maracuja Gallery,gallery,37.7584019,-122.3949711,Potrero Hill,False,156.0,0,,,0.158
+hugomento: Storied Art & Objects,gallery,37.7578219,-122.3889036,Potrero Hill,False,156.0,0,,,0.158
+Esprit Park,park,37.7610095,-122.3910144,Potrero Hill,False,156.0,0,,,0.158
+Minnesota Grove,park,37.7536073,-122.389763,Potrero Hill,False,156.0,0,,,0.158
+Woods Yard Park,park,37.7576578,-122.3906932,Potrero Hill,False,156.0,0,,,0.158
+Starr King Open Space,park,37.7535769,-122.4000212,Potrero Hill,False,156.0,0,,,0.158
+Mariposa Park,park,37.7646208,-122.3915526,Potrero Hill,False,156.0,0,,,0.158
+Benches Park,park,37.7619473,-122.4054317,Potrero Hill,False,156.0,0,,,0.158
+Progress Park,park,37.7537432,-122.3912037,Potrero Hill,False,156.0,0,,,0.158
+Dogpatch Arts Plaza,park,37.7615964,-122.3918145,Potrero Hill,False,156.0,0,,,0.158
+Pennsylvania Garden,park,37.7631509,-122.3933417,Potrero Hill,False,156.0,0,,,0.158
+Andrea Schwartz Gallery,gallery,37.7791827,-122.3973191,South of Market,False,947.0,7,The Mosser,76.0,0.155
+Rincon Place,park,37.7883842,-122.3914939,Financial District/South Beach,False,554.7,6,Hotel Griffon,159.0,0.15
+Museum of Russian Culture,museum,37.7852071,-122.44136,Pacific Heights,False,160.7,0,,,0.15
+Baker & Broderick Mini Park,park,37.785635,-122.4425677,Pacific Heights,False,160.7,0,,,0.15
+moscone dog play area,park,37.8016987,-122.434566,Marina,False,246.3,4,Comfort Inn by the Bay,164.0,0.148
+Patricia's Green,park,37.7762302,-122.4244348,Hayes Valley,False,235.0,3,"Bei San Francisco, Trademark Collection By Wyndham",123.0,0.143
+CCA Wattis Institute for Contemporary Arts,museum,37.7680486,-122.3982327,Mission Bay,False,164.7,0,,,0.142
+Daggett Park,park,37.7668918,-122.3964437,Mission Bay,False,164.7,0,,,0.142
+Lake Merced Sports Center,park,37.7254875,-122.4994167,Lakeshore,False,166.0,0,,,0.135
+Fairy Circle,park,37.7229871,-122.4781764,Lakeshore,False,166.0,0,,,0.135
+Secret Garden,park,37.7232459,-122.4780564,Lakeshore,False,166.0,0,,,0.135
+Observation Deck,viewpoint,37.7141735,-122.5032578,Lakeshore,False,166.0,0,,,0.135
+Robert Pender Park,park,37.7180664,-122.4780018,Lakeshore,False,166.0,0,,,0.135
+Greenie's Conservation Corner,park,37.7322306,-122.5026769,Lakeshore,False,166.0,0,,,0.135
+Brotherhood-Head Mini Park,park,37.7143223,-122.4755768,Lakeshore,False,166.0,0,,,0.135
+Tint Gallery,gallery,37.7747795,-122.4227285,Hayes Valley,False,235.0,2,"Bei San Francisco, Trademark Collection By Wyndham",123.0,0.122
+The Parapet,viewpoint,37.7778534,-122.5121831,Outer Richmond,False,195.7,0,,,0.12
+Point Lobos,viewpoint,37.7810598,-122.5143776,Outer Richmond,False,195.7,0,,,0.12
+North Observation Deck,viewpoint,37.7787999,-122.5140691,Outer Richmond,False,195.7,0,,,0.12
+Lands End Overlook,viewpoint,37.7805604,-122.5119942,Outer Richmond,False,195.7,0,,,0.12
+Lifesaving Station Overlook,viewpoint,37.7834082,-122.5113719,Outer Richmond,False,195.7,0,,,0.12
+Ocean Terrace Overlook,viewpoint,37.7806293,-122.5102913,Outer Richmond,False,195.7,0,,,0.12
+Richmond Recreation Center,park,37.783272,-122.4779867,Outer Richmond,False,195.7,0,,,0.12
+Argonne Community Garden,park,37.7739909,-122.4740745,Outer Richmond,False,195.7,0,,,0.12
+Margaret S. Hayward Playground,park,37.780873,-122.4254976,Western Addition,False,348.0,4,Hotel Epik,134.0,0.118
+Watertower View,viewpoint,37.7231913,-122.4245406,Excelsior,False,198.3,0,,,0.112
+Excelsior Playground,park,37.7203442,-122.433238,Excelsior,False,198.3,0,,,0.112
+Naples Green,park,37.7140634,-122.4363032,Excelsior,False,198.3,0,,,0.112
+Athens Avalon Greens Terace,park,37.7249694,-122.4259715,Excelsior,False,198.3,0,,,0.112
+Golden White House,attraction,37.8025416,-122.4465308,Marina,False,246.3,2,Cow Hollow Inn & Suites,187.0,0.107
+Mt. Davidson Vista Point,viewpoint,37.7384531,-122.4531814,West of Twin Peaks,False,221.7,0,,,0.105
+Gregangelo Museum,attraction,37.7327027,-122.4684495,West of Twin Peaks,False,221.7,0,,,0.105
+Marietta Green Space,park,37.7416561,-122.4487997,West of Twin Peaks,False,221.7,0,,,0.105
+Terrace Green Park,park,37.7367601,-122.4648869,West of Twin Peaks,False,221.7,0,,,0.105
+Junipero Serra Playground,park,37.7247443,-122.4737813,West of Twin Peaks,False,221.7,0,,,0.105
+Edgehill Mountain Open Space,park,37.741928,-122.4598405,West of Twin Peaks,False,221.7,0,,,0.105
+West Portal Playground,park,37.7418471,-122.4650559,West of Twin Peaks,False,221.7,0,,,0.105
+Sunnyside Conservatory,park,37.7320221,-122.4407803,West of Twin Peaks,False,221.7,0,,,0.105
+Baden-Joost Mini Park,park,37.7327466,-122.4408553,West of Twin Peaks,False,221.7,0,,,0.105
+Hailey Malaika Olympia Clarke,gallery,37.7723395,-122.4294183,Hayes Valley,False,235.0,1,Beck's Motor Lodge,202.0,0.103
+Ella Hill Hutch Community Center,park,37.7794323,-122.429298,Western Addition,False,348.0,3,Hotel Epik,134.0,0.098
+Inclusions Gallery,gallery,37.7390513,-122.4154226,Bernal Heights,False,224.7,0,,,0.097
+Bradford Street,attraction,37.7373339,-122.4097114,Bernal Heights,False,224.7,0,,,0.097
+San Jose/Guerrero Park,park,37.7456133,-122.4220495,Bernal Heights,False,224.7,0,,,0.097
+Coleridge Mini Park,park,37.7443548,-122.4195069,Bernal Heights,False,224.7,0,,,0.097
+Coleridge Park,park,37.7432024,-122.4203012,Bernal Heights,False,224.7,0,,,0.097
+Mission Valencia Plaza,park,37.7455471,-122.4201123,Bernal Heights,False,224.7,0,,,0.097
+Mullen & Peralta Mini Park,park,37.7461307,-122.4087664,Bernal Heights,False,224.7,0,,,0.097
+Prentiss Mini-Park,park,37.7402259,-122.4118936,Bernal Heights,False,224.7,0,,,0.097
+Saint Mary's Park,park,37.7336725,-122.420733,Bernal Heights,False,224.7,0,,,0.097
+63 Bluxome Gallery,gallery,37.7765248,-122.3970433,South of Market,False,947.0,4,Hotel VIA,213.0,0.095
+Queer Arts Featured,gallery,37.7597673,-122.434754,Castro/Upper Market,False,242.3,1,Beck's Motor Lodge,202.0,0.095
+Pride Barbie Doll Display in private windows,attraction,37.7592007,-122.4346932,Castro/Upper Market,False,242.3,1,Beck's Motor Lodge,202.0,0.095
+Gilbert Baker Memorial Rainbow Flag,attraction,37.7623224,-122.4355509,Castro/Upper Market,False,242.3,1,Beck's Motor Lodge,202.0,0.095
+MAG Galleries,gallery,37.7610252,-122.431361,Castro/Upper Market,False,242.3,1,Beck's Motor Lodge,202.0,0.095
+Art House SF,gallery,37.7637783,-122.4340009,Castro/Upper Market,False,242.3,1,Beck's Motor Lodge,202.0,0.095
+Community Park,park,37.7608053,-122.4404452,Castro/Upper Market,False,242.3,1,Beck's Motor Lodge,202.0,0.095
+Little Marina Green,park,37.8058032,-122.4478999,Marina,False,246.3,1,"Infinity Hotel San Francisco, Tapestry Collection By Hilton",256.0,0.088
+Page & Laguna Mini Park,park,37.7734808,-122.4252695,Hayes Valley,False,235.0,0,,,0.082
+Hayes Valley Playground,park,37.7760675,-122.4273831,Hayes Valley,False,235.0,0,,,0.082
+Fillmore & Turk Mini Park,park,37.7801589,-122.4318667,Western Addition,False,348.0,2,The Hotel Majestic,195.0,0.078
+Redwood Grove,park,37.7720428,-122.4037768,South of Market,False,947.0,3,SoMa House,99.0,0.075
+Al's Park,park,37.7594665,-122.445436,Castro/Upper Market,False,242.3,0,,,0.075
+Corbett Slope Community Park,park,37.7601565,-122.4445566,Castro/Upper Market,False,242.3,0,,,0.075
+Golden Gate & Steiner Mini Park,park,37.7795886,-122.433488,Western Addition,False,348.0,1,Hotel Kabuki - JDV by Hyatt,287.0,0.057
+Far Out Gallery,gallery,37.7421849,-122.4983934,Sunset/Parkside,False,289.0,0,,,0.053
+The Great Highway,gallery,37.7567231,-122.5022636,Sunset/Parkside,False,289.0,0,,,0.053
+Birdhouse Gallery,gallery,37.761265,-122.4895943,Sunset/Parkside,False,289.0,0,,,0.053
+Sunset Dunes Art Exhibition,attraction,37.7614854,-122.5100953,Sunset/Parkside,False,289.0,0,,,0.053
+Fake Seagull,attraction,37.7352891,-122.4863699,Sunset/Parkside,False,289.0,0,,,0.053
+La Playa Park,park,37.7606267,-122.5093254,Sunset/Parkside,False,289.0,0,,,0.053
+Sunset Reservoir Park,park,37.7501865,-122.4837586,Sunset/Parkside,False,289.0,0,,,0.053
+Pier 29 Public Shore,park,37.8072172,-122.4012847,North Beach,False,314.7,0,,,0.045
+Indian Head Rock,viewpoint,37.7155771,-122.3957335,Bayview Hunters Point,False,613.3,0,,,0.022
+Tulare Park,park,37.748229,-122.3906328,Bayview Hunters Point,False,613.3,0,,,0.022
+Islais Landing,park,37.7467633,-122.3881044,Bayview Hunters Point,False,613.3,0,,,0.022
+Pier 94 Wetlands,park,37.7457771,-122.3753252,Bayview Hunters Point,False,613.3,0,,,0.022
+India Basin Open Space,park,37.7331255,-122.3720371,Bayview Hunters Point,False,613.3,0,,,0.022
+Palou Community Garden,park,37.7367007,-122.3951671,Bayview Hunters Point,False,613.3,0,,,0.022
+Palou Phelps Mini Park,park,37.7355655,-122.3947524,Bayview Hunters Point,False,613.3,0,,,0.022
+Shoreview Park,park,37.7318424,-122.3810894,Bayview Hunters Point,False,613.3,0,,,0.022
+Bayview Gateway,park,37.7463152,-122.3866349,Bayview Hunters Point,False,613.3,0,,,0.022
+Tunnel Top Park,park,37.7521316,-122.3929122,Bayview Hunters Point,False,613.3,0,,,0.022
+Hillpoint Park,park,37.7269228,-122.3667904,Bayview Hunters Point,False,613.3,0,,,0.022
+Hunters Point Community Youth Park,park,37.7341024,-122.3802517,Bayview Hunters Point,False,613.3,0,,,0.022
+Yosemite Slough,park,37.7240731,-122.3829129,Bayview Hunters Point,False,613.3,0,,,0.022
+City Grazing Goat Cuddle Zone,zoo,37.7407756,-122.3774655,Bayview Hunters Point,False,613.3,0,,,0.022
+Unbound,gallery,37.7565551,-122.4212482,Mission,False,973.0,0,,,0.008
+The Lilac Mural Project,attraction,37.7514234,-122.4178111,Mission,False,973.0,0,,,0.008
+Adobe Books and Arts Cooperative,gallery,37.7525786,-122.4148076,Mission,False,973.0,0,,,0.008
+Vista Point,gallery,37.7641439,-122.4111647,Mission,False,973.0,0,,,0.008
+House of Seiko,gallery,37.7554569,-122.4169882,Mission,False,973.0,0,,,0.008
+Sirron Norris Studio & Gallery,gallery,37.7528796,-122.4095391,Mission,False,973.0,0,,,0.008
+Hosfelt Gallery,gallery,37.7662634,-122.4068123,Mission,False,973.0,0,,,0.008
+Catharine Clark Gallery,gallery,37.7663526,-122.4068203,Mission,False,973.0,0,,,0.008
+City Art Gallery,gallery,37.75949,-122.4215376,Mission,False,973.0,0,,,0.008
+Et al. Gallery and Bookshop,gallery,37.751692,-122.4182439,Mission,False,973.0,0,,,0.008
+Artists Television Access,gallery,37.7570846,-122.4212905,Mission,False,973.0,0,,,0.008
+Incline Gallery,gallery,37.760617,-122.4216325,Mission,False,973.0,0,,,0.008
+Nelson Duni,gallery,37.7564456,-122.4198328,Mission,False,973.0,0,,,0.008
+Sin Miedo Gallery,gallery,37.7516667,-122.4182427,Mission,False,973.0,0,,,0.008
+Clarion Alley,attraction,37.7629851,-122.4206648,Mission,False,973.0,0,,,0.008
+Franklin Square,park,37.7650248,-122.4093689,Mission,False,973.0,0,,,0.008
+Kid Power Park,park,37.7641656,-122.4202908,Mission,False,973.0,0,,,0.008
+Parque Niños Unidos,park,37.7544866,-122.4136951,Mission,False,973.0,0,,,0.008
+24th & York Mini Park,park,37.7530704,-122.4085977,Mission,False,973.0,0,,,0.008
+Alioto Mini Park,park,37.7589211,-122.418241,Mission,False,973.0,0,,,0.008
+Fallen Bridge Park,park,37.7623615,-122.4060262,Mission,False,973.0,0,,,0.008
+McCoppin Hub,park,37.7715589,-122.4228652,Mission,False,973.0,0,,,0.008
+In Chan Kaajal Park,park,37.7639429,-122.4157591,Mission,False,973.0,0,,,0.008
+Deepistan National Parklet,park,37.7578537,-122.4211305,Mission,False,973.0,0,,,0.008
+Treat Plaza,park,37.7652052,-122.4132828,Mission,False,973.0,0,,,0.008
