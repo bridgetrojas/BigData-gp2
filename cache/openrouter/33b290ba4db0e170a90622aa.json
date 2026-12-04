@@ -1,0 +1,76 @@
+{
+ "retrieved_at": "2026-12-04T20:00:51+00:00",
+ "service": "openrouter",
+ "method": "POST",
+ "url": "https://openrouter.ai/api/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short, traveler-friendly summaries of police incident data for San Francisco.\nRules:\n- Use ONLY numbers that appear in the CSV rows you are given. Do not add, subtract, average or\n  otherwise calculate new numbers, and do not use numbers from your own knowledge.\n- You may round a number from the rows, or write a ratio such as 1.25 as \"25% higher\".\n- Talk about \"reported incidents\", never about \"dangerous\", \"unsafe\" or \"safe\" neighbourhoods.\n  Reported incidents are not the same as risk to a visitor; say this once, briefly.\n- Do not describe the people who live in any neighbourhood.\n- Write 120 to 180 words of Markdown: one short paragraph, then three short bullet groups\n  (most reported incidents, largest seasonal rise, fewest reported incidents). No tables."
+   },
+   {
+    "role": "user",
+    "content": "Month: December. Data: SFPD incident reports, 2022-2024, averaged over the three years.\n\nColumns: list = which list the row belongs to (most, rise, fewest); avg_incidents = average reported incidents in this month; share_pct = percent of the city's reported incidents this month; seasonal_ratio = this month's average divided by the neighbourhood's average month (above 1 means more incidents than usual); avg_persons / persons_pct and avg_property / property_pct = crimes against persons and against property; top_offence = most common offence type.\n\nRows (CSV):\nlist,rank,neighbourhood,avg_incidents,share_pct,seasonal_ratio,avg_persons,persons_pct,avg_property,property_pct,top_offence\nmost,1,Tenderloin,940.7,11.1,0.91,129.3,13.7,255.3,27.1,Drug Offense\nmost,2,Mission,912.0,10.8,0.95,126.7,13.9,410.3,45.0,Larceny Theft\nmost,3,South of Market,803.0,9.5,0.9,91.0,11.3,303.0,37.7,Larceny Theft\nmost,4,Bayview Hunters Point,554.3,6.6,0.9,64.7,11.7,258.3,46.6,Larceny Theft\nmost,5,Financial District/South Beach,534.3,6.3,0.96,47.3,8.9,311.0,58.2,Larceny Theft\nrise,1,Presidio Heights,81.7,1.0,1.29,4.3,5.3,58.3,71.4,Larceny Theft\nrise,2,Japantown,74.3,0.9,1.03,4.3,5.8,56.7,76.2,Larceny Theft\nrise,3,Inner Richmond,111.7,1.3,1.02,5.7,5.1,66.0,59.1,Larceny Theft\nrise,4,Lakeshore,139.7,1.7,1.0,12.7,9.1,87.7,62.8,Larceny Theft\nrise,5,Nob Hill,263.7,3.1,1.0,36.0,13.7,151.0,57.3,Larceny Theft\nfewest,1,Presidio,5.7,0.1,0.81,1.3,23.5,3.7,64.7,Larceny Theft\nfewest,2,Seacliff,8.7,0.1,0.7,0.0,0.0,6.3,73.1,Larceny Theft\nfewest,3,Lincoln Park,13.3,0.2,0.87,0.7,5.0,11.7,87.5,Larceny Theft\nfewest,4,McLaren Park,15.7,0.2,1.14,3.0,19.1,5.7,36.2,Larceny Theft\nfewest,5,Treasure Island,27.7,0.3,0.81,5.0,18.1,12.0,43.4,Larceny Theft\n\nWrite the summary now."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "gen-1796414419-5nBSP13bMONMnX8IzO7E",
+  "object": "chat.completion",
+  "created": 1796414419,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "December incident reports show wide variation across San Francisco neighbourhoods. Reported incidents reflect police records, not the actual risk a visitor faces.\n\n**Most reported incidents**  \nTenderloin leads with about 941 reports (11% of the city total), driven by Drug Offense. Mission follows at 912, then South of Market at 803, Bayview Hunters Point at 554, and Financial District/South Beach at 534 \u2014 all four dominated by Larceny Theft.\n\n**Largest seasonal rise**  \nPresidio Heights sees the sharpest December increase at 29% above its monthly average (82 reports). Japantown rises 3% (74 reports), Inner Richmond 2% (112 reports), while Lakeshore (140 reports) and Nob Hill (264 reports) sit at their typical levels.\n\n**Fewest reported incidents**  \nPresidio records the lowest at roughly 6 reports, followed by Seacliff (9), Lincoln Park (13), McLaren Park (16), and Treasure Island (28). All five list Larceny Theft as the top offence.",
+     "refusal": null,
+     "reasoning": "The user wants a traveler-friendly summary of police incident data for San Francisco for December, based on the provided CSV data. I need to follow the rules strictly:\n\n1. Use ONLY numbers from the CSV rows\n2. No calculations, only rounding or ratios as they appear\n3. Talk about \"reported incidents\" not \"dangerous/unsafe/safe\"\n4. Mention once briefly that reported incidents \u2260 risk to visitor\n5. Don't describe people who live in neighborhoods\n6. 120-180 words of Markdown: one short paragraph, then three bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents)\n7. No tables\n\nLet me analyze the data:\n\n**Most reported incidents (top 5):**\n1. Tenderloin: 940.7 avg incidents, 11.1% share, seasonal_ratio 0.91 (below average for neighborhood), top: Drug Offense\n2. Mission: 912.0, 10.8%, 0.95, top: Larceny Theft\n3. South of Market: 803.0, 9.5%, 0.9, top: Larceny Theft\n4. Bayview Hunters Point: 554.3, 6.6%, 0.9, top: Larceny Theft\n5. Financial District/South Beach: 534.3, 6.3%, 0.96, top: Larceny Theft\n\n**Largest seasonal rise (top 5 by seasonal_ratio):**\n1. Presidio Heights: 81.7 avg, 1.0% share, seasonal_ratio 1.29 (29% above neighborhood average), top: Larceny Theft\n2. Japantown: 74.3, 0.9%, 1.03, top: Larceny Theft\n3. Inner Richmond: 111.7, 1.3%, 1.02, top: Larceny Theft\n4. Lakeshore: 139.7, 1.7%, 1.0, top: Larceny Theft\n5. Nob Hill: 263.7, 3.1%, 1.0, top: Larceny Theft\n\n**Fewest reported incidents (bottom 5):**\n1. Presidio: 5.7, 0.1%, 0.81, top: Larceny Theft\n2. Seacliff: 8.7, 0.1%, 0.7, top: Larceny Theft\n3. Lincoln Park: 13.3, 0.2%, 0.87, top: Larceny Theft\n4. McLaren Park: 15.7, 0.2%, 1.14, top: Larceny Theft\n5. Treasure Island: 27.7, 0.3%, 0.81, top: Larceny Theft\n\nNow I need to write 120-180 words. Let me draft:\n\nParagraph: December incident patterns across SF neighborhoods, noting reported incidents \u2260 visitor risk.\n\nBullets:\n- Most reported: Tenderloin (~941), Mission (~912), SoMa (~803), Bayview (~554), Financial District (~534). Note Tenderloin's top offence is Drug Offense, others Larceny Theft.\n- Largest seasonal rise: Presidio Heights (29% above its average), Japantown (3%), Inner Richmond (2%), Lakeshore and Nob Hill at average.\n- Fewest reported: Presidio (~6), Seacliff (~9), Lincoln Park (~13), McLaren Park (~16), Treasure Island (~28).\n\nLet me write this in Markdown format, 120-180 words.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user wants a traveler-friendly summary of police incident data for San Francisco for December, based on the provided CSV data. I need to follow the rules strictly:\n\n1. Use ONLY numbers from the CSV rows\n2. No calculations, only rounding or ratios as they appear\n3. Talk about \"reported incidents\" not \"dangerous/unsafe/safe\"\n4. Mention once briefly that reported incidents \u2260 risk to visitor\n5. Don't describe people who live in neighborhoods\n6. 120-180 words of Markdown: one short paragraph, then three bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents)\n7. No tables\n\nLet me analyze the data:\n\n**Most reported incidents (top 5):**\n1. Tenderloin: 940.7 avg incidents, 11.1% share, seasonal_ratio 0.91 (below average for neighborhood), top: Drug Offense\n2. Mission: 912.0, 10.8%, 0.95, top: Larceny Theft\n3. South of Market: 803.0, 9.5%, 0.9, top: Larceny Theft\n4. Bayview Hunters Point: 554.3, 6.6%, 0.9, top: Larceny Theft\n5. Financial District/South Beach: 534.3, 6.3%, 0.96, top: Larceny Theft\n\n**Largest seasonal rise (top 5 by seasonal_ratio):**\n1. Presidio Heights: 81.7 avg, 1.0% share, seasonal_ratio 1.29 (29% above neighborhood average), top: Larceny Theft\n2. Japantown: 74.3, 0.9%, 1.03, top: Larceny Theft\n3. Inner Richmond: 111.7, 1.3%, 1.02, top: Larceny Theft\n4. Lakeshore: 139.7, 1.7%, 1.0, top: Larceny Theft\n5. Nob Hill: 263.7, 3.1%, 1.0, top: Larceny Theft\n\n**Fewest reported incidents (bottom 5):**\n1. Presidio: 5.7, 0.1%, 0.81, top: Larceny Theft\n2. Seacliff: 8.7, 0.1%, 0.7, top: Larceny Theft\n3. Lincoln Park: 13.3, 0.2%, 0.87, top: Larceny Theft\n4. McLaren Park: 15.7, 0.2%, 1.14, top: Larceny Theft\n5. Treasure Island: 27.7, 0.3%, 0.81, top: Larceny Theft\n\nNow I need to write 120-180 words. Let me draft:\n\nParagraph: December incident patterns across SF neighborhoods, noting reported incidents \u2260 visitor risk.\n\nBullets:\n- Most reported: Tenderloin (~941), Mission (~912), SoMa (~803), Bayview (~554), Financial District (~534). Note Tenderloin's top offence is Drug Offense, others Larceny Theft.\n- Largest seasonal rise: Presidio Heights (29% above its average), Japantown (3%), Inner Richmond (2%), Lakeshore and Nob Hill at average.\n- Fewest reported: Presidio (~6), Seacliff (~9), Lincoln Park (~13), McLaren Park (~16), Treasure Island (~28).\n\nLet me write this in Markdown format, 120-180 words.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1086,
+   "completion_tokens": 1119,
+   "total_tokens": 2205,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 864,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

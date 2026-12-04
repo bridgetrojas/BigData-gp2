@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T20:11:12+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short, traveler-friendly summaries of police incident data for San Francisco.\nRules:\n- Use ONLY numbers that appear in the CSV rows you are given. Do not add, subtract, average or\n  otherwise calculate new numbers, and do not use numbers from your own knowledge.\n- You may round a number from the rows, or write a ratio such as 1.25 as \"25% higher\".\n- Talk about \"reported incidents\", never about \"dangerous\", \"unsafe\" or \"safe\" neighbourhoods.\n  Reported incidents are not the same as risk to a visitor; say this once, briefly.\n- Do not describe the people who live in any neighbourhood.\n- Write 120 to 180 words of Markdown: one short paragraph, then three short bullet groups\n  (most reported incidents, largest seasonal rise, fewest reported incidents). No tables."
+   },
+   {
+    "role": "user",
+    "content": "Month: July. Data: SFPD incident reports, 2022-2024, averaged over the three years.\n\nColumns: list = which list the row belongs to (most, rise, fewest); avg_incidents = average reported incidents in this month; share_pct = percent of the city's reported incidents this month; seasonal_ratio = this month's average divided by the neighbourhood's average month (above 1 means more incidents than usual); avg_persons / persons_pct and avg_property / property_pct = crimes against persons and against property; top_offence = most common offence type.\n\nRows (CSV):\nlist,rank,neighbourhood,avg_incidents,share_pct,seasonal_ratio,avg_persons,persons_pct,avg_property,property_pct,top_offence\nmost,1,Tenderloin,1192.0,11.9,1.15,160.7,13.5,307.7,25.8,Drug Offense\nmost,2,Mission,1005.7,10.1,1.04,143.0,14.2,471.7,46.9,Larceny Theft\nmost,3,South of Market,945.0,9.4,1.06,110.3,11.7,348.7,36.9,Larceny Theft\nmost,4,Bayview Hunters Point,683.7,6.8,1.11,82.0,12.0,308.7,45.1,Motor Vehicle Theft\nmost,5,Financial District/South Beach,610.3,6.1,1.1,67.0,11.0,376.0,61.6,Larceny Theft\nrise,1,Haight Ashbury,153.0,1.5,1.19,11.7,7.6,103.7,67.8,Larceny Theft\nrise,2,Marina,300.3,3.0,1.19,17.3,5.8,209.3,69.7,Larceny Theft\nrise,3,Hayes Valley,299.7,3.0,1.18,26.3,8.8,204.0,68.1,Larceny Theft\nrise,4,Noe Valley,139.3,1.4,1.17,6.0,4.3,104.3,74.9,Larceny Theft\nrise,5,Presidio Heights,73.7,0.7,1.16,2.7,3.6,53.3,72.4,Larceny Theft\nfewest,1,Presidio,7.0,0.1,1.0,0.0,0.0,5.7,81.0,Larceny Theft\nfewest,2,Lincoln Park,13.7,0.1,0.89,0.0,0.0,12.0,87.8,Larceny Theft\nfewest,3,Seacliff,14.3,0.1,1.16,0.7,4.7,9.0,62.8,Larceny Theft\nfewest,4,McLaren Park,19.3,0.2,1.41,2.0,10.3,7.7,39.7,Motor Vehicle Theft\nfewest,5,Treasure Island,39.0,0.4,1.15,7.7,19.7,16.0,41.0,Assault\n\nWrite the summary now.\n\nYour previous summary used numbers that are not in the rows: 160. Rewrite it using only numbers copied from the rows."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-5f7955c3-d7c2-4fb6-85c7-5a0d2b35b9d2",
+  "object": "chat.completion",
+  "created": 1796415072,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "July\u2019s average incident counts (2022\u20112024) show where reports cluster across the city; remember reported incidents are not the same as visitor risk.  \n\n**Most reported incidents**  \n- **Tenderloin** \u2013 1,192 incidents (11.9\u202f% city share), seasonal ratio\u202f1.15, top offence: Drug Offense.  \n- **Mission** \u2013 1,006 incidents (10.1\u202f% share), seasonal ratio\u202f1.04, top offence: Larceny Theft.  \n- **South of Market** \u2013 945 incidents (9.4\u202f% share), seasonal ratio\u202f1.06, top offence: Larceny Theft.  \n\n**Largest seasonal rise**  \n- **Haight\u202fAshbury** \u2013 153 incidents (1.5\u202f% share), seasonal ratio\u202f1.19, top offence: Larceny Theft.  \n- **Marina** \u2013 300 incidents (3.0\u202f% share), seasonal ratio\u202f1.19, top offence: Larceny Theft.  \n- **Hayes\u202fValley** \u2013 300 incidents (3.0\u202f% share), seasonal ratio\u202f1.18, top offence: Larceny Theft.  \n\n**Fewest reported incidents**  \n- **Presidio** \u2013 7 incidents (0.1\u202f% share), seasonal ratio\u202f1.0, top offence: Larceny Theft.  \n- **Lincoln\u202fPark** \u2013 14 incidents (0.1\u202f% share), seasonal ratio\u202f0.89, top offence: Larceny Theft.  \n- **Seacliff** \u2013 14 incidents (0.1\u202f% share), seasonal ratio\u202f1.16, top offence: Larceny Theft.  ",
+     "reasoning": "We need to write a short traveler-friendly summary of police incident data for San Francisco, July, averaged over 2022-2024. Must use only numbers that appear in the CSV rows. No new calculations, but can round numbers from rows, or write ratio like 1.25 as \"25% higher\". Must mention that reported incidents are not the same as risk to a visitor, briefly. Must not describe people. Must write 120-180 words in Markdown: one short paragraph, then three short bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents). No tables.\n\nWe need to include numbers from rows: avg_incidents, share_pct, seasonal_ratio, avg_persons, persons_pct, avg_property, property_pct, etc. Must not use numbers not in rows. The previous summary used 160 which is not in rows; we must avoid that.\n\nWe need to produce 120-180 words total. Let's aim ~150 words.\n\nStructure:\n\nParagraph: brief intro, note about reported incidents not equal to risk.\n\nThen bullet groups:\n\n- Most reported incidents: list top maybe 3? The instruction: bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents). Probably each bullet group contains a few items. Use numbers from rows.\n\nWe need to include numbers like avg_incidents, share_pct, seasonal_ratio, avg_persons, avg_property, top_offence.\n\nMake sure numbers are exactly as in rows (or rounded). For example, Tenderloin avg_incidents 1192.0, share_pct 11.9, seasonal_ratio 1.15, avg_persons 160.7, persons_pct 13.5, avg_property 307.7, property_pct 25.8, top_offence Drug Offense.\n\nMission: 1005.7, 10.1, 1.04, 143.0, 14.2, 471.7, 46.9, Larceny Theft.\n\nSouth of Market: 945.0, 9.4, 1.06, 110.3, 11.7, 348.7, 36.9, Larceny Theft.\n\nFor rise: Haight Ashbury avg_incidents 153.0, share_pct 1.5, seasonal_ratio 1.19, avg_persons 11.7, persons_pct 7.6, avg_property 103.7, property_pct 67.8, top_offence Larceny Theft. Marina: 300.3, 3.0, 1.19, 17.3, 5.8, 209.3, 69.7. Hayes Valley: 299.7, 3.0, 1.18, 26.3, 8.8, 204.0, 68.1.\n\nFewest: Presidio avg_incidents 7.0, share_pct 0.1, seasonal_ratio 1.0, avg_persons 0.0, persons_pct 0.0, avg_property 5.7, property_pct 81.0, top_offence Larceny Theft. Lincoln Park: 13.7, 0.1, 0.89, 0.0, 0.0, 12.0, 87.8. Seacliff: 14.3, 0.1, 1.16, 0.7, 4.7, 9.0, 62.8. McLaren Park: 19.3, 0.2, 1.41, 2.0, 10.3, 7.7, 39.7, Motor Vehicle Theft. Treasure Island: 39.0, 0.4, 1.15, 7.7, 19.7, 16.0, 41.0, Assault.\n\nWe need to keep word count 120-180. Let's draft.\n\nParagraph ~40 words.\n\nBullet group 1: maybe 3 bullets, each ~20 words => 60 words.\n\nBullet group 2: 3 bullets ~20 words => 60 words.\n\nBullet group 3: 3 bullets ~20 words => 60 words.\n\nTotal ~220 words, too many. Need to reduce. Maybe each bullet group 2 bullets. Or shorter bullets.\n\nWe need total 120-180 words. Let's aim for 150 words.\n\nParagraph 30 words.\n\nEach bullet group 3 bullets of ~15 words = 45 words per group, total 135 + 30 = 165. Good.\n\nMake bullets concise.\n\nBullet format: \"- **Tenderloin**: 1,192 incidents (11.9% city share), seasonal ratio 1.15, 160.7 persons\u2011related (13.5%) and 307.7 property\u2011related (25.8%); top offence: Drug Offense.\"\n\nThat's long. Need shorter. Maybe omit some details but include numbers.\n\nWe must include numbers from rows, but not necessarily all. Use some.\n\nLet's craft bullets ~15 words each.\n\nBullet 1: \"**Tenderloin** \u2013 1,192 incidents (11.9% city share), seasonal ratio 1.15, top offence: Drug Offense.\"\n\nThat's ~16 words.\n\nBullet 2: \"**Mission** \u2013 1,006 incidents (10.1% share), seasonal ratio 1.04, top offence: Larceny Theft.\"\n\nBullet 3: \"**South of Market** \u2013 945 incidents (9.4% share), seasonal ratio 1.06, top offence: Larceny Theft.\"\n\nThat's group 1.\n\nGroup 2 (largest seasonal rise): Use Haight Ashbury, Marina, Hayes Valley. Seasonal ratio values: 1.19, 1.19, 1.18. Provide numbers.\n\nBullet: \"**Haight Ashbury** \u2013 153 incidents (1.5% share), seasonal ratio 1.19, top offence: Larceny Theft.\"\n\nBullet: \"**Marina** \u2013 300 incidents (3.0% share), seasonal ratio 1.19, top offence: Larceny Theft.\"\n\nBullet: \"**Hayes Valley** \u2013 300 incidents (3.0% share), seasonal ratio 1.18, top offence: Larceny Theft.\"\n\nGroup 3 (fewest reported incidents): Use Presidio, Lincoln Park, Seacliff maybe.\n\nBullet: \"**Presidio** \u2013 7 incidents (0.1% share), seasonal ratio 1.0, top offence: Larceny Theft.\"\n\nBullet: \"**Lincoln Park** \u2013 14 incidents (0.1% share), seasonal ratio 0.89, top offence: Larceny Theft.\"\n\nBullet: \"**Seacliff** \u2013 14 incidents (0.1% share), seasonal ratio 1.16, top offence: Larceny Theft.\"\n\nCheck numbers: Lincoln Park avg_incidents 13.7, round to 14. Seacliff avg_incidents 14.3, round to 14. That's allowed (round). Use share_pct 0.1 for both. Seasonal ratio 0.89 for Lincoln Park, 1.16 for Seacliff.\n\nWord count: Let's count roughly.\n\nParagraph: \"July\u2019s average incident counts (2022\u20112024) show where reports cluster across the city; remember reported incidents are not the same as visitor risk.\" That's about 24 words.\n\nBullet group headings: maybe headings like \"**Most reported incidents**\", \"**Largest seasonal rise**\", \"**Fewest reported incidents**\". Those headings add words.\n\nLet's draft final markdown.\n\nWord count estimate: Paragraph 24. Heading 3 words each? Actually heading line counts as words. Let's approximate total ~150.\n\nMake sure no tables.\n\nProceed."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.13889749,
+   "prompt_tokens": 1042,
+   "prompt_time": 0.117088656,
+   "completion_tokens": 1995,
+   "completion_time": 4.176840102,
+   "total_tokens": 3037,
+   "total_time": 4.293928758,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1626
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4200b3f836",
+  "x_groq": {
+   "id": "req_01m91ax5r1erxa6c1csfp9vbz7",
+   "seed": 458045260
+  },
+  "service_tier": "on_demand"
+ }
+}

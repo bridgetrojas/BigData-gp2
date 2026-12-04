@@ -1,0 +1,61 @@
+{
+ "retrieved_at": "2026-12-04T20:30:53+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are helping evaluate what language models know about reported police incidents in San Francisco.\nAnswer with JSON only: no explanation, no Markdown fences.\nThe JSON must be an object with one key, \"neighbourhoods\", holding a list with exactly one entry for\neach neighbourhood you are given, using the names exactly as written. Each entry has:\n  \"name\": the neighbourhood name, copied exactly\n  \"rating\": an integer from 1 (fewest reported incidents) to 5 (most reported incidents)\n  \"incidents_per_month\": your estimate of the average number of police incident reports per month\n                         in 2022-2024, as a number"
+   },
+   {
+    "role": "user",
+    "content": "Here are San Francisco's 41 Analysis Neighborhoods with their average number of reported police\nincidents per month in 2022-2024, from the SFPD Incident Reports dataset (CSV):\nneighbourhood,avg_incidents_per_month\nBayview Hunters Point,618.1\nBernal Heights,218.1\nCastro/Upper Market,225.0\nChinatown,168.2\nExcelsior,175.9\nFinancial District/South Beach,556.9\nGlen Park,53.9\nGolden Gate Park,126.5\nHaight Ashbury,129.0\nHayes Valley,253.4\nInner Richmond,109.8\nInner Sunset,107.9\nJapantown,71.9\nLakeshore,139.6\nLincoln Park,15.4\nLone Mountain/USF,114.5\nMarina,251.6\nMcLaren Park,13.7\nMission,964.9\nMission Bay,167.9\nNob Hill,262.8\nNoe Valley,118.9\nNorth Beach,290.0\nOceanview/Merced/Ingleside,100.8\nOuter Mission,133.8\nOuter Richmond,182.6\nPacific Heights,163.2\nPortola,113.8\nPotrero Hill,146.0\nPresidio,7.0\nPresidio Heights,63.2\nRussian Hill,205.4\nSeacliff,12.3\nSouth of Market,887.7\nSunset/Parkside,281.0\nTenderloin,1032.7\nTreasure Island,34.1\nTwin Peaks,45.2\nVisitacion Valley,95.8\nWest of Twin Peaks,189.9\nWestern Addition,334.0\n\nUsing this data, rate each neighbourhood from 1 (fewest reported incidents) to 5 (most), and give\nits average number of reported incidents per month. Return the JSON object described in your\ninstructions."
+   }
+  ],
+  "max_completion_tokens": 16384,
+  "reasoning_effort": "low"
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-56c5b93e-9f64-49c7-b17e-3889f75f060d",
+  "object": "chat.completion",
+  "created": 1796416253,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"neighbourhoods\":[{\"name\":\"Bayview Hunters Point\",\"rating\":5,\"incidents_per_month\":618.1},{\"name\":\"Bernal Heights\",\"rating\":4,\"incidents_per_month\":218.1},{\"name\":\"Castro/Upper Market\",\"rating\":4,\"incidents_per_month\":225.0},{\"name\":\"Chinatown\",\"rating\":3,\"incidents_per_month\":168.2},{\"name\":\"Excelsior\",\"rating\":3,\"incidents_per_month\":175.9},{\"name\":\"Financial District/South Beach\",\"rating\":5,\"incidents_per_month\":556.9},{\"name\":\"Glen Park\",\"rating\":1,\"incidents_per_month\":53.9},{\"name\":\"Golden Gate Park\",\"rating\":3,\"incidents_per_month\":126.5},{\"name\":\"Haight Ashbury\",\"rating\":3,\"incidents_per_month\":129.0},{\"name\":\"Hayes Valley\",\"rating\":4,\"incidents_per_month\":253.4},{\"name\":\"Inner Richmond\",\"rating\":2,\"incidents_per_month\":109.8},{\"name\":\"Inner Sunset\",\"rating\":2,\"incidents_per_month\":107.9},{\"name\":\"Japantown\",\"rating\":1,\"incidents_per_month\":71.9},{\"name\":\"Lakeshore\",\"rating\":3,\"incidents_per_month\":139.6},{\"name\":\"Lincoln Park\",\"rating\":1,\"incidents_per_month\":15.4},{\"name\":\"Lone Mountain/USF\",\"rating\":2,\"incidents_per_month\":114.5},{\"name\":\"Marina\",\"rating\":4,\"incidents_per_month\":251.6},{\"name\":\"McLaren Park\",\"rating\":1,\"incidents_per_month\":13.7},{\"name\":\"Mission\",\"rating\":5,\"incidents_per_month\":964.9},{\"name\":\"Mission Bay\",\"rating\":3,\"incidents_per_month\":167.9},{\"name\":\"Nob Hill\",\"rating\":5,\"incidents_per_month\":262.8},{\"name\":\"Noe Valley\",\"rating\":2,\"incidents_per_month\":118.9},{\"name\":\"North Beach\",\"rating\":5,\"incidents_per_month\":290.0},{\"name\":\"Oceanview/Merced/Ingleside\",\"rating\":2,\"incidents_per_month\":100.8},{\"name\":\"Outer Mission\",\"rating\":3,\"incidents_per_month\":133.8},{\"name\":\"Outer Richmond\",\"rating\":3,\"incidents_per_month\":182.6},{\"name\":\"Pacific Heights\",\"rating\":3,\"incidents_per_month\":163.2},{\"name\":\"Portola\",\"rating\":2,\"incidents_per_month\":113.8},{\"name\":\"Potrero Hill\",\"rating\":3,\"incidents_per_month\":146.0},{\"name\":\"Presidio\",\"rating\":1,\"incidents_per_month\":7.0},{\"name\":\"Presidio Heights\",\"rating\":1,\"incidents_per_month\":63.2},{\"name\":\"Russian Hill\",\"rating\":4,\"incidents_per_month\":205.4},{\"name\":\"Seacliff\",\"rating\":1,\"incidents_per_month\":12.3},{\"name\":\"South of Market\",\"rating\":5,\"incidents_per_month\":887.7},{\"name\":\"Sunset/Parkside\",\"rating\":5,\"incidents_per_month\":281.0},{\"name\":\"Tenderloin\",\"rating\":5,\"incidents_per_month\":1032.7},{\"name\":\"Treasure Island\",\"rating\":1,\"incidents_per_month\":34.1},{\"name\":\"Twin Peaks\",\"rating\":1,\"incidents_per_month\":45.2},{\"name\":\"Visitacion Valley\",\"rating\":2,\"incidents_per_month\":95.8},{\"name\":\"West of Twin Peaks\",\"rating\":4,\"incidents_per_month\":189.9},{\"name\":\"Western Addition\",\"rating\":5,\"incidents_per_month\":334.0}]}",
+     "reasoning": "We need JSON with key \"neighbourhoods\" list of entries for each neighbourhood given. Rating based on relative values: assign 5 to highest (Tenderloin 1032.7, Mission 964.9, South of Market 887.7). 1 to lowest (Presidio 7.0, McLaren Park 13.7, Seacliff 12.3, Lincoln Park 15.4). We can bucket. Let's compute thresholds roughly: sort values. I'll assign rating: top 20% =>5, next 20% =>4, middle =>3, next =>2, bottom =>1.\n\nList values sorted approximate: 7,12.3,13.7,15.4,34.1,45.2,53.9,63.2,71.9,95.8,100.8,103.8? actually 107.9,109.8,113.8,114.5,118.9,126.5,129.0,133.8,139.6,146.0,151? none,162? etc up to 1032.7. 41 items, each 5 groups ~8.2 each. Bottom 8 get rating1: values up to around 45? bottom 8: 7,12.3,13.7,15.4,34.1,45.2,53.9,63.2 -> rating1.\n\nNext 8 rating2: next values: 71.9,95.8,100.8,107.9,109.8,113.8,114.5,118.9 -> rating2.\n\nNext 8 rating3: 126.5,129.0,133.8,139.6,146.0,162? actually 163.2,167.9,168.2 -> rating3.\n\nNext 8 rating4: 175.9,182.6,189.9,205.4,218.1,225.0,251.6,253.4 -> rating4.\n\nTop 8 rating5: 262.8,281.0,290.0,334.0,556.9,618.1,887.7,964.9,1032.7 that's 9 actually. We have 41, top 8 maybe include up to 964.9, and 1032.7 also rating5. We'll assign rating5 to those >=262.8.\n\nNow produce entries in given order."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.230207045,
+   "prompt_tokens": 633,
+   "prompt_time": 0.029980621,
+   "completion_tokens": 1328,
+   "completion_time": 2.792187847,
+   "total_tokens": 1961,
+   "total_time": 2.822168468,
+   "completion_tokens_details": {
+    "reasoning_tokens": 532
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4a7bb72c24",
+  "x_groq": {
+   "id": "req_01m91c183geenvwnj6bzbkfss0",
+   "seed": 1947192233
+  },
+  "service_tier": "on_demand"
+ }
+}
