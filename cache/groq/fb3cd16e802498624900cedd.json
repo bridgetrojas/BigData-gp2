@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T21:48:13+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe."
+   },
+   {
+    "role": "user",
+    "content": "Month: July\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,186.7,41,The Mosser,77.0,0.812\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,186.7,27,Grant Plaza Hotel,100.0,0.812\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,186.7,26,Grant Plaza Hotel,100.0,0.812\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,186.7,19,Grant Plaza Hotel,100.0,0.812\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,186.7,12,Hilton San Francisco Financial District,162.0,0.812\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,169.7,8,Music City Hotel,97.0,0.802\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,7.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,7.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,7.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,7.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel\nFinancial District/South Beach,49,610.3,4,162.0,0.546,True\nNob Hill,18,271.7,9,146.0,0.484,True\nTenderloin,18,1192.0,9,150.0,0.397,True\nSouth of Market,13,945.0,8,128.0,0.346,True\nChinatown,15,186.7,1,162.0,0.281,True\n"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-ff7e995d-2914-4124-b424-d2a2556ba548",
+  "object": "chat.completion",
+  "created": 1796420893,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "July\u2019s reported incidents average **186.7** for the **15** Chinatown attractions, while the Financial District/South\u202fBeach records **610.3** across **49** sites. Nob\u202fHill shows **271.7**, Tenderloin **1192.0**, and South\u202fof\u202fMarket **945.0**.  \n\n- WWII Pacific War Memorial Hall: **41** hotels within **1\u202fkm**, cheapest rate **$77**.  \n- Transamerica Pyramid: **27** hotels within **1\u202fkm**, cheapest rate **$100**.  \n- Golden Gate Fortune Cookie Factory: **26** hotels within **1\u202fkm**, cheapest rate **$100**.  \n- City Lights Booksellers: **19** hotels within **1\u202fkm**, cheapest rate **$100**.  \n- Marini Plaza: **12** hotels within **1\u202fkm**, cheapest rate **$162**.  \n- Haas\u2011Lilienthal House (Pacific\u202fHeights): **8** hotels within **1\u202fkm**, cheapest rate **$97**.  \n\nScores range from **0.812** at the top attractions to **0.546** in the Financial District.",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Use only numbers from the data. So we must not use any words that are not numbers? \"Using only the numbers in the data\" likely means the content should consist only of numbers extracted from the data, maybe with symbols? But we need a summary, so we need to convey info using numbers only. Could be like: \"July: avg reported incidents 186.7 in Chinatown attractions; 610.3 in Financial District; 271.7 in Nob Hill; 1192.0 in Tenderloin; 945.0 in SoMa. Hotels within 1km: 41 at WWII Pacific War Memorial Hall, 27 at Transamerica Pyramid, etc. Cheapest hotel prices: $77, $100, $162, $97.\" Use only numbers and maybe symbols like $ and commas. Avoid any words like \"dangerous\". But we need to be traveler-friendly, but only numbers? Could include brief labels? The instruction: \"using only the numbers in the data.\" That suggests we cannot add any new numbers not present, but we can use the numbers themselves. We can include the names? Probably not, but we need to talk about places. Maybe we can include names but the rest is numbers. The phrase \"using only the numbers in the data\" could mean that the summary should be composed of numeric data only, no extra numbers. But we can still write words like \"reported incidents\". The instruction: \"Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe.\" So we can write sentences with words, but the only numeric content must be from the data. So we can include numbers like 186.7, 610.3, etc. No invented numbers. So we must not add any new numbers. Use only those numbers. So we need to craft a short summary, referencing reported incidents, hotels, prices, scores, etc.\n\nLet's draft:\n\n\"July\u2019s reported incidents average 186.7 for the 15 Chinatown attractions, while the Financial District/South Beach sees 610.3 across 49 sites. Nob Hill records 271.7, Tenderloin 1192.0, and South of Market 945.0. The WWII Pacific War Memorial Hall offers 41 hotels within 1\u202fkm and a cheapest rate of $77; the Transamerica Pyramid and Golden Gate Fortune Cookie Factory each have 27 and 26 nearby hotels with a $100 floor price. Marini Plaza provides 12 hotels at $162. The Haas\u2011Lilienthal House in Pacific Heights has 8 hotels at $97. Scores range from 0.812 at the top attractions to 0.546 in the Financial District.\"\n\nCheck numbers: all present. Ensure no extra numbers like \"1 km\" is okay (1 appears as 1 in hotels_in_budget? Actually hotels_in_budget is count, but 1 appears as \"hotels_in_budget\" for Chinatown? In neighbourhood data, Chinatown has hotels_in_budget 1. So \"1\u202fkm\" is okay? Actually \"within 1\u202fkm\" is a phrase, but the number 1 is present as hotels_in_budget for Chinatown? Actually hotels_in_budget column is number of hotels in budget? For neighbourhoods, Chinatown has 1. So using 1 is okay. Use \"within 1\u202fkm\" maybe okay.\n\nMake sure not to call area dangerous or safe. Good.\n\nNow produce final."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.192275559,
+   "prompt_tokens": 691,
+   "prompt_time": 0.029900238,
+   "completion_tokens": 990,
+   "completion_time": 2.044704639,
+   "total_tokens": 1681,
+   "total_time": 2.074604877,
+   "completion_tokens_details": {
+    "reasoning_tokens": 739
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_7a4ab09ae4",
+  "x_groq": {
+   "id": "req_01m91gew9qeqvt9y9v7kp6jddt",
+   "seed": 1636168429
+  },
+  "service_tier": "on_demand"
+ }
+}

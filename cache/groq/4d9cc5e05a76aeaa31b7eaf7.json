@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T21:52:28+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit."
+   },
+   {
+    "role": "user",
+    "content": "Month: March\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,169.0,41,The Mosser,76.0,0.827\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,169.0,27,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,169.0,26,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,169.0,19,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,169.0,12,San Remo Hotel,98.0,0.827\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,160.7,8,Music City Hotel,94.0,0.81\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,6.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,6.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,6.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,6.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel,first_year,last_year\nFinancial District/South Beach,49,554.7,9,165.0,0.608,True,2022,2024\nNob Hill,18,272.7,12,139.0,0.448,True,2022,2024\nNorth Beach,27,314.7,7,195.0,0.408,True,2022,2024\nTenderloin,18,1044.3,13,135.0,0.397,True,2022,2024\nChinatown,15,169.0,2,141.5,0.31,True,2022,2024\n"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-d19646a0-520b-4b26-913d-781f29412e47",
+  "object": "chat.completion",
+  "created": 1796421148,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**March Highlights**\n\n- **Chinatown** \u2013 The WWII Pacific War Memorial Hall (museum) is surrounded by **41** hotels within\u202f1\u202fkm; the cheapest option, The\u202fMosser, is **$76**. Nearby attractions such as the Transamerica Pyramid and the Golden Gate Fortune Cookie Factory each have **27** and **26** hotels within 1\u202fkm, with the cheapest stay at **$96**. The neighbourhood\u2019s **average reported incidents for that month over 2022\u20112024** is **169.0**.\n\n- **Financial District/South\u202fBeach** \u2013 This area offers **49** attractions, a **median hotel price of $165** and **9** budget\u2011friendly hotels. The **average reported incidents for that month over 2022\u20112024** is **554.7**.\n\n- **Nob\u202fHill** \u2013 Home to **18** attractions, it provides **12** budget\u2011friendly hotels and a **median price of $139**. The **average reported incidents for that month over 2022\u20112024** is **272.7**.\n\n- **North\u202fBeach** \u2013 With **27** attractions, visitors can find **7** budget\u2011friendly hotels and a **median price of $195**. The **average reported incidents for that month over 2022\u20112024** is **314.7**.\n\n- **Tenderloin** \u2013 Featuring **18** attractions, it has **13** budget\u2011friendly hotels and a **median price of $135**. The **average reported incidents for that month over 2022\u20112024** is **1,044.3**.\n\n**Top Places to Visit** (at least three):  \n1. WWII Pacific War Memorial Hall (museum) \u2013 Chinatown  \n2. Transamerica Pyramid (attraction) \u2013 Chinatown  \n3. Golden Gate Fortune Cookie Factory (attraction) \u2013 Chinatown  \n4. City Lights Booksellers (attraction) \u2013 Chinatown  \n5. Marini Plaza (park) \u2013 Chinatown  \n\nThese spots, combined with the varied hotel options and price points across the five neighbourhoods, give travelers a data\u2011driven snapshot of what to expect in March.",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit.\n\nWe have data for March. Top places list includes many attractions, each with avg_incidents (same per neighbourhood). For Chinatown places avg_incidents 169.0. For Pacific Heights 160.7. For Presidio 6.0. Also top neighbourhoods list includes avg_incidents per neighbourhood: Financial District/South Beach 554.7, Nob Hill 272.7, North Beach 314.7, Tenderloin 1044.3, Chinatown 169.0.\n\nWe need to cover all 5 neighbourhoods: Financial District/South Beach, Nob Hill, North Beach, Tenderloin, Chinatown. Also maybe Pacific Heights and Presidio? The top neighbourhoods list includes 5, but the top places list includes Chinatown, Pacific Heights, Presidio. The instruction: \"Cover all 5 neighbourhoods.\" Likely refers to the 5 neighbourhoods in top neighbourhoods list. So we need to mention those five. Use numbers only from data. Provide summary with numbers: average reported incidents, number of hotels within 1km for some places, cheapest hotel price, median price for neighbourhoods, hotels in budget count, etc.\n\nWe must not mention scores. Must not give overall ranges (like \"between X and Y\"). Use only numbers present. Use traveler-friendly tone.\n\nWe need to name at least 3 top places to visit. Could name WWII Pacific War Memorial Hall, Transamerica Pyramid, Golden Gate Fortune Cookie Factory, City Lights Booksellers, Marini Plaza, Haas-Lilienthal House, etc.\n\nWe must use only numbers from data. So any numbers we mention must be from the data. Can't compute new numbers not present. We can mention counts like 41 hotels within 1km for WWII Pacific War Memorial Hall, cheapest price $76.0, etc.\n\nWe need to talk about reported incidents: \"average reported incidents for that month over 2022-2024\". For each neighbourhood, we have avg_incidents. For Chinatown 169.0, for Pacific Heights 160.7 (but not a top neighbourhood). For Presidio 6.0. For the 5 neighbourhoods: Financial District/South Beach 554.7, Nob Hill 272.7, North Beach 314.7, Tenderloin 1044.3, Chinatown 169.0.\n\nWe need to avoid calling area dangerous or safe.\n\nWrite short summary.\n\nLet's craft:\n\n\"March sees a range of attractions. In Chinatown, the WWII Pacific War Memorial Hall (museum) sits near 41 hotels within 1\u202fkm, with the Mosser at $76. The Transamerica Pyramid and Golden Gate Fortune Cookie Factory each have 27 and 26 nearby hotels, respectively, and share a cheapest price of $96. The neighbourhood\u2019s average reported incidents for the month over 2022\u20112024 is 169.0.\"\n\nThen cover other neighbourhoods: Financial District/South Beach: we have no specific attractions listed, but we have neighbourhood data: 49 attractions, average reported incidents 554.7, 9 hotels in budget, median price $165.0. Provide that.\n\nNob Hill: 18 attractions, avg incidents 272.7, 12 hotels in budget, median price $139.0.\n\nNorth Beach: 27 attractions, avg incidents 314.7, 7 hotels in budget, median price $195.0.\n\nTenderloin: 18 attractions, avg incidents 1044.3, 13 hotels in budget, median price $135.0.\n\nWe must not mention scores.\n\nWe also need to mention at least 3 top places to visit: we already have three: WWII Pacific War Memorial Hall, Transamerica Pyramid, Golden Gate Fortune Cookie Factory, City Lights Booksellers, Marini Plaza, Haas-Lilienthal House. Provide at least three.\n\nMake sure we only use numbers from data. Use $ sign for prices.\n\nDon't give overall ranges. So avoid \"between\". Use specific numbers.\n\nLet's write."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.147138608,
+   "prompt_tokens": 805,
+   "prompt_time": 0.037478781,
+   "completion_tokens": 1376,
+   "completion_time": 2.88085954,
+   "total_tokens": 2181,
+   "total_time": 2.9183383210000002,
+   "completion_tokens_details": {
+    "reasoning_tokens": 918
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_64b2f1c926",
+  "x_groq": {
+   "id": "req_01m91gpm8ze9qa556n5hvtq4a3",
+   "seed": 694303268
+  },
+  "service_tier": "on_demand"
+ }
+}

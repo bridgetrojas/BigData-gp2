@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T21:47:49+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe."
+   },
+   {
+    "role": "user",
+    "content": "Month: March\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,169.0,41,The Mosser,76.0,0.827\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,169.0,27,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,169.0,26,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,169.0,19,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,169.0,12,San Remo Hotel,98.0,0.827\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,160.7,8,Music City Hotel,94.0,0.81\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,6.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,6.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,6.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,6.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel\nFinancial District/South Beach,49,554.7,9,165.0,0.608,True\nNob Hill,18,272.7,12,139.0,0.448,True\nNorth Beach,27,314.7,7,195.0,0.408,True\nTenderloin,18,1044.3,13,135.0,0.397,True\nChinatown,15,169.0,2,141.5,0.31,True\n"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-26d148a3-c7ad-48f9-861a-3887a48009c5",
+  "object": "chat.completion",
+  "created": 1796420869,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Neighbourhood snapshot (reported incidents)**  \n\n- **Financial District/South\u202fBeach** \u2013 554.7 incidents; 49 attractions; 9 budget\u2011hotel slots; median price\u202f$165; score\u202f0.608  \n- **Nob\u202fHill** \u2013 272.7 incidents; 18 attractions; 12 budget\u2011hotel slots; median price\u202f$139; score\u202f0.448  \n- **North\u202fBeach** \u2013 314.7 incidents; 27 attractions; 7 budget\u2011hotel slots; median price\u202f$195; score\u202f0.408  \n- **Tenderloin** \u2013 1\u202f044.3 incidents; 18 attractions; 13 budget\u2011hotel slots; median price\u202f$135; score\u202f0.397  \n- **Chinatown** \u2013 169.0 incidents; 15 attractions; 2 budget\u2011hotel slots; median price\u202f$141.5; score\u202f0.31  \n\n**Top sites (average incidents)**  \n\n- WWII Pacific War Memorial Hall (museum) \u2013 169 incidents; 41 hotels within\u202f1\u202fkm; cheapest stay\u202f$76; score\u202f0.827  \n- Transamerica Pyramid (attraction) \u2013 169 incidents; 27 hotels within\u202f1\u202fkm; cheapest stay\u202f$96; score\u202f0.827  \n- Golden Gate Fortune Cookie Factory (attraction) \u2013 169 incidents; 26 hotels within\u202f1\u202fkm; cheapest stay\u202f$96; score\u202f0.827  \n- City Lights Booksellers (attraction) \u2013 169 incidents; 19 hotels within\u202f1\u202fkm; cheapest stay\u202f$96; score\u202f0.827  \n- Marini Plaza (park) \u2013 169 incidents; 12 hotels within\u202f1\u202fkm; cheapest stay\u202f$98; score\u202f0.827  \n- Haas\u2011Lilienthal House (museum) \u2013 160.7 incidents; 8 hotels within\u202f1\u202fkm; cheapest stay\u202f$94; score\u202f0.81  \n- Presidio sites (museum, theme\u202fpark, park, attraction) \u2013 6 incidents each; 0 hotels within\u202f1\u202fkm; score\u202f0.8  ",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Use only numbers from the data. So we must not use any words that are not numbers? \"using only the numbers in the data\" likely means the content should consist only of numbers extracted from the data, maybe with minimal punctuation? But we need to produce a summary, so we need to convey information using numbers only. Could be like: \"Chinatown: 169 reported incidents; 15 attractions; 2 budget hotels; median price $141.5; score 0.31.\" That's using numbers and some words like \"reported incidents\". The instruction: \"Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe.\" So we can include words like \"reported incidents\", \"attractions\", \"budget hotels\", \"median price\", \"score\". But the numeric values must come from the data. So we need to produce a summary that includes numbers from the data, referencing reported incidents. Should be short.\n\nWe have top places with avg_incidents 169 for many Chinatown places, 160.7 for Haas-Lilienthal House, 6 for Presidio places. Also neighbourhoods have avg_incidents: 554.7 for Financial District, 272.7 for Nob Hill, 314.7 for North Beach, 1044.3 for Tenderloin, 169.0 for Chinatown.\n\nWe can summarize: \"Chinatown attractions average 169 reported incidents; 15 attractions; 2 budget hotels; median price $141.5; score 0.31.\" Also maybe mention Financial District: 554.7 reported incidents; 49 attractions; 9 budget hotels; median price $165; score 0.608. And Tenderloin: 1044.3 reported incidents; 18 attractions; 13 budget hotels; median price $135; score 0.397.\n\nWe need to keep it short. Use only numbers from data. Ensure we don't call any area dangerous or safe.\n\nLet's craft a short paragraph.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.238037639,
+   "prompt_tokens": 697,
+   "prompt_time": 0.068835249,
+   "completion_tokens": 903,
+   "completion_time": 1.874536712,
+   "total_tokens": 1600,
+   "total_time": 1.943371961,
+   "completion_tokens_details": {
+    "reasoning_tokens": 444
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_27194a498a",
+  "x_groq": {
+   "id": "req_01m91ge58zeb49dyam5rajxdwd",
+   "seed": 1783734598
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T21:50:19+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction."
+   },
+   {
+    "role": "user",
+    "content": "Month: March\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,169.0,41,The Mosser,76.0,0.827\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,169.0,27,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,169.0,26,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,169.0,19,\"Golden Gate Hotel, San Francisco\",96.0,0.827\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,169.0,12,San Remo Hotel,98.0,0.827\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,160.7,8,Music City Hotel,94.0,0.81\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,6.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,6.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,6.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,6.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel\nFinancial District/South Beach,49,554.7,9,165.0,0.608,True\nNob Hill,18,272.7,12,139.0,0.448,True\nNorth Beach,27,314.7,7,195.0,0.408,True\nTenderloin,18,1044.3,13,135.0,0.397,True\nChinatown,15,169.0,2,141.5,0.31,True\n"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-702d6670-3c6e-4d69-a696-ebcebc9eb1ea",
+  "object": "chat.completion",
+  "created": 1796421019,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Financial District / South Beach** \u2013 49 attractions are listed for March, with\u202f554.7\u202freported incidents across the neighbourhood. Travelers will find\u202f9\u202fbudget\u2011friendly hotels, and the median nightly rate is\u202f$165.  \n\n**Nob Hill** \u2013 The area hosts\u202f18\u202fattractions and recorded\u202f272.7\u202freported incidents. There are\u202f12\u202fbudget hotels available, and the median price per night is\u202f$139.  \n\n**North Beach** \u2013 With\u202f27\u202fattractions, this neighbourhood saw\u202f314.7\u202freported incidents. It offers\u202f7\u202fbudget\u2011price hotels, and the median nightly cost is\u202f$195.  \n\n**Tenderloin** \u2013 The district includes\u202f18\u202fattractions and logged the highest count of\u202f1,044.3\u202freported incidents. It provides\u202f13\u202fbudget hotels, and the median price is\u202f$135.  \n\n**Chinatown** \u2013 March shows\u202f15\u202fattractions and\u202f169.0\u202freported incidents. Only\u202f2\u202fbudget\u2011friendly hotels are listed, with a median price of\u202f$141.5.  \n\nThese figures give a quick snapshot of attraction density, incident reporting, and accommodation costs for each neighbourhood, helping you plan where to explore and stay.",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for whole neighbourhood that month, not for one attraction.\n\nWe have data for top places (some in Chinatown, Pacific Heights, Presidio) and top neighbourhoods (Financial District/South Beach, Nob Hill, North Beach, Tenderloin, Chinatown). Need to cover all 5 neighbourhoods: Financial District/South Beach, Nob Hill, North Beach, Tenderloin, Chinatown. Use only numbers from data. So we can mention number of attractions, avg_incidents, hotels_in_budget, median_price. Also maybe mention number of hotels within 1km for specific places? But we must use only numbers in the data. So we can reference numbers like 49 attractions in Financial District, 554.7 avg incidents, 9 budget hotels, median price $165. Similarly for others.\n\nWe need to talk about reported incidents, not call area dangerous or safe. Provide traveler-friendly summary: maybe suggest that there are many attractions, budget hotels, median price.\n\nWe must not mention scores. Also not give overall ranges (like \"between X and Y\"). So just give each neighbourhood's numbers.\n\nWe need to use only numbers in the data. So we cannot fabricate numbers. Use the numbers given.\n\nLet's craft a paragraph per neighbourhood.\n\nFinancial District/South Beach: 49 attractions, avg incidents 554.7, 9 budget hotels, median price $165.\n\nNob Hill: 18 attractions, avg incidents 272.7, 12 budget hotels, median price $139.\n\nNorth Beach: 27 attractions, avg incidents 314.7, 7 budget hotels, median price $195.\n\nTenderloin: 18 attractions, avg incidents 1044.3, 13 budget hotels, median price $135.\n\nChinatown: 15 attractions, avg incidents 169.0, 2 budget hotels, median price $141.5.\n\nWe can also mention that Chinatown's top places have hotels within 1km counts etc, but not necessary.\n\nMake it short, traveler-friendly.\n\nLet's produce."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.20547625,
+   "prompt_tokens": 736,
+   "prompt_time": 0.163271756,
+   "completion_tokens": 734,
+   "completion_time": 1.525162238,
+   "total_tokens": 1470,
+   "total_time": 1.688433994,
+   "completion_tokens_details": {
+    "reasoning_tokens": 466
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_420c059a6a",
+  "x_groq": {
+   "id": "req_01m91gjrcqesyr4cy8ng37w15v",
+   "seed": 1332325838
+  },
+  "service_tier": "on_demand"
+ }
+}

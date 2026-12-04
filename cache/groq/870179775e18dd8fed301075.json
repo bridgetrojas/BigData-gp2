@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-04T21:50:24+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction."
+   },
+   {
+    "role": "user",
+    "content": "Month: July\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,186.7,41,The Mosser,77.0,0.812\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,186.7,27,Grant Plaza Hotel,100.0,0.812\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,186.7,26,Grant Plaza Hotel,100.0,0.812\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,186.7,19,Grant Plaza Hotel,100.0,0.812\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,186.7,12,Hilton San Francisco Financial District,162.0,0.812\nHaas-Lilienthal House,museum,37.7932788,-122.4249633,Pacific Heights,True,169.7,8,Music City Hotel,97.0,0.802\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,7.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,7.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,7.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,7.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel\nFinancial District/South Beach,49,610.3,4,162.0,0.546,True\nNob Hill,18,271.7,9,146.0,0.484,True\nTenderloin,18,1192.0,9,150.0,0.397,True\nSouth of Market,13,945.0,8,128.0,0.346,True\nChinatown,15,186.7,1,162.0,0.281,True\n"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-5978e0d6-9d5c-4c13-9b4a-cc4e9eb64a70",
+  "object": "chat.completion",
+  "created": 1796421024,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Financial District/South\u202fBeach** \u2013 Reported incidents this month total\u202f610.3. You\u2019ll find\u202f4\u202fbudget\u2011friendly hotels, with a median nightly rate of\u202f$162.0.\n\n**Nob Hill** \u2013 Reported incidents total\u202f271.7. The area offers\u202f9\u202fbudget\u2011friendly hotels, and the median price sits at\u202f$146.0 per night.\n\n**Tenderloin** \u2013 Reported incidents are higher at\u202f1,192.0. There are\u202f9\u202fbudget\u2011friendly hotels, with a median nightly cost of\u202f$150.0.\n\n**South of Market** \u2013 Reported incidents come to\u202f945.0. You can choose from\u202f8\u202fbudget\u2011friendly hotels, and the median price is\u202f$128.0.\n\n**Chinatown** \u2013 Reported incidents are\u202f186.7. Only\u202f1\u202fbudget\u2011friendly hotel is listed, with a median price of\u202f$162.0. Within a kilometre of the main sights you\u2019ll see:\n- WWII Pacific War Memorial Hall \u2013\u202f41\u202fnearby hotels; cheapest stay\u202f$77.0 (The Mosser)  \n- Transamerica Pyramid \u2013\u202f27\u202fnearby hotels; cheapest stay\u202f$100.0 (Grant Plaza Hotel)  \n- Golden Gate Fortune Cookie Factory \u2013\u202f26\u202fnearby hotels; cheapest stay\u202f$100.0 (Grant Plaza Hotel)  \n- City Lights Booksellers \u2013\u202f19\u202fnearby hotels; cheapest stay\u202f$100.0 (Grant Plaza Hotel)  \n- Marini Plaza \u2013\u202f12\u202fnearby hotels; cheapest stay\u202f$162.0 (Hilton San\u202fFrancisco\u202fFinancial\u202fDistrict)  \n\nThese figures give a quick snapshot of incident reports and budget lodging options across the five neighbourhoods.",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for whole neighbourhood that month, not for one attraction.\n\nWe must use only numbers from the data. So we can mention numbers like 186.7, 41 hotels within 1km, cheapest price $77, etc. Must cover all 5 neighbourhoods: Financial District/South Beach, Nob Hill, Tenderloin, South of Market, Chinatown. Also Presidio? Actually top neighbourhoods list includes 5: Financial District/South Beach, Nob Hill, Tenderloin, South of Market, Chinatown. The top places include Presidio and Pacific Heights but not required? The instruction: \"Cover all 5 neighbourhoods.\" So we need to mention those five. Use only numbers in the data. So we cannot add any other numbers not present. Must talk about reported incidents. Use numbers like avg_incidents for each neighbourhood: Financial District/South Beach 610.3, Nob Hill 271.7, Tenderloin 1192.0, South of Market 945.0, Chinatown 186.7. Also mention hotels in budget: 4,9,9,8,1. Median price: 162,146,150,128,162. Also mention hotels within 1km for specific places in Chinatown: e.g., WWII Pacific War Memorial Hall 41, Transamerica Pyramid 27, etc. But we must use only numbers from data. So we can include those numbers.\n\nWe must not mention scores. So avoid score column. Also not give overall ranges (like \"between X and Y\"). So we must give specific numbers per neighbourhood.\n\nWrite short traveler-friendly summary. Use numbers only from data. Ensure we talk about reported incidents. Use phrasing like \"reported incidents\" with numbers.\n\nLet's craft.\n\nWe need to be careful not to introduce any new numbers. Use only those present.\n\nList each neighbourhood with its avg incidents, hotels in budget, median price. Also maybe mention some attractions with hotels within 1km and cheapest price.\n\nBut must be short. Let's produce a paragraph per neighbourhood.\n\nCheck numbers:\n\nFinancial District/South Beach: attractions 49, avg_incidents 610.3, hotels_in_budget 4, median_price 162.0.\n\nNob Hill: attractions 18, avg_incidents 271.7, hotels_in_budget 9, median_price 146.0.\n\nTenderloin: attractions 18, avg_incidents 1192.0, hotels_in_budget 9, median_price 150.0.\n\nSouth of Market: attractions 13, avg_incidents 945.0, hotels_in_budget 8, median_price 128.0.\n\nChinatown: attractions 15, avg_incidents 186.7, hotels_in_budget 1, median_price 162.0.\n\nAlso for Chinatown attractions: WWII Pacific War Memorial Hall: hotels within 1km 41, cheapest hotel The Mosser $77.0. Transamerica Pyramid: hotels within 1km 27, cheapest $100. Golden Gate Fortune Cookie Factory: hotels within 1km 26, cheapest $100. City Lights Booksellers: hotels within 1km 19, cheapest $100. Marini Plaza: hotels within 1km 12, cheapest $162.\n\nWe can include those numbers.\n\nMake sure not to mention scores.\n\nWrite traveler-friendly summary.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.138750425,
+   "prompt_tokens": 730,
+   "prompt_time": 0.031955448,
+   "completion_tokens": 1108,
+   "completion_time": 2.320066745,
+   "total_tokens": 1838,
+   "total_time": 2.352022193,
+   "completion_tokens_details": {
+    "reasoning_tokens": 733
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4200b3f836",
+  "x_groq": {
+   "id": "req_01m91gjw55ebdsb8p7gfwvps44",
+   "seed": 1091977798
+  },
+  "service_tier": "on_demand"
+ }
+}

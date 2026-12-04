@@ -103,8 +103,9 @@ def summarise(month, top_places, top_hoods):
     except ImportError:
         print("Summary skipped: common/llm.py and common/numcheck.py are not written yet.")
         return None
+    top_hoods = top_hoods.assign(first_year=2022, last_year=2024)
     system = ("Write a short traveler-friendly summary using only the numbers in the data. "
-              "Talk about 'reported incidents'; never call an area dangerous or safe.")
+              "Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit.")
     user = (f"Month: {calendar.month_name[month]}\nTop places (CSV):\n{top_places.to_csv(index=False)}"
             f"\nTop neighbourhoods (CSV):\n{top_hoods.to_csv(index=False)}")
     rows = top_places.to_dict("records") + top_hoods.to_dict("records")
