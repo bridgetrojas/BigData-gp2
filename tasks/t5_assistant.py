@@ -339,9 +339,28 @@ def _rows(df, n=MAX_ROWS_TO_LLM, drop=()):
     """DataFrame -> list of plain dicts for the LLM (rounded, no coordinates or keys)."""
     if df is None or len(df) == 0:
         return []
-    keep = [c for c in df.columns if c not in drop and not re.search(
+    keep = [c for c in df.columns if c not in drop and c not in LLM_HIDDEN and not re.search(
         r"(^|_)(lat|lon|lng|latitude|longitude|key|url|id|geometry|color|colour|size)$", str(c).lower())]
-    return json.loads(df[keep].head(n).round(2).to_json(orient="records", date_format="iso"))
+    out = df[keep].head(n).round(2).rename(columns=LLM_RENAMED)
+    return json.loads(out.to_json(orient="records", date_format="iso"))
+
+
+# Columns the LLM does not need (the request and the retrieval time are sent once, in words),
+# and columns renamed so the model cannot misread them.
+LLM_HIDDEN = {"source", "retrieved_at", "check_in", "nights", "guests"}
+LLM_RENAMED = {"in_top5_incident_area": "in_one_of_the_5_busiest_areas_this_month"}
+
+
+def _retrieved_words(meta):
+    """'cached, retrieved 6 December 2026 at 03:00 UTC (5.1 hours old)' - digits, no ISO date."""
+    label = cache.describe(meta)
+    try:
+        when = datetime.fromisoformat(str(meta["retrieved_at"]))
+        iso = when.strftime("%Y-%m-%d %H:%M UTC")
+        return label.replace(iso, f"{when.day} {calendar.month_name[when.month]} {when.year} "
+                                  f"at {when.strftime('%H:%M')} UTC")
+    except (KeyError, TypeError, ValueError):
+        return label
 
 
 def _col(df, *names):
@@ -416,7 +435,8 @@ Answer the traveler's request using ONLY the facts in the JSON you are given.
 Rules:
 - Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.
 - Avoid numerals that are not in the facts, including list sizes: write "the busiest areas", not "the top 5".
-- Write dates and months in words (e.g. "12 March"), as in the facts.
+- Copy dates exactly as the facts write them (e.g. "12 March 2027"). Never spell a number as a word ("six", "twenty"): always use digits, so every number can be checked.
+- in_one_of_the_5_busiest_areas_this_month = false means the hotel is outside that month's 5 busiest areas, NOT that its area has no reported incidents. Every area has some reported incidents.
 - Say "reported incidents". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.
 - Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.
 - If a part of the request has no facts (listed under "unavailable"), say briefly that it is unavailable right now.
@@ -477,7 +497,7 @@ def answer(req):
         if res is not None:
             hotels, meta = res
             label = cache.describe(meta)
-            facts["prices_retrieved"] = label
+            facts["prices_retrieved"] = _retrieved_words(meta)
             sources.append(f"Hotel prices: Xotelo, {label}. Prices are per night in USD.")
             price = _price_col(hotels)
             name = _col(hotels, "hotel", "name", "hotel_name")
