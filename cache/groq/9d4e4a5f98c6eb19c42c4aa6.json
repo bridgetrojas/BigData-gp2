@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:51:56+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-04 (Friday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: Find me a hotel near Union Square for three nights next weekend and show me cheaper ones nearby."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-6f1aa3bc-763c-4944-8cb5-aa8cbc4e6e92",
+  "object": "chat.completion",
+  "created": 1796521916,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": null,\n  \"check_in\": \"2026-12-05\",\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": [\"near Union Square\", \"cheaper hotels nearby\"],\n  \"tasks\": [\"hotels\", \"nearby\"],\n  \"out_of_scope\": false\n}",
+     "reasoning": "We need to extract details.\n\nCity: user didn't name city explicitly, but mentions Union Square, which is in San Francisco. However rule: \"city the user names, as written, or null if they name no city\". They didn't name city, just location. So city null.\n\nCheck_in: \"next weekend\". Today's date 2026-12-04 (Friday). Next weekend = coming Saturday? The definition: \"next weekend\" = the coming Saturday. So next Saturday is 2026-12-05. That's check-in date.\n\nCheck-out: not given directly, but they say \"three nights\". So nights = 3. Check-out would be check-in + 3 nights = 2026-12-08, but we only need nights. Since we have nights from phrase, we set nights = 3.\n\nGuests: not mentioned. So null.\n\nmax_price_per_night: not mentioned. null.\n\nmonth: not mentioned. null.\n\npreferences: list of short strings with anything else they want. They want \"hotel near Union Square\", \"cheaper ones nearby\". So preferences could include \"near Union Square\", \"cheaper hotels nearby\". Provide as strings.\n\ntasks: they want to find hotels, and also nearby cheaper ones. So tasks include \"hotels\" and \"nearby\". Possibly also \"compare_sites\"? Not asked. So tasks = [\"hotels\",\"nearby\"].\n\nout_of_scope: false (all within scope).\n\nReturn JSON.\n\nCheck fields: city null, check_in \"2026-12-05\", nights 3, guests null, max_price_per_night null, month null, preferences [\"near Union Square\",\"cheaper hotels nearby\"], tasks [\"hotels\",\"nearby\"], out_of_scope false.\n\nMake sure JSON format."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076803786,
+   "prompt_tokens": 611,
+   "prompt_time": 0.028483401,
+   "completion_tokens": 459,
+   "completion_time": 0.968216994,
+   "total_tokens": 1070,
+   "total_time": 0.996700395,
+   "completion_tokens_details": {
+    "reasoning_tokens": 363
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_93703442d9",
+  "x_groq": {
+   "id": "req_01m94gswxke12v6fzec89cm1qq",
+   "seed": 1248315872
+  },
+  "service_tier": "on_demand"
+ }
+}

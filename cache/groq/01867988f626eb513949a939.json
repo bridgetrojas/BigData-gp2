@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:52:58+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are SafeStay, a trip-planning assistant for San Francisco.\nAnswer the traveler's request using ONLY the facts in the JSON you are given.\nRules:\n- Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.\n- Avoid numerals that are not in the facts, including list sizes: write \"the busiest areas\", not \"the top 5\".\n- Write dates and months in words (e.g. \"12 March\"), as in the facts.\n- Say \"reported incidents\". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.\n- Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.\n- If a part of the request has no facts (listed under \"unavailable\"), say briefly that it is unavailable right now.\n- At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."
+   },
+   {
+    "role": "user",
+    "content": "Traveler's request and the facts to use (JSON):\n{\n \"request\": {\n  \"city\": \"San Francisco\",\n  \"month\": \"December\",\n  \"check_in\": null,\n  \"check_out\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"preferences\": []\n },\n \"neighbourhood_outlook\": [\n  {\n   \"list\": \"most\",\n   \"rank\": 1,\n   \"neighbourhood\": \"Tenderloin\",\n   \"avg_incidents\": 940.7,\n   \"share_pct\": 11.1,\n   \"seasonal_ratio\": 0.91,\n   \"avg_persons\": 129.3,\n   \"persons_pct\": 13.7,\n   \"avg_property\": 255.3,\n   \"property_pct\": 27.1,\n   \"top_offence\": \"Drug Offense\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 2,\n   \"neighbourhood\": \"Mission\",\n   \"avg_incidents\": 912.0,\n   \"share_pct\": 10.8,\n   \"seasonal_ratio\": 0.95,\n   \"avg_persons\": 126.7,\n   \"persons_pct\": 13.9,\n   \"avg_property\": 410.3,\n   \"property_pct\": 45.0,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 3,\n   \"neighbourhood\": \"South of Market\",\n   \"avg_incidents\": 803.0,\n   \"share_pct\": 9.5,\n   \"seasonal_ratio\": 0.9,\n   \"avg_persons\": 91.0,\n   \"persons_pct\": 11.3,\n   \"avg_property\": 303.0,\n   \"property_pct\": 37.7,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 4,\n   \"neighbourhood\": \"Bayview Hunters Point\",\n   \"avg_incidents\": 554.3,\n   \"share_pct\": 6.6,\n   \"seasonal_ratio\": 0.9,\n   \"avg_persons\": 64.7,\n   \"persons_pct\": 11.7,\n   \"avg_property\": 258.3,\n   \"property_pct\": 46.6,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 5,\n   \"neighbourhood\": \"Financial District/South Beach\",\n   \"avg_incidents\": 534.3,\n   \"share_pct\": 6.3,\n   \"seasonal_ratio\": 0.96,\n   \"avg_persons\": 47.3,\n   \"persons_pct\": 8.9,\n   \"avg_property\": 311.0,\n   \"property_pct\": 58.2,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 1,\n   \"neighbourhood\": \"Presidio Heights\",\n   \"avg_incidents\": 81.7,\n   \"share_pct\": 1.0,\n   \"seasonal_ratio\": 1.29,\n   \"avg_persons\": 4.3,\n   \"persons_pct\": 5.3,\n   \"avg_property\": 58.3,\n   \"property_pct\": 71.4,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 2,\n   \"neighbourhood\": \"Japantown\",\n   \"avg_incidents\": 74.3,\n   \"share_pct\": 0.9,\n   \"seasonal_ratio\": 1.03,\n   \"avg_persons\": 4.3,\n   \"persons_pct\": 5.8,\n   \"avg_property\": 56.7,\n   \"property_pct\": 76.2,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 3,\n   \"neighbourhood\": \"Inner Richmond\",\n   \"avg_incidents\": 111.7,\n   \"share_pct\": 1.3,\n   \"seasonal_ratio\": 1.02,\n   \"avg_persons\": 5.7,\n   \"persons_pct\": 5.1,\n   \"avg_property\": 66.0,\n   \"property_pct\": 59.1,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 4,\n   \"neighbourhood\": \"Lakeshore\",\n   \"avg_incidents\": 139.7,\n   \"share_pct\": 1.7,\n   \"seasonal_ratio\": 1.0,\n   \"avg_persons\": 12.7,\n   \"persons_pct\": 9.1,\n   \"avg_property\": 87.7,\n   \"property_pct\": 62.8,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 5,\n   \"neighbourhood\": \"Nob Hill\",\n   \"avg_incidents\": 263.7,\n   \"share_pct\": 3.1,\n   \"seasonal_ratio\": 1.0,\n   \"avg_persons\": 36.0,\n   \"persons_pct\": 13.7,\n   \"avg_property\": 151.0,\n   \"property_pct\": 57.3,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 1,\n   \"neighbourhood\": \"Presidio\",\n   \"avg_incidents\": 5.7,\n   \"share_pct\": 0.1,\n   \"seasonal_ratio\": 0.81,\n   \"avg_persons\": 1.3,\n   \"persons_pct\": 23.5,\n   \"avg_property\": 3.7,\n   \"property_pct\": 64.7,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 2,\n   \"neighbourhood\": \"Seacliff\",\n   \"avg_incidents\": 8.7,\n   \"share_pct\": 0.1,\n   \"seasonal_ratio\": 0.7,\n   \"avg_persons\": 0.0,\n   \"persons_pct\": 0.0,\n   \"avg_property\": 6.3,\n   \"property_pct\": 73.1,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 3,\n   \"neighbourhood\": \"Lincoln Park\",\n   \"avg_incidents\": 13.3,\n   \"share_pct\": 0.2,\n   \"seasonal_ratio\": 0.87,\n   \"avg_persons\": 0.7,\n   \"persons_pct\": 5.0,\n   \"avg_property\": 11.7,\n   \"property_pct\": 87.5,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 4,\n   \"neighbourhood\": \"McLaren Park\",\n   \"avg_incidents\": 15.7,\n   \"share_pct\": 0.2,\n   \"seasonal_ratio\": 1.14,\n   \"avg_persons\": 3.0,\n   \"persons_pct\": 19.1,\n   \"avg_property\": 5.7,\n   \"property_pct\": 36.2,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 5,\n   \"neighbourhood\": \"Treasure Island\",\n   \"avg_incidents\": 27.7,\n   \"share_pct\": 0.3,\n   \"seasonal_ratio\": 0.81,\n   \"avg_persons\": 5.0,\n   \"persons_pct\": 18.1,\n   \"avg_property\": 12.0,\n   \"property_pct\": 43.4,\n   \"top_offence\": \"Larceny Theft\"\n  }\n ]\n}"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-9fc36a3d-e99f-4505-a6b6-d358109b2101",
+  "object": "chat.completion",
+  "created": 1796521978,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Neighbourhoods with the fewest reported incidents (average per month)**  \n- **Presidio** \u2013\u202faverage\u202f5.7\u202fincidents; top offence\u202fLarceny Theft; share\u202f0.1\u202f% of city total.  \n- **Seacliff** \u2013\u202faverage\u202f8.7\u202fincidents; top offence\u202fLarceny Theft; share\u202f0.1\u202f%.  \n- **Lincoln\u202fPark** \u2013\u202faverage\u202f13.3\u202fincidents; top offence\u202fLarceny Theft; share\u202f0.2\u202f%.  \n- **McLaren\u202fPark** \u2013\u202faverage\u202f15.7\u202fincidents; top offence\u202fLarceny Theft; share\u202f0.2\u202f%.  \n- **Treasure\u202fIsland** \u2013\u202faverage\u202f27.7\u202fincidents; top offence\u202fLarceny Theft; share\u202f0.3\u202f%.  \n\n**Neighbourhoods with the most reported incidents (average per month)**  \n- **Tenderloin** \u2013\u202faverage\u202f940.7\u202fincidents; top offence\u202fDrug Offense; share\u202f11.1\u202f%.  \n- **Mission** \u2013\u202faverage\u202f912.0\u202fincidents; top offence\u202fLarceny Theft; share\u202f10.8\u202f%.  \n- **South of Market** \u2013\u202faverage\u202f803.0\u202fincidents; top offence\u202fLarceny Theft; share\u202f9.5\u202f%.  \n- **Bayview Hunters Point** \u2013\u202faverage\u202f554.3\u202fincidents; top offence\u202fLarceny Theft; share\u202f6.6\u202f%.  \n- **Financial District/South Beach** \u2013\u202faverage\u202f534.3\u202fincidents; top offence\u202fLarceny Theft; share\u202f6.3\u202f%.  \n\nAll figures are averages for the month of **December** and reflect reported incidents only.",
+     "reasoning": "We need to answer the traveler's request. The request has city San Francisco, month December, but no check-in/out, nights, guests, max price, preferences. So they just want maybe overview of neighborhoods? The facts include neighbourhood outlook with most, rise, fewest categories. We need to respond using only facts. Provide maybe list of neighborhoods with reported incidents. Must say \"reported incidents\". Avoid calling safe/unsafe. Provide info about average incidents, share pct, seasonal ratio, top offence. Probably give overview of neighborhoods with fewest reported incidents (since traveler maybe wants safe). But we must not label safe. Just present data.\n\nWe must keep <=180 words. Use bullet list maybe.\n\nWe need to write numbers exactly as in facts. Use words for dates/months: month is December but no dates needed.\n\nWe must not calculate new numbers. Use given numbers.\n\nLet's craft: \"In December, the neighbourhoods with the fewest reported incidents are:\" then list Presidio, Seacliff, etc with avg_incidents and top offence.\n\nAlso maybe mention those with most reported incidents.\n\nWe can include both categories.\n\nMake sure to use \"reported incidents\". Avoid \"safety\". Use plain.\n\nWord count: aim ~130.\n\nLet's draft."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076798934,
+   "prompt_tokens": 2114,
+   "prompt_time": 0.092823917,
+   "completion_tokens": 646,
+   "completion_time": 1.346480499,
+   "total_tokens": 2760,
+   "total_time": 1.439304416,
+   "completion_tokens_details": {
+    "reasoning_tokens": 255
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_8655ddce88",
+  "x_groq": {
+   "id": "req_01m94gvryreks8fby1n5tdyyq1",
+   "seed": 698025809
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T02:01:51+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-04 (Friday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: To answer that I still need your check-in date, how many nights you will stay, how many guests and your budget per night in US dollars. Could you tell me?\nUser message: Checking in 14 February 2027 for 2 nights, 2 of us, up to $250 a night."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-ffc71f7d-90db-4bff-b0dc-5070e3b62b65",
+  "object": "chat.completion",
+  "created": 1796522511,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": null,\n  \"check_in\": \"2027-02-14\",\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 250,\n  \"month\": 2,\n  \"preferences\": [],\n  \"tasks\": [],\n  \"out_of_scope\": false\n}",
+     "reasoning": "We need to extract details.\n\nCity: none mentioned, so null.\n\nCheck_in: \"14 February 2027\". Today's date 2026-12-04. That's future, so use 2027-02-14.\n\nNights: 2.\n\nGuests: 2.\n\nmax_price_per_night: 250.\n\nMonth: The user mentions February (month 2). Should we set month? The spec: \"the month the user asks about as a number 1-12, or null\". They mention a month for check-in, but month field is for \"the month the user asks about\". Probably yes, month = 2.\n\nPreferences: none else, [].\n\nTasks: The user is responding to request for details, not asking new tasks. According to rule: \"If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as []\". So tasks [].\n\nout_of_scope: false.\n\nReturn JSON."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.234772769,
+   "prompt_tokens": 650,
+   "prompt_time": 0.054586151,
+   "completion_tokens": 284,
+   "completion_time": 0.609010717,
+   "total_tokens": 934,
+   "total_time": 0.663596868,
+   "completion_tokens_details": {
+    "reasoning_tokens": 202
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m94hc1wves6ve6a1y43y2j1q",
+   "seed": 1531855803
+  },
+  "service_tier": "on_demand"
+ }
+}

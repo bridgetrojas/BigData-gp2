@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:55:35+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short, traveler-friendly summaries of police incident data for San Francisco.\nRules:\n- Use ONLY numbers that appear in the CSV rows you are given. Do not add, subtract, average or\n  otherwise calculate new numbers, and do not use numbers from your own knowledge.\n- You may round a number from the rows, or write a ratio such as 1.25 as \"25% higher\".\n- Talk about \"reported incidents\", never about \"dangerous\", \"unsafe\" or \"safe\" neighbourhoods.\n  Reported incidents are not the same as risk to a visitor; say this once, briefly.\n- Do not describe the people who live in any neighbourhood.\n- Write 120 to 180 words of Markdown: one short paragraph, then three short bullet groups\n  (most reported incidents, largest seasonal rise, fewest reported incidents). No tables."
+   },
+   {
+    "role": "user",
+    "content": "Month: October. Data: SFPD incident reports, 2022-2024, averaged over the three years.\n\nColumns: list = which list the row belongs to (most, rise, fewest); avg_incidents = average reported incidents in this month; share_pct = percent of the city's reported incidents this month; seasonal_ratio = this month's average divided by the neighbourhood's average month (above 1 means more incidents than usual); avg_persons / persons_pct and avg_property / property_pct = crimes against persons and against property; top_offence = most common offence type.\n\nRows (CSV):\nlist,rank,neighbourhood,avg_incidents,share_pct,seasonal_ratio,avg_persons,persons_pct,avg_property,property_pct,top_offence\nmost,1,Tenderloin,1016.0,10.9,0.98,134.7,13.3,280.3,27.6,Larceny Theft\nmost,2,Mission,1004.3,10.8,1.04,157.0,15.6,438.3,43.6,Larceny Theft\nmost,3,South of Market,917.0,9.9,1.03,123.7,13.5,330.3,36.0,Larceny Theft\nmost,4,Bayview Hunters Point,625.3,6.7,1.01,80.3,12.8,270.3,43.2,Larceny Theft\nmost,5,Financial District/South Beach,605.7,6.5,1.09,61.0,10.1,359.0,59.3,Larceny Theft\nrise,1,Portola,129.7,1.4,1.14,17.0,13.1,77.0,59.4,Larceny Theft\nrise,2,Japantown,80.7,0.9,1.12,5.0,6.2,59.7,74.0,Larceny Theft\nrise,3,Noe Valley,132.3,1.4,1.11,8.0,6.0,88.0,66.5,Larceny Theft\nrise,4,Financial District/South Beach,605.7,6.5,1.09,61.0,10.1,359.0,59.3,Larceny Theft\nrise,5,Lone Mountain/USF,124.3,1.3,1.09,18.0,14.5,66.7,53.6,Larceny Theft\nfewest,1,Presidio,5.3,0.1,0.76,0.3,6.2,3.3,62.5,Larceny Theft\nfewest,2,Lincoln Park,8.0,0.1,0.52,0.0,0.0,6.3,79.2,Larceny Theft\nfewest,3,Seacliff,12.7,0.1,1.03,0.7,5.3,8.7,68.4,Burglary\nfewest,4,McLaren Park,13.0,0.1,0.95,1.0,7.7,5.7,43.6,Larceny Theft\nfewest,5,Twin Peaks,32.7,0.4,0.72,1.7,5.1,24.0,73.5,Larceny Theft\n\nWrite the summary now."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-7cf342ac-ca24-45c0-abc0-29f368bacff3",
+  "object": "chat.completion",
+  "created": 1796522135,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "October\u2019s average police reports (2022\u20112024) show where incidents tend to cluster, but remember **reported incidents are not the same as risk to a visitor**.  \n\n- **Most reported incidents** \u2013 Tenderloin (\u22481,016 reports, 10.9\u202f% of city total), Mission (\u22481,004, 10.8\u202f%), South of Market (\u2248917, 9.9\u202f%), Bayview\u2011Hunters Point (\u2248625, 6.7\u202f%), Financial District/South Beach (\u2248606, 6.5\u202f%). Larceny theft is the top offence; property\u2011related crimes account for roughly 28\u201160\u202f% of each neighbourhood\u2019s reports.  \n\n- **Largest seasonal rise** \u2013 Portola (seasonal ratio\u202f1.14, about\u202f14\u202f% higher than its monthly norm), Japantown (1.12), Noe Valley (1.11), Financial District/South Beach (1.09), Lone Mountain/USF (1.09). These areas see a modest October bump, still dominated by larceny theft.  \n\n- **Fewest reported incidents** \u2013 Presidio (\u22485 reports, 0.1\u202f% share, ratio\u202f0.76), Lincoln Park (\u22488, 0.1\u202f%, ratio\u202f0.52), Seacliff (\u224813, 0.1\u202f%, ratio\u202f1.03, burglary most common), McLaren Park (\u224813, 0.1\u202f%, ratio\u202f0.95), Twin Peaks (\u224833, 0.4\u202f%, ratio\u202f0.72). Most of these low\u2011count neighbourhoods are driven by property offences.",
+     "reasoning": "We need to write short traveler-friendly summary of police incident data for San Francisco, focusing on October, averaged over 2022-2024. Must use only numbers from CSV rows. No calculations beyond rounding or ratio description. Must mention that reported incidents are not the same as risk to a visitor, briefly. 120-180 words, Markdown: one short paragraph, then three short bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents). No tables.\n\nWe need to include numbers: avg_incidents, share_pct, seasonal_ratio, avg_persons, persons_pct, avg_property, property_pct, top_offence. Use numbers as given. For bullet groups, we need to list the top neighborhoods for each category.\n\nWe must not add new numbers. We can round numbers (they are already one decimal). Use percentages as given.\n\nBullet groups: \"Most reported incidents\" - list top 5 neighborhoods with their avg incidents and share. Could include other stats. Keep short.\n\n\"Largest seasonal rise\" - list top 5 neighborhoods with seasonal_ratio >1 (largest). Use seasonal_ratio values. Provide ratio maybe as \"14% higher than usual\" (since 1.14). Must not calculate new numbers beyond rounding. We can say \"seasonal ratio 1.14 (about 14% higher)\". That's allowed.\n\n\"Fewest reported incidents\" - list bottom 5 neighborhoods with avg incidents.\n\nWord count: 120-180. Let's craft ~150 words.\n\nParagraph: mention that these are average reported incidents for October, averaged over three years, and that reported incidents are not the same as risk to a visitor.\n\nBullet groups: each bullet group can have sub-bullets? Probably each bullet group is a bullet with sublist? The instruction: \"three short bullet groups (most reported incidents, largest seasonal rise, fewest reported incidents)\". So maybe three top-level bullet points, each containing a short list separated by commas. We'll do something like:\n\n- **Most reported incidents** \u2013 Tenderloin (\u22481,016 reports, 10.9% of city total), Mission (\u22481,004, 10.8%), South of Market (\u2248917, 9.9%), Bayview Hunters Point (\u2248625, 6.7%), Financial District/South Beach (\u2248606, 6.5%). Larceny theft dominates, with property crimes making up roughly 27\u201160% of incidents.\n\n- **Largest seasonal rise** \u2013 Portola (ratio 1.14, about 14% higher than its monthly average), Noe Valley (1.11), Japantown (1.12), Financial District/South Beach (1.09), Lone Mountain/USF (1.09). These neighborhoods see a modest bump in October.\n\n- **Fewest reported incidents** \u2013 Presidio (\u22485 reports, 0.1% share, ratio 0.76), Lincoln Park (\u22488, 0.1%, ratio 0.52), Seacliff (\u224813, 0.1%, ratio 1.03), McLaren Park (\u224813, 0.1%, ratio 0.95), Twin Peaks (\u224833, 0.4%, ratio 0.72). Most are property\u2011focused, with burglary noted in Seacliff.\n\nCheck word count. Let's count roughly: Paragraph ~30 words. Each bullet maybe 40 words. Total ~150. Ensure no calculations beyond rounding. Use \"\u2248\" to indicate approximate. Use numbers as given.\n\nMake sure not to mention \"dangerous\" etc. Use \"reported incidents\". Also mention \"reported incidents are not the same as risk to a visitor\" briefly.\n\nLet's produce final."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076722351,
+   "prompt_tokens": 1020,
+   "prompt_time": 0.047377493,
+   "completion_tokens": 1123,
+   "completion_time": 2.348594494,
+   "total_tokens": 2143,
+   "total_time": 2.3959719870000002,
+   "completion_tokens_details": {
+    "reasoning_tokens": 763
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_803c0ba83d",
+  "x_groq": {
+   "id": "req_01m94h0hc0e9mrm95mwyvzhb7n",
+   "seed": 576825691
+  },
+  "service_tier": "on_demand"
+ }
+}

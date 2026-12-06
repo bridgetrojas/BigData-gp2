@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-06T01:59:06+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are SafeStay, a trip-planning assistant for San Francisco.\nAnswer the traveler's request using ONLY the facts in the JSON you are given.\nRules:\n- Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.\n- Avoid numerals that are not in the facts, including list sizes: write \"the busiest areas\", not \"the top 5\".\n- Write dates and months in words (e.g. \"12 March\"), as in the facts.\n- Say \"reported incidents\". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.\n- Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.\n- If a part of the request has no facts (listed under \"unavailable\"), say briefly that it is unavailable right now.\n- At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."
+   },
+   {
+    "role": "user",
+    "content": "Traveler's request and the facts to use (JSON):\n{\n \"request\": {\n  \"city\": \"San Francisco\",\n  \"month\": \"August\",\n  \"check_in\": null,\n  \"check_out\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"preferences\": [\n   \"museums\"\n  ]\n },\n \"top_places\": [\n  {\n   \"name\": \"WWII Pacific War Memorial Hall\",\n   \"type\": \"museum\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 199.7,\n   \"hotels_within_1km\": 41,\n   \"cheapest_hotel\": \"The Mosser\",\n   \"cheapest_price\": 77.0,\n   \"score\": 0.81\n  },\n  {\n   \"name\": \"Transamerica Pyramid\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 199.7,\n   \"hotels_within_1km\": 27,\n   \"cheapest_hotel\": \"Grant Plaza Hotel\",\n   \"cheapest_price\": 100.0,\n   \"score\": 0.81\n  },\n  {\n   \"name\": \"Golden Gate Fortune Cookie Factory\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 199.7,\n   \"hotels_within_1km\": 26,\n   \"cheapest_hotel\": \"Grant Plaza Hotel\",\n   \"cheapest_price\": 100.0,\n   \"score\": 0.81\n  },\n  {\n   \"name\": \"City Lights Booksellers\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 199.7,\n   \"hotels_within_1km\": 19,\n   \"cheapest_hotel\": \"Grant Plaza Hotel\",\n   \"cheapest_price\": 100.0,\n   \"score\": 0.81\n  },\n  {\n   \"name\": \"Marini Plaza\",\n   \"type\": \"park\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 199.7,\n   \"hotels_within_1km\": 12,\n   \"cheapest_hotel\": \"Hilton San Francisco Financial District\",\n   \"cheapest_price\": 162.0,\n   \"score\": 0.81\n  },\n  {\n   \"name\": \"California Society of Pioneers Museum and Library\",\n   \"type\": \"museum\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.0,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"House of Air\",\n   \"type\": \"theme_park\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.0,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"Presidio Tunnel Tops\",\n   \"type\": \"park\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.0,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"Marshall's Beach\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.0,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"Walt Disney Family Museum\",\n   \"type\": \"museum\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.0,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  }\n ],\n \"top_neighbourhoods\": [\n  {\n   \"neighbourhood\": \"Presidio\",\n   \"attractions\": 22,\n   \"avg_incidents\": 8.0,\n   \"hotels_in_budget\": 0,\n   \"median_price\": null,\n   \"score\": 0.53,\n   \"has_hotel\": false\n  },\n  {\n   \"neighbourhood\": \"Treasure Island\",\n   \"attractions\": 15,\n   \"avg_incidents\": 31.3,\n   \"hotels_in_budget\": 0,\n   \"median_price\": null,\n   \"score\": 0.44,\n   \"has_hotel\": false\n  },\n  {\n   \"neighbourhood\": \"Financial District/South Beach\",\n   \"attractions\": 49,\n   \"avg_incidents\": 623.0,\n   \"hotels_in_budget\": 0,\n   \"median_price\": null,\n   \"score\": 0.44,\n   \"has_hotel\": false\n  },\n  {\n   \"neighbourhood\": \"Lincoln Park\",\n   \"attractions\": 8,\n   \"avg_incidents\": 19.0,\n   \"hotels_in_budget\": 0,\n   \"median_price\": null,\n   \"score\": 0.39,\n   \"has_hotel\": false\n  },\n  {\n   \"neighbourhood\": \"McLaren Park\",\n   \"attractions\": 6,\n   \"avg_incidents\": 16.0,\n   \"hotels_in_budget\": 0,\n   \"median_price\": null,\n   \"score\": 0.38,\n   \"has_hotel\": false\n  }\n ]\n}"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-2b3cb7e4-fbac-46e0-bacc-9f1267f719a5",
+  "object": "chat.completion",
+  "created": 1796522346,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Museums to consider in August**\n\n- **WWII Pacific War Memorial Hall** \u2013 Chinatown  \n  - Reported incidents: **199.7**  \n  - Hotels within 1\u202fkm: **41**  \n  - Cheapest nearby hotel: **The Mosser** at **$77.0** per night (price retrieved from the booking site)\n\n- **California Society of Pioneers Museum and Library** \u2013 Presidio  \n  - Reported incidents: **8.0**  \n  - Hotels within 1\u202fkm: **0** (no hotels listed nearby)\n\n- **Walt Disney Family Museum** \u2013 Presidio  \n  - Reported incidents: **8.0**  \n  - Hotels within 1\u202fkm: **0** (no hotels listed nearby)\n\nThese options match your interest in museums. Other details such as exact check\u2011in/out dates, number of nights, guests, or price limits are unavailable right now.",
+     "reasoning": "We need to answer traveler request: city San Francisco, month August, preferences museums. Provide suggestions using facts. Must only use numbers from facts. No new calculations. Provide info about museums, maybe include avg incidents, hotels within 1km, cheapest hotel and price (mention retrieved). Also note unavailable parts: check_in, check_out, nights, guests, max_price_per_night are null, so we can't give price constraints. Provide suggestions for museums in August. We have three museums: WWII Pacific War Memorial Hall (Chinatown), California Society of Pioneers Museum and Library (Presidio), Walt Disney Family Museum (Presidio). Provide details: avg incidents, hotels within 1km, cheapest hotel and price if available. For the two Presidio museums, hotels within 1km = 0, cheapest hotel null. So we can note no hotels within 1km. Provide maybe suggestion to stay near Chinatown museum with cheapest hotel The Mosser at $77.0 (price retrieved). Also note that price is nightly and retrieved from booking site (source not needed). Must not call any area safe/unsafe. Use \"reported incidents\". Use bullet list, <=180 words.\n\nCheck numbers: avg incidents 199.7 for Chinatown museums, 8.0 for Presidio museums. Hotels within 1km numbers: 41 for WWII museum, 0 for Presidio ones. Cheapest price $77.0 for The Mosser. Must copy numbers as given, rounding okay. Use \"77.0\". Provide month August mention.\n\nWrite answer."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076976642,
+   "prompt_tokens": 1691,
+   "prompt_time": 0.175138822,
+   "completion_tokens": 520,
+   "completion_time": 1.103231092,
+   "total_tokens": 2211,
+   "total_time": 1.278369914,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 317
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_19b184c447",
+  "x_groq": {
+   "id": "req_01m94h70qye4fvjayf0mh9q076",
+   "seed": 2060462336
+  },
+  "service_tier": "on_demand"
+ }
+}

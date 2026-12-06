@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-06T01:55:29+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are SafeStay, a trip-planning assistant for San Francisco.\nAnswer the traveler's request using ONLY the facts in the JSON you are given.\nRules:\n- Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.\n- Avoid numerals that are not in the facts, including list sizes: write \"the busiest areas\", not \"the top 5\".\n- Write dates and months in words (e.g. \"12 March\"), as in the facts.\n- Say \"reported incidents\". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.\n- Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.\n- If a part of the request has no facts (listed under \"unavailable\"), say briefly that it is unavailable right now.\n- At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."
+   },
+   {
+    "role": "user",
+    "content": "Traveler's request and the facts to use (JSON):\n{\n \"request\": {\n  \"city\": \"San Francisco\",\n  \"month\": \"June\",\n  \"check_in\": \"20 June 2027\",\n  \"check_out\": \"23 June 2027\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 250.0,\n  \"preferences\": [\n   \"cheapest hotel outside busier areas\"\n  ]\n },\n \"prices_retrieved\": \"live, retrieved 2026-12-06 01:53 UTC\",\n \"hotels_in_budget\": [\n  {\n   \"name\": \"Grant Plaza Hotel\",\n   \"neighbourhood\": \"Financial District/South Beach\",\n   \"retrieved_at\": \"2026-12-06T01:55:01+00:00\",\n   \"source\": \"live\",\n   \"price_Booking.com\": 142.0,\n   \"cheapest_site\": \"Booking.com\",\n   \"cheapest_price\": 142.0,\n   \"total\": 426.0,\n   \"price_Agoda.com\": null,\n   \"price_Vio.com\": null,\n   \"price_Trip.com\": null,\n   \"price_IHG\": null,\n   \"price_Official Hotel\": null,\n   \"price_LuxuryCollection\": null,\n   \"check_in\": \"2027-06-20\",\n   \"nights\": 3,\n   \"guests\": 2,\n   \"within_budget\": true,\n   \"in_top5_incident_area\": true\n  },\n  {\n   \"name\": \"Beck's Motor Lodge\",\n   \"neighbourhood\": \"Castro/Upper Market\",\n   \"retrieved_at\": \"2026-12-06T01:55:11+00:00\",\n   \"source\": \"live\",\n   \"price_Booking.com\": 219.0,\n   \"cheapest_site\": \"Official Hotel\",\n   \"cheapest_price\": 199.0,\n   \"total\": 597.0,\n   \"price_Agoda.com\": null,\n   \"price_Vio.com\": null,\n   \"price_Trip.com\": null,\n   \"price_IHG\": null,\n   \"price_Official Hotel\": 199.0,\n   \"price_LuxuryCollection\": null,\n   \"check_in\": \"2027-06-20\",\n   \"nights\": 3,\n   \"guests\": 2,\n   \"within_budget\": true,\n   \"in_top5_incident_area\": false\n  },\n  {\n   \"name\": \"Cow Hollow Inn & Suites\",\n   \"neighbourhood\": \"Marina\",\n   \"retrieved_at\": \"2026-12-06T01:53:53+00:00\",\n   \"source\": \"live\",\n   \"price_Booking.com\": 258.0,\n   \"cheapest_site\": \"Vio.com\",\n   \"cheapest_price\": 213.0,\n   \"total\": 639.0,\n   \"price_Agoda.com\": null,\n   \"price_Vio.com\": 213.0,\n   \"price_Trip.com\": 229.0,\n   \"price_IHG\": null,\n   \"price_Official Hotel\": null,\n   \"price_LuxuryCollection\": null,\n   \"check_in\": \"2027-06-20\",\n   \"nights\": 3,\n   \"guests\": 2,\n   \"within_budget\": true,\n   \"in_top5_incident_area\": false\n  }\n ],\n \"hotels_in_budget_count\": 3,\n \"cheapest_in_budget\": {\n  \"name\": \"Grant Plaza Hotel\",\n  \"neighbourhood\": \"Financial District/South Beach\",\n  \"retrieved_at\": \"2026-12-06T01:55:01+00:00\",\n  \"source\": \"live\",\n  \"price_Booking.com\": 142.0,\n  \"cheapest_site\": \"Booking.com\",\n  \"cheapest_price\": 142.0,\n  \"total\": 426.0,\n  \"price_Agoda.com\": null,\n  \"price_Vio.com\": null,\n  \"price_Trip.com\": null,\n  \"price_IHG\": null,\n  \"price_Official Hotel\": null,\n  \"price_LuxuryCollection\": null,\n  \"check_in\": \"2027-06-20\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"within_budget\": true,\n  \"in_top5_incident_area\": true\n },\n \"busiest_neighbourhoods_this_month\": [\n  \"Tenderloin\",\n  \"Mission\",\n  \"South of Market\",\n  \"Financial District/South Beach\",\n  \"Bayview Hunters Point\"\n ],\n \"cheapest_in_budget_outside_busiest_areas\": {\n  \"name\": \"Beck's Motor Lodge\",\n  \"neighbourhood\": \"Castro/Upper Market\",\n  \"retrieved_at\": \"2026-12-06T01:55:11+00:00\",\n  \"source\": \"live\",\n  \"price_Booking.com\": 219.0,\n  \"cheapest_site\": \"Official Hotel\",\n  \"cheapest_price\": 199.0,\n  \"total\": 597.0,\n  \"price_Agoda.com\": null,\n  \"price_Vio.com\": null,\n  \"price_Trip.com\": null,\n  \"price_IHG\": null,\n  \"price_Official Hotel\": 199.0,\n  \"price_LuxuryCollection\": null,\n  \"check_in\": \"2027-06-20\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"within_budget\": true,\n  \"in_top5_incident_area\": false\n }\n}"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-68d38d0e-0ac9-4827-acda-f3723ff4d239",
+  "object": "chat.completion",
+  "created": 1796522129,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Beck\u2019s Motor Lodge** \u2013 Castro/Upper Market (outside the busiest neighbourhoods)  \n- Nightly rate: **199\u202fUSD** (Official Hotel) \u2013 retrieved\u202f2026\u201112\u201106\u202fT01:55:11\u202f+00:00  \n- Total for three nights (20\u202fJune\u202f\u2013\u202f23\u202fJune\u202f2027): **597\u202fUSD**  \n- Not in the top\u2011five incident areas (fewer reported incidents)  \n\nAll prices are live and were retrieved on **6\u202fDecember\u202f2026**.",
+     "reasoning": "We need to answer the traveler's request: cheapest hotel outside busier areas, June 20-23 2027, 3 nights, 2 guests, max price per night $250. Provide recommendation using facts. Must follow rules: numbers must appear in facts. Use \"reported incidents\". Do not call area safe/unsafe. Mention price nightly and total, and that retrieved date. Also note that it's outside busiest areas. Provide maybe bullet list.\n\nWe have cheapest_in_budget_outside_busiest_areas: Beck's Motor Lodge, neighbourhood Castro/Upper Market, cheapest_price 199.0 (nightly) from Official Hotel, total 597.0. Also note it's not in top5 incident area (in_top5_incident_area false). Should we mention reported incidents? We can say it is not in the top five incident areas, implying fewer reported incidents. Must use phrase \"reported incidents\". So we can say \"not in the top five incident areas (fewer reported incidents)\". Must not call safe.\n\nAlso mention that prices were retrieved live on 2026-12-06 01:53 UTC (overall) and specific retrieved_at for hotel.\n\nWe need to keep under 180 words.\n\nLet's craft answer:\n\n- Hotel: Beck's Motor Lodge\n- Neighbourhood: Castro/Upper Market (outside busiest neighbourhoods)\n- Nightly rate: 199.0 USD (Official Hotel) \u2013 retrieved 2026-12-06T01:55:11+00:00\n- Total for 3 nights: 597.0 USD\n- Not in the top five incident areas (fewer reported incidents)\n\nMention that prices were live, retrieved 2026-12-06 01:53 UTC.\n\nOk."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.086481626,
+   "prompt_tokens": 1541,
+   "prompt_time": 0.050665828,
+   "completion_tokens": 482,
+   "completion_time": 1.280331297,
+   "total_tokens": 2023,
+   "total_time": 1.3309971250000001,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 359
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_e5b4e54fbb",
+  "x_groq": {
+   "id": "req_01m94h0cc8e9jt1k8jk3ysjxav",
+   "seed": 1189304643
+  },
+  "service_tier": "on_demand"
+ }
+}

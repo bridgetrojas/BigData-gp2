@@ -39,6 +39,7 @@ def md(text):
 def new_conversation():
     st.session_state.messages = []
     st.session_state.conv_state = t5.empty_state()
+    st.session_state.saved_len = None
 
 
 if "messages" not in st.session_state:
@@ -76,10 +77,16 @@ with st.sidebar:
 
     st.subheader("Transcript")
     t_title = st.text_input("Title", placeholder="e.g. missing budget")
+    # Disabled once this conversation is saved, so one click cannot append it twice.
+    already = st.session_state.get("saved_len") == len(st.session_state.messages)
     if st.button("Save transcript", width="stretch",
-                 disabled=not st.session_state.messages):
+                 disabled=not st.session_state.messages or already):
         path = t5.save_transcript(st.session_state.messages, t_title or None)
-        st.success(f"Appended to {path.relative_to(config.ROOT)}")
+        st.session_state.saved_len = len(st.session_state.messages)
+        st.toast(f"Saved to {path.relative_to(config.ROOT)}")
+        st.rerun()
+    if already and st.session_state.messages:
+        st.caption("This conversation is saved in output/t5_transcripts.md.")
 
     if not config.has("GROQ_API_KEY"):
         st.warning("GROQ_API_KEY is not set. Copy .env.example to .env and add your key, "

@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:52:29+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-04 (Friday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: What's the safest hotel in Miami?"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-4a7e7a40-1f03-43ae-9020-4c98d0cecae8",
+  "object": "chat.completion",
+  "created": 1796521949,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": \"Miami\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": [],\n  \"tasks\": [\"hotels\"],\n  \"out_of_scope\": true\n}",
+     "reasoning": "We need to extract details. City: user says Miami. So city = \"Miami\". However SafeStay only covers San Francisco, but we still record city as given. Check_in null (no date). nights null. guests null. max_price_per_night null. month null. preferences [] (nothing else). tasks: they ask \"What's the safest hotel in Miami?\" That's about safety hotel, which is about hotels (maybe safety). The tasks list includes \"hotels\" (find, book, or price hotels). Also maybe \"outlook\"? They ask safest hotel, which is about safety incidents. Could be \"outlook\" (which areas had more or fewer reported incidents). But the request is a specific hotel safety. That is more like \"hotels\". So tasks = [\"hotels\"]. out_of_scope: The request is about Miami, which is outside San Francisco coverage. The system says SafeStay covers only San Francisco. So asking about Miami is out of scope. So out_of_scope = true.\n\nThus JSON."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.150427313,
+   "prompt_tokens": 599,
+   "prompt_time": 0.090344064,
+   "completion_tokens": 285,
+   "completion_time": 0.593450934,
+   "total_tokens": 884,
+   "total_time": 0.683794998,
+   "completion_tokens_details": {
+    "reasoning_tokens": 209
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_dee443f41b",
+  "x_groq": {
+   "id": "req_01m94gtx19erfrg9cfdt7s1w13",
+   "seed": 757714194
+  },
+  "service_tier": "on_demand"
+ }
+}

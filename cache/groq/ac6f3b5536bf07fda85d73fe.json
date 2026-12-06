@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:59:10+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-04 (Friday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: Show me the persons versus property split for the busiest areas in March."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-d8bc38f8-231a-44ae-b3fc-c4e2135fe470",
+  "object": "chat.completion",
+  "created": 1796522350,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 3,\n  \"preferences\": [],\n  \"tasks\": [],\n  \"out_of_scope\": true\n}",
+     "reasoning": "We need to parse the user message: \"Show me the persons versus property split for the busiest areas in March.\"\n\nWe need to extract fields: city, check_in, nights, guests, max_price_per_night, month, preferences, tasks, out_of_scope.\n\nThe user asks for \"persons versus property split for the busiest areas in March.\" This is not about hotels booking, safety outlook, etc. It's about persons vs property split, likely a data request. This is out of scope (the system only handles trip planning for San Francisco). So out_of_scope should be true.\n\nWe need to fill fields only if the message states them. It mentions month: March. So month = 3. City: none. check_in null. nights null. guests null. max_price_per_night null. preferences [] (no preferences). tasks: The request is not one of the defined tasks (outlook, hotels, nearby, compare_sites, best_month, places, neighbourhoods). It's a data request about persons vs property split. So tasks should be [].\n\nout_of_scope true.\n\nReturn JSON with those keys.\n\nThus:\n\n{\n \"city\": null,\n \"check_in\": null,\n \"nights\": null,\n \"guests\": null,\n \"max_price_per_night\": null,\n \"month\": 3,\n \"preferences\": [],\n \"tasks\": [],\n \"out_of_scope\": true\n}\n\nCheck formatting: numbers not strings. month as number. Ensure null values are null (no quotes). Return only JSON."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.221912537,
+   "prompt_tokens": 606,
+   "prompt_time": 0.023571606,
+   "completion_tokens": 381,
+   "completion_time": 0.794336939,
+   "total_tokens": 987,
+   "total_time": 0.817908545,
+   "completion_tokens_details": {
+    "reasoning_tokens": 308
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_69334c0be3",
+  "x_groq": {
+   "id": "req_01m94h74pbee38h2jg62ddtnn3",
+   "seed": 1209323841
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -645,11 +645,20 @@ def save_transcript(messages, title=None, path=None):
 def table_preview(df, n=5):
     """Small markdown table for transcripts (no extra dependencies)."""
     df = df.head(n)
-    cols = [str(c) for c in df.columns][:8]
-    out = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    for _, r in df.iterrows():
+    # Readable columns first (name, area, price, site, total); keys, coordinates and per-site
+    # prices are left out so a preview never shows a site price above the budget by accident.
+    preferred = ["list", "rank", "name", "hotel", "near_hotel", "neighbourhood", "month_name",
+                 "avg_incidents", "share_pct", "seasonal_ratio", "persons_pct", "property_pct",
+                 "cheapest_price", "cheapest_site", "total", "distance_km", "avg_temp_f",
+                 "score", "attractions", "hotels_within_1km", "hotels_in_budget", "median_price"]
+    cols = [c for c in preferred if c in df.columns][:8]
+    if not cols:
+        cols = [c for c in df.columns if not re.search(
+            r"(^|_)(lat|lon|key|retrieved_at|source)$", str(c).lower())][:8]
+    out = ["| " + " | ".join(map(str, cols)) + " |", "|" + "---|" * len(cols)]
+    for _, r in df[cols].iterrows():
         out.append("| " + " | ".join(str(round(v, 2) if isinstance(v, float) else v)
-                                     for v in list(r.values)[:8]) + " |")
+                                     for v in r.values) + " |")
     return "\n".join(out)
 
 

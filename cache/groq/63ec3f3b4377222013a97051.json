@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-06T01:55:51+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-04 (Friday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: I need a hotel for 4 people, 2 nights starting 2027-04-10, budget $300 a night."
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-15e2b5d9-85a8-4796-bf1d-3b05ba420770",
+  "object": "chat.completion",
+  "created": 1796522151,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": null,\n  \"check_in\": \"2027-04-10\",\n  \"nights\": 2,\n  \"guests\": 4,\n  \"max_price_per_night\": 300,\n  \"month\": null,\n  \"preferences\": [],\n  \"tasks\": [\"hotels\"],\n  \"out_of_scope\": false\n}",
+     "reasoning": "We need to extract fields.\n\nCity: none mentioned, so null.\n\ncheck_in: \"2027-04-10\" given, format YYYY-MM-DD, so check_in = \"2027-04-10\".\n\nnights: 2 nights, so nights = 2.\n\nguests: 4 people, so guests = 4.\n\nmax_price_per_night: $300 a night, so 300.\n\nmonth: not asked, null.\n\npreferences: none besides budget, but budget is captured elsewhere. No extra preferences, so [].\n\ntasks: The user wants a hotel. So tasks includes \"hotels\". Also maybe \"nearby\"? No. So tasks = [\"hotels\"].\n\nout_of_scope: false (all within scope).\n\nReturn JSON only."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.147297666,
+   "prompt_tokens": 619,
+   "prompt_time": 0.041946499,
+   "completion_tokens": 241,
+   "completion_time": 0.497804704,
+   "total_tokens": 860,
+   "total_time": 0.539751203,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 157
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_02b0d31eca",
+  "x_groq": {
+   "id": "req_01m94h131neexbsefmr0m77fst",
+   "seed": 929094245
+  },
+  "service_tier": "on_demand"
+ }
+}

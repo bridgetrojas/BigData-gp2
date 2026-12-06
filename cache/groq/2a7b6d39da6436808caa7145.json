@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:46:05+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-05 (Saturday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: What's the safest hotel in Miami?"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-9a3c4482-dfc6-4cad-aca4-098715bbfb56",
+  "object": "chat.completion",
+  "created": 1796521565,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": \"Miami\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": [],\n  \"tasks\": [\"hotels\"],\n  \"out_of_scope\": true\n}",
+     "reasoning": "We need to extract details. City: user says Miami. But SafeStay only covers San Francisco. Still we extract city as written: \"Miami\". check_in null, nights null, guests null, max_price_per_night null, month null, preferences [] (nothing else). tasks: they ask \"What's the safest hotel in Miami?\" That's about safety hotel, which is a hotel query. That falls under \"hotels\". Also maybe \"outlook\"? They ask safest hotel, which is about safety incidents. Could be \"outlook\" (areas with more/fewer incidents). But tasks list options: \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose. \"hotels\" = find, book, or price hotels. They ask safest hotel, which is about safety, but also about hotels. Probably \"hotels\". Could also be \"outlook\". But safest hotel implies they want a hotel recommendation based on safety. That is more about safety outlook. However tasks list \"outlook\" is about areas, not hotels. So choose \"hotels\". out_of_scope: The request is about Miami, which is outside San Francisco coverage. The system says SafeStay covers only San Francisco. So this request is out of scope. So out_of_scope true.\n\nThus JSON:\n\n{\n \"city\":\"Miami\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":null,\n \"month\":null,\n \"preferences\":[],\n \"tasks\":[\"hotels\"],\n \"out_of_scope\":true\n}\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.170216104,
+   "prompt_tokens": 599,
+   "prompt_time": 0.048027247,
+   "completion_tokens": 405,
+   "completion_time": 0.850665411,
+   "total_tokens": 1004,
+   "total_time": 0.898692658,
+   "completion_tokens_details": {
+    "reasoning_tokens": 329
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_87b3c396db",
+  "x_groq": {
+   "id": "req_01m94gf680edcbfs0cyz60mrsf",
+   "seed": 510545681
+  },
+  "service_tier": "on_demand"
+ }
+}

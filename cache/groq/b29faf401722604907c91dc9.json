@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-06T01:55:48+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-04 (Friday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: Hotels in Seattle under $200 a night in May?"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-2496ff9e-b5bf-4d94-b122-f41718fc91b5",
+  "object": "chat.completion",
+  "created": 1796522148,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": \"Seattle\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": 5,\n  \"preferences\": [],\n  \"tasks\": [\"hotels\"],\n  \"out_of_scope\": false\n}",
+     "reasoning": "We need to extract details. City: user says \"Seattle\". But SafeStay only covers San Francisco. Still we extract city as written. So city = \"Seattle\". check_in: they mention month May, but no specific date, so null. nights: null. guests: null. max_price_per_night: 200. month: May => month number 5. preferences: maybe \"under $200 a night\" is budget, but preferences list other wants; we could include maybe \"under $200 a night\" but that's captured in max_price. Probably preferences empty. tasks: they want hotels. So tasks = [\"hotels\"]. out_of_scope: The request is about hotels in Seattle, which is outside San Francisco coverage. But out_of_scope is about anything else like flights, restaurants, etc. The request is about hotels but city not covered. The instruction: \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false. It doesn't say out_of_scope for unsupported city. So false.\n\nReturn JSON."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.085968271,
+   "prompt_tokens": 603,
+   "prompt_time": 0.073294768,
+   "completion_tokens": 308,
+   "completion_time": 0.837928646,
+   "total_tokens": 911,
+   "total_time": 0.911223414,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 230
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_e5b4e54fbb",
+  "x_groq": {
+   "id": "req_01m94h0zc9eswaf7t0adech2bn",
+   "seed": 1253716351
+  },
+  "service_tier": "on_demand"
+ }
+}

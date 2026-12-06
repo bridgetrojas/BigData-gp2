@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:52:21+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are SafeStay, a trip-planning assistant for San Francisco.\nAnswer the traveler's request using ONLY the facts in the JSON you are given.\nRules:\n- Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.\n- Avoid numerals that are not in the facts, including list sizes: write \"the busiest areas\", not \"the top 5\".\n- Write dates and months in words (e.g. \"12 March\"), as in the facts.\n- Say \"reported incidents\". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.\n- Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.\n- If a part of the request has no facts (listed under \"unavailable\"), say briefly that it is unavailable right now.\n- At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."
+   },
+   {
+    "role": "user",
+    "content": "Traveler's request and the facts to use (JSON):\n{\n \"request\": {\n  \"city\": \"San Francisco\",\n  \"month\": null,\n  \"check_in\": null,\n  \"check_out\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"preferences\": []\n },\n \"months_ranked\": [\n  {\n   \"rank\": 1,\n   \"month_name\": \"October\",\n   \"avg_temp_f\": 62.5,\n   \"temp_dist_from_70\": 7.5,\n   \"avg_monthly_incidents\": 9306.0,\n   \"score\": 0.3,\n   \"recommended\": true\n  },\n  {\n   \"rank\": 2,\n   \"month_name\": \"August\",\n   \"avg_temp_f\": 64.1,\n   \"temp_dist_from_70\": 5.9,\n   \"avg_monthly_incidents\": 9824.3,\n   \"score\": 0.35,\n   \"recommended\": true\n  },\n  {\n   \"rank\": 3,\n   \"month_name\": \"September\",\n   \"avg_temp_f\": 64.0,\n   \"temp_dist_from_70\": 6.0,\n   \"avg_monthly_incidents\": 9588.3,\n   \"score\": 0.38,\n   \"recommended\": true\n  },\n  {\n   \"rank\": 4,\n   \"month_name\": \"June\",\n   \"avg_temp_f\": 61.9,\n   \"temp_dist_from_70\": 8.1,\n   \"avg_monthly_incidents\": 9249.3,\n   \"score\": 0.4,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 5,\n   \"month_name\": \"May\",\n   \"avg_temp_f\": 58.9,\n   \"temp_dist_from_70\": 11.1,\n   \"avg_monthly_incidents\": 9010.0,\n   \"score\": 0.42,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 6,\n   \"month_name\": \"November\",\n   \"avg_temp_f\": 56.4,\n   \"temp_dist_from_70\": 13.6,\n   \"avg_monthly_incidents\": 8305.7,\n   \"score\": 0.45,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 7,\n   \"month_name\": \"July\",\n   \"avg_temp_f\": 62.3,\n   \"temp_dist_from_70\": 7.7,\n   \"avg_monthly_incidents\": 10005.0,\n   \"score\": 0.5,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 8,\n   \"month_name\": \"December\",\n   \"avg_temp_f\": 52.9,\n   \"temp_dist_from_70\": 17.1,\n   \"avg_monthly_incidents\": 8442.0,\n   \"score\": 0.6,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 9,\n   \"month_name\": \"April\",\n   \"avg_temp_f\": 56.0,\n   \"temp_dist_from_70\": 14.0,\n   \"avg_monthly_incidents\": 9078.3,\n   \"score\": 0.67,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 10,\n   \"month_name\": \"March\",\n   \"avg_temp_f\": 53.8,\n   \"temp_dist_from_70\": 16.2,\n   \"avg_monthly_incidents\": 9443.7,\n   \"score\": 0.8,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 11,\n   \"month_name\": \"January\",\n   \"avg_temp_f\": 52.8,\n   \"temp_dist_from_70\": 17.2,\n   \"avg_monthly_incidents\": 9271.7,\n   \"score\": 0.81,\n   \"recommended\": false\n  },\n  {\n   \"rank\": 12,\n   \"month_name\": \"February\",\n   \"avg_temp_f\": 53.1,\n   \"temp_dist_from_70\": 16.9,\n   \"avg_monthly_incidents\": 8665.3,\n   \"score\": 0.85,\n   \"recommended\": false\n  }\n ],\n \"scoring_rule\": \"score = 0.6 x normalised distance from 70 F + 0.4 x normalised incidents per day; lower is better\"\n}"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-4711ebcb-4949-46a2-9f45-41c6fb368ad2",
+  "object": "chat.completion",
+  "created": 1796521941,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**San\u202fFrancisco month overview (reported incidents)**  \n\n- **October** \u2013 avg\u202ftemp\u202f62.5\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,306, score\u202f0.3, recommended.  \n- **August** \u2013 avg\u202ftemp\u202f64.1\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,824.3, score\u202f0.35, recommended.  \n- **September** \u2013 avg\u202ftemp\u202f64.0\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,588.3, score\u202f0.38, recommended.  \n- **June** \u2013 avg\u202ftemp\u202f61.9\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,249.3, score\u202f0.4, not recommended.  \n- **May** \u2013 avg\u202ftemp\u202f58.9\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,010, score\u202f0.42, not recommended.  \n- **November** \u2013 avg\u202ftemp\u202f56.4\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f8,305.7, score\u202f0.45, not recommended.  \n- **July** \u2013 avg\u202ftemp\u202f62.3\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f10,005, score\u202f0.5, not recommended.  \n- **December** \u2013 avg\u202ftemp\u202f52.9\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f8,442, score\u202f0.6, not recommended.  \n- **April** \u2013 avg\u202ftemp\u202f56.0\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,078.3, score\u202f0.67, not recommended.  \n- **March** \u2013 avg\u202ftemp\u202f53.8\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,443.7, score\u202f0.8, not recommended.  \n- **January** \u2013 avg\u202ftemp\u202f52.8\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f9,271.7, score\u202f0.81, not recommended.  \n- **February** \u2013 avg\u202ftemp\u202f53.1\u202f\u00b0F, avg\u202fmonthly\u202fincidents\u202f8,665.3, score\u202f0.85, not recommended.  \n\nThe three recommended months (October, August, September) have the lowest scores and moderate temperatures.",
+     "reasoning": "We need to respond to traveler request. The request has no specifics: city San Francisco, month null, etc. So they didn't ask for anything specific. We need to answer using only facts. Probably we can give overview of months ranked, recommended months, incidents, temperatures. Since no request specifics, we can provide general info. Must not exceed 180 words. Use numbers from facts. Avoid new calculations. Use \"reported incidents\". Provide maybe bullet list of recommended months.\n\nWe must not add sources. Use plain text or short bullet list.\n\nLet's craft: \"Here are the months ranked by safety and temperature, with recommended months highlighted.\" Provide list.\n\nWe must write numbers as given. Use months names, avg_temp_f, avg_monthly_incidents, score, recommended flag.\n\nWe can say: \"October \u2013 avg temp 62.5\u202f\u00b0F, avg monthly reported incidents 9,306, score 0.3, recommended.\" etc.\n\nMake sure to use commas correctly.\n\nWord count likely under 180.\n\nProceed."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.08531358,
+   "prompt_tokens": 1300,
+   "prompt_time": 0.053688539,
+   "completion_tokens": 694,
+   "completion_time": 1.4481649970000001,
+   "total_tokens": 1994,
+   "total_time": 1.501853536,
+   "completion_tokens_details": {
+    "reasoning_tokens": 209
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c868cf1eaa",
+  "x_groq": {
+   "id": "req_01m94gtn8aemdaejey5yqcwmx6",
+   "seed": 1267670199
+  },
+  "service_tier": "on_demand"
+ }
+}

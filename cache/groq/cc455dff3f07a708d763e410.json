@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T01:55:37+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are SafeStay, a trip-planning assistant for San Francisco.\nAnswer the traveler's request using ONLY the facts in the JSON you are given.\nRules:\n- Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.\n- Avoid numerals that are not in the facts, including list sizes: write \"the busiest areas\", not \"the top 5\".\n- Write dates and months in words (e.g. \"12 March\"), as in the facts.\n- Say \"reported incidents\". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.\n- Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.\n- If a part of the request has no facts (listed under \"unavailable\"), say briefly that it is unavailable right now.\n- At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."
+   },
+   {
+    "role": "user",
+    "content": "Traveler's request and the facts to use (JSON):\n{\n \"request\": {\n  \"city\": \"San Francisco\",\n  \"month\": \"October\",\n  \"check_in\": null,\n  \"check_out\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"preferences\": []\n },\n \"neighbourhood_outlook\": [\n  {\n   \"list\": \"most\",\n   \"rank\": 1,\n   \"neighbourhood\": \"Tenderloin\",\n   \"avg_incidents\": 1016.0,\n   \"share_pct\": 10.9,\n   \"seasonal_ratio\": 0.98,\n   \"avg_persons\": 134.7,\n   \"persons_pct\": 13.3,\n   \"avg_property\": 280.3,\n   \"property_pct\": 27.6,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 2,\n   \"neighbourhood\": \"Mission\",\n   \"avg_incidents\": 1004.3,\n   \"share_pct\": 10.8,\n   \"seasonal_ratio\": 1.04,\n   \"avg_persons\": 157.0,\n   \"persons_pct\": 15.6,\n   \"avg_property\": 438.3,\n   \"property_pct\": 43.6,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 3,\n   \"neighbourhood\": \"South of Market\",\n   \"avg_incidents\": 917.0,\n   \"share_pct\": 9.9,\n   \"seasonal_ratio\": 1.03,\n   \"avg_persons\": 123.7,\n   \"persons_pct\": 13.5,\n   \"avg_property\": 330.3,\n   \"property_pct\": 36.0,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 4,\n   \"neighbourhood\": \"Bayview Hunters Point\",\n   \"avg_incidents\": 625.3,\n   \"share_pct\": 6.7,\n   \"seasonal_ratio\": 1.01,\n   \"avg_persons\": 80.3,\n   \"persons_pct\": 12.8,\n   \"avg_property\": 270.3,\n   \"property_pct\": 43.2,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"most\",\n   \"rank\": 5,\n   \"neighbourhood\": \"Financial District/South Beach\",\n   \"avg_incidents\": 605.7,\n   \"share_pct\": 6.5,\n   \"seasonal_ratio\": 1.09,\n   \"avg_persons\": 61.0,\n   \"persons_pct\": 10.1,\n   \"avg_property\": 359.0,\n   \"property_pct\": 59.3,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 1,\n   \"neighbourhood\": \"Portola\",\n   \"avg_incidents\": 129.7,\n   \"share_pct\": 1.4,\n   \"seasonal_ratio\": 1.14,\n   \"avg_persons\": 17.0,\n   \"persons_pct\": 13.1,\n   \"avg_property\": 77.0,\n   \"property_pct\": 59.4,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 2,\n   \"neighbourhood\": \"Japantown\",\n   \"avg_incidents\": 80.7,\n   \"share_pct\": 0.9,\n   \"seasonal_ratio\": 1.12,\n   \"avg_persons\": 5.0,\n   \"persons_pct\": 6.2,\n   \"avg_property\": 59.7,\n   \"property_pct\": 74.0,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 3,\n   \"neighbourhood\": \"Noe Valley\",\n   \"avg_incidents\": 132.3,\n   \"share_pct\": 1.4,\n   \"seasonal_ratio\": 1.11,\n   \"avg_persons\": 8.0,\n   \"persons_pct\": 6.0,\n   \"avg_property\": 88.0,\n   \"property_pct\": 66.5,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 4,\n   \"neighbourhood\": \"Financial District/South Beach\",\n   \"avg_incidents\": 605.7,\n   \"share_pct\": 6.5,\n   \"seasonal_ratio\": 1.09,\n   \"avg_persons\": 61.0,\n   \"persons_pct\": 10.1,\n   \"avg_property\": 359.0,\n   \"property_pct\": 59.3,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"rise\",\n   \"rank\": 5,\n   \"neighbourhood\": \"Lone Mountain/USF\",\n   \"avg_incidents\": 124.3,\n   \"share_pct\": 1.3,\n   \"seasonal_ratio\": 1.09,\n   \"avg_persons\": 18.0,\n   \"persons_pct\": 14.5,\n   \"avg_property\": 66.7,\n   \"property_pct\": 53.6,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 1,\n   \"neighbourhood\": \"Presidio\",\n   \"avg_incidents\": 5.3,\n   \"share_pct\": 0.1,\n   \"seasonal_ratio\": 0.76,\n   \"avg_persons\": 0.3,\n   \"persons_pct\": 6.2,\n   \"avg_property\": 3.3,\n   \"property_pct\": 62.5,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 2,\n   \"neighbourhood\": \"Lincoln Park\",\n   \"avg_incidents\": 8.0,\n   \"share_pct\": 0.1,\n   \"seasonal_ratio\": 0.52,\n   \"avg_persons\": 0.0,\n   \"persons_pct\": 0.0,\n   \"avg_property\": 6.3,\n   \"property_pct\": 79.2,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 3,\n   \"neighbourhood\": \"Seacliff\",\n   \"avg_incidents\": 12.7,\n   \"share_pct\": 0.1,\n   \"seasonal_ratio\": 1.03,\n   \"avg_persons\": 0.7,\n   \"persons_pct\": 5.3,\n   \"avg_property\": 8.7,\n   \"property_pct\": 68.4,\n   \"top_offence\": \"Burglary\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 4,\n   \"neighbourhood\": \"McLaren Park\",\n   \"avg_incidents\": 13.0,\n   \"share_pct\": 0.1,\n   \"seasonal_ratio\": 0.95,\n   \"avg_persons\": 1.0,\n   \"persons_pct\": 7.7,\n   \"avg_property\": 5.7,\n   \"property_pct\": 43.6,\n   \"top_offence\": \"Larceny Theft\"\n  },\n  {\n   \"list\": \"fewest\",\n   \"rank\": 5,\n   \"neighbourhood\": \"Twin Peaks\",\n   \"avg_incidents\": 32.7,\n   \"share_pct\": 0.4,\n   \"seasonal_ratio\": 0.72,\n   \"avg_persons\": 1.7,\n   \"persons_pct\": 5.1,\n   \"avg_property\": 24.0,\n   \"property_pct\": 73.5,\n   \"top_offence\": \"Larceny Theft\"\n  }\n ]\n}"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-a3745c10-a83f-4af9-b615-f55f81c214a0",
+  "object": "chat.completion",
+  "created": 1796522137,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Neighbourhoods with the most reported incidents (average)**  \n- Tenderloin \u2013\u202f1016.0 incidents,\u202fshare\u202f10.9\u202f%,\u202fseasonal\u202fratio\u202f0.98, top offence\u202fLarceny Theft  \n- Mission \u2013\u202f1004.3 incidents,\u202fshare\u202f10.8\u202f%,\u202fseasonal\u202fratio\u202f1.04, top offence\u202fLarceny Theft  \n- South of Market \u2013\u202f917.0 incidents,\u202fshare\u202f9.9\u202f%,\u202fseasonal\u202fratio\u202f1.03, top offence\u202fLarceny Theft  \n- Bayview Hunters Point \u2013\u202f625.3 incidents,\u202fshare\u202f6.7\u202f%,\u202fseasonal\u202fratio\u202f1.01, top offence\u202fLarceny Theft  \n- Financial District/South Beach \u2013\u202f605.7 incidents,\u202fshare\u202f6.5\u202f%,\u202fseasonal\u202fratio\u202f1.09, top offence\u202fLarceny Theft  \n\n**Neighbourhoods where reported incidents are rising (average)**  \n- Portola \u2013\u202f129.7 incidents,\u202fshare\u202f1.4\u202f%,\u202fseasonal\u202fratio\u202f1.14, top offence\u202fLarceny Theft  \n- Japantown \u2013\u202f80.7 incidents,\u202fshare\u202f0.9\u202f%,\u202fseasonal\u202fratio\u202f1.12, top offence\u202fLarceny Theft  \n- Noe\u202fValley \u2013\u202f132.3 incidents,\u202fshare\u202f1.4\u202f%,\u202fseasonal\u202fratio\u202f1.11, top offence\u202fLarceny Theft  \n- Lone\u202fMountain/USF \u2013\u202f124.3 incidents,\u202fshare\u202f1.3\u202f%,\u202fseasonal\u202fratio\u202f1.09, top offence\u202fLarceny Theft  \n\n**Neighbourhoods with the fewest reported incidents (average)**  \n- Presidio \u2013\u202f5.3 incidents,\u202fshare\u202f0.1\u202f%,\u202fseasonal\u202fratio\u202f0.76, top offence\u202fLarceny Theft  \n- Lincoln\u202fPark \u2013\u202f8.0 incidents,\u202fshare\u202f0.1\u202f%,\u202fseasonal\u202fratio\u202f0.52, top offence\u202fLarceny Theft  \n- Seacliff \u2013\u202f12.7 incidents,\u202fshare\u202f0.1\u202f%,\u202fseasonal\u202fratio\u202f1.03, top offence\u202fBurglary  \n- McLaren\u202fPark \u2013\u202f13.0 incidents,\u202fshare\u202f0.1\u202f%,\u202fseasonal\u202fratio\u202f0.95, top offence\u202fLarceny Theft  \n- Twin\u202fPeaks \u2013\u202f32.7 incidents,\u202fshare\u202f0.4\u202f%,\u202fseasonal\u202fratio\u202f0.72, top offence\u202fLarceny Theft",
+     "reasoning": "We need to answer the traveler's request. The request: city San Francisco, month October, but no check-in/out, nights, guests, max price, preferences. So they just want maybe overview of neighbourhood safety for October? The facts include avg_incidents, seasonal_ratio (maybe indicates change for month?). The request has no specifics, so we should provide overview of neighbourhoods with most, rising, fewest reported incidents. Use only numbers from facts. Must not call areas safe/unsafe. Use \"reported incidents\". Provide maybe bullet list.\n\nWe must not calculate new numbers. Use numbers as given. For October, maybe seasonal_ratio indicates relative to year? We can mention that seasonal ratio for October is X (but it's just a number). Provide that.\n\nWe need to keep <=180 words.\n\nLet's craft answer: mention neighbourhoods with most reported incidents: Tenderloin (avg 1016.0 incidents, share 10.9%, seasonal ratio 0.98, top offence Larceny Theft). Mission, South of Market, Bayview Hunters Point, Financial District/South Beach. Then rising: Portola, Japantown, Noe Valley, Financial District/South Beach (already listed), Lone Mountain/USF. Then fewest: Presidio, Lincoln Park, Seacliff, McLaren Park, Twin Peaks. Provide numbers.\n\nMake sure to write numbers as given, maybe round decimals? \"1016.0\" okay. Use \"average incidents\". Use \"reported incidents\". Avoid calling safe/unsafe.\n\nLet's produce bullet list categories.\n\nWord count likely under 180.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076577488,
+   "prompt_tokens": 2120,
+   "prompt_time": 0.100106243,
+   "completion_tokens": 896,
+   "completion_time": 1.843504184,
+   "total_tokens": 3016,
+   "total_time": 1.9436104269999999,
+   "completion_tokens_details": {
+    "reasoning_tokens": 324
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_9241e9962b",
+  "x_groq": {
+   "id": "req_01m94h0kyme26twt4fxdepkaht",
+   "seed": 749973736
+  },
+  "service_tier": "on_demand"
+ }
+}

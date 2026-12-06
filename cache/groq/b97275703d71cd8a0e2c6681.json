@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-06T02:01:26+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are SafeStay, a trip-planning assistant for San Francisco.\nAnswer the traveler's request using ONLY the facts in the JSON you are given.\nRules:\n- Every number you write must appear in the facts. Copy numbers as given (rounding to fewer decimals is fine). Do not calculate new numbers: no sums, differences or percentages that are not in the facts.\n- Avoid numerals that are not in the facts, including list sizes: write \"the busiest areas\", not \"the top 5\".\n- Write dates and months in words (e.g. \"12 March\"), as in the facts.\n- Say \"reported incidents\". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.\n- Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.\n- If a part of the request has no facts (listed under \"unavailable\"), say briefly that it is unavailable right now.\n- At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."
+   },
+   {
+    "role": "user",
+    "content": "Traveler's request and the facts to use (JSON):\n{\n \"request\": {\n  \"city\": \"San Francisco\",\n  \"month\": \"September\",\n  \"check_in\": null,\n  \"check_out\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 220.0,\n  \"preferences\": [\n   \"places to visit\",\n   \"neighbourhoods\"\n  ]\n },\n \"top_places\": [\n  {\n   \"name\": \"WWII Pacific War Memorial Hall\",\n   \"type\": \"museum\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 168.3,\n   \"hotels_within_1km\": 41,\n   \"cheapest_hotel\": \"The Mosser\",\n   \"cheapest_price\": 77.0,\n   \"score\": 0.84\n  },\n  {\n   \"name\": \"Transamerica Pyramid\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 168.3,\n   \"hotels_within_1km\": 27,\n   \"cheapest_hotel\": \"Grant Plaza Hotel\",\n   \"cheapest_price\": 100.0,\n   \"score\": 0.84\n  },\n  {\n   \"name\": \"Golden Gate Fortune Cookie Factory\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 168.3,\n   \"hotels_within_1km\": 26,\n   \"cheapest_hotel\": \"Grant Plaza Hotel\",\n   \"cheapest_price\": 100.0,\n   \"score\": 0.84\n  },\n  {\n   \"name\": \"City Lights Booksellers\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 168.3,\n   \"hotels_within_1km\": 19,\n   \"cheapest_hotel\": \"Grant Plaza Hotel\",\n   \"cheapest_price\": 100.0,\n   \"score\": 0.84\n  },\n  {\n   \"name\": \"Marini Plaza\",\n   \"type\": \"park\",\n   \"neighbourhood\": \"Chinatown\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 168.3,\n   \"hotels_within_1km\": 12,\n   \"cheapest_hotel\": \"Hilton San Francisco Financial District\",\n   \"cheapest_price\": 162.0,\n   \"score\": 0.84\n  },\n  {\n   \"name\": \"Haas-Lilienthal House\",\n   \"type\": \"museum\",\n   \"neighbourhood\": \"Pacific Heights\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 164.7,\n   \"hotels_within_1km\": 8,\n   \"cheapest_hotel\": \"Music City Hotel\",\n   \"cheapest_price\": 97.0,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"California Society of Pioneers Museum and Library\",\n   \"type\": \"museum\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.3,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"House of Air\",\n   \"type\": \"theme_park\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.3,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"Presidio Tunnel Tops\",\n   \"type\": \"park\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.3,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  },\n  {\n   \"name\": \"Marshall's Beach\",\n   \"type\": \"attraction\",\n   \"neighbourhood\": \"Presidio\",\n   \"has_wikipedia\": true,\n   \"avg_incidents\": 8.3,\n   \"hotels_within_1km\": 0,\n   \"cheapest_hotel\": null,\n   \"cheapest_price\": null,\n   \"score\": 0.8\n  }\n ],\n \"top_neighbourhoods\": [\n  {\n   \"neighbourhood\": \"Financial District/South Beach\",\n   \"attractions\": 49,\n   \"avg_incidents\": 603.7,\n   \"hotels_in_budget\": 5,\n   \"median_price\": 178.0,\n   \"score\": 0.55,\n   \"has_hotel\": true\n  },\n  {\n   \"neighbourhood\": \"Nob Hill\",\n   \"attractions\": 18,\n   \"avg_incidents\": 266.7,\n   \"hotels_in_budget\": 11,\n   \"median_price\": 158.0,\n   \"score\": 0.47,\n   \"has_hotel\": true\n  },\n  {\n   \"neighbourhood\": \"Tenderloin\",\n   \"attractions\": 18,\n   \"avg_incidents\": 1106.3,\n   \"hotels_in_budget\": 11,\n   \"median_price\": 169.0,\n   \"score\": 0.4,\n   \"has_hotel\": true\n  },\n  {\n   \"neighbourhood\": \"Chinatown\",\n   \"attractions\": 15,\n   \"avg_incidents\": 168.3,\n   \"hotels_in_budget\": 2,\n   \"median_price\": 183.0,\n   \"score\": 0.32,\n   \"has_hotel\": true\n  },\n  {\n   \"neighbourhood\": \"South of Market\",\n   \"attractions\": 13,\n   \"avg_incidents\": 949.3,\n   \"hotels_in_budget\": 8,\n   \"median_price\": 128.0,\n   \"score\": 0.3,\n   \"has_hotel\": true\n  }\n ]\n}"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-b038d842-74e9-4c4e-b5bc-67dee8821086",
+  "object": "chat.completion",
+  "created": 1796522486,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Places to visit (price\u202f\u2264\u202f$220\u202fper night)**  \n- **WWII Pacific War Memorial Hall** \u2013 museum in Chinatown;\u202faverage\u202freported\u202fincidents\u202f168.3; cheapest hotel\u202fThe\u202fMosser\u202fat\u202f$77.  \n- **Transamerica Pyramid** \u2013 attraction in Chinatown;\u202faverage\u202freported\u202fincidents\u202f168.3; cheapest hotel\u202fGrant\u202fPlaza\u202fHotel\u202fat\u202f$100.  \n- **Golden Gate Fortune Cookie Factory** \u2013 attraction in Chinatown;\u202faverage\u202freported\u202fincidents\u202f168.3; cheapest hotel\u202fGrant\u202fPlaza\u202fHotel\u202fat\u202f$100.  \n- **City Lights Booksellers** \u2013 attraction in Chinatown;\u202faverage\u202freported\u202fincidents\u202f168.3; cheapest hotel\u202fGrant\u202fPlaza\u202fHotel\u202fat\u202f$100.  \n- **Marini Plaza** \u2013 park in Chinatown;\u202faverage\u202freported\u202fincidents\u202f168.3; cheapest hotel\u202fHilton\u202fSan\u202fFrancisco\u202fFinancial\u202fDistrict\u202fat\u202f$162.  \n- **Haas\u2011Lilienthal House** \u2013 museum in Pacific\u202fHeights;\u202faverage\u202freported\u202fincidents\u202f164.7; cheapest hotel\u202fMusic\u202fCity\u202fHotel\u202fat\u202f$97.  \n\n**Neighbourhoods with budget\u2011friendly hotels (median\u202fprice\u202f\u2264\u202f$220)**  \n- **Financial District/South Beach** \u2013 49 attractions;\u202faverage\u202freported\u202fincidents\u202f603.7; 5 hotels in budget; median price\u202f$178.  \n- **Nob Hill** \u2013 18 attractions;\u202faverage\u202freported\u202fincidents\u202f266.7; 11 hotels in budget; median price\u202f$158.  \n- **Tenderloin** \u2013 18 attractions;\u202faverage\u202freported\u202fincidents\u202f1106.3; 11 hotels in budget; median price\u202f$169.  \n- **Chinatown** \u2013 15 attractions;\u202faverage\u202freported\u202fincidents\u202f168.3; 2 hotels in budget; median price\u202f$183.  \n- **South of Market** \u2013 13 attractions;\u202faverage\u202freported\u202fincidents\u202f949.3; 8 hotels in budget; median price\u202f$128.  ",
+     "reasoning": "We need to answer traveler request: wants places to visit and neighbourhoods in San Francisco for September, max price per night $220. Provide places to visit (top_places) and neighbourhoods (top_neighbourhoods) that fit budget? Use facts. Must not exceed 180 words. Use only numbers from facts. Must mention reported incidents. Must not call safe/unsafe. Provide hotel prices nightly and mention when retrieved? The facts include cheapest_price for each place, but not retrieval date. Probably we can say \"price retrieved from booking sites\". Use numbers as given.\n\nWe need to filter places where cheapest_price <= 220 (max). All listed have prices 77, 100, 162, 97, others null. So include those with price. Also neighbourhoods with hotels_in_budget >0 and median_price <=220 (all median <=183). So we can list neighbourhoods.\n\nProvide bullet list.\n\nWe must write dates and months in words, but no dates given.\n\nWe must say \"reported incidents\". Use avg_incidents.\n\nLet's craft answer: mention top places to visit with their neighbourhood, type, avg reported incidents, cheapest hotel and price (nightly) retrieved from booking sites. Then neighbourhoods with attractions count, avg reported incidents, hotels in budget, median price.\n\nKeep under 180 words.\n\nLet's draft ~130 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223251726,
+   "prompt_tokens": 1725,
+   "prompt_time": 0.091994538,
+   "completion_tokens": 750,
+   "completion_time": 1.56305183,
+   "total_tokens": 2475,
+   "total_time": 1.655046368,
+   "completion_tokens_details": {
+    "reasoning_tokens": 275
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m94hb8r4egzaj13cd6k3jbkq",
+   "seed": 1490752520
+  },
+  "service_tier": "on_demand"
+ }
+}
