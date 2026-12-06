@@ -1,0 +1,62 @@
+{
+ "retrieved_at": "2026-12-06T04:12:25+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract trip-planning details from ONE message sent to SafeStay, a trip planner that covers only San Francisco.\nToday's date is 2026-12-05 (Saturday).\nReturn ONLY a JSON object, with no other text, with exactly these keys:\n  \"city\": the city the user names, as written, or null if they name no city,\n  \"check_in\": check-in date as YYYY-MM-DD, or null. Resolve relative dates (\"next weekend\" = the coming Saturday, \"12 March\") from today's date, always choosing the next future date. If the user gives only a month, leave check_in null,\n  \"nights\": integer or null (compute it if check-in and check-out dates are both given),\n  \"guests\": integer number of people or null (\"two adults\" = 2, \"me and my partner\" = 2, \"just me\" = 1),\n  \"max_price_per_night\": nightly budget in US dollars as a number, or null,\n  \"month\": the month the user asks about as a number 1-12, or null,\n  \"preferences\": list of short strings with anything else they want (e.g. \"museums\", \"near Union Square\", \"cheaper hotels nearby\", \"Booking.com vs Agoda\", \"three cheapest\"), or [],\n  \"tasks\": list of what they want, chosen from:\n      \"outlook\" = which areas had more or fewer reported incidents (or crime) in a month, or where incidents rose,\n      \"hotels\" = find, book, or price hotels,\n      \"nearby\" = other hotels near a hotel or a place,\n      \"compare_sites\" = compare prices between booking sites,\n      \"best_month\" = the best month or time to visit,\n      \"places\" = places, sights or attractions to visit,\n      \"neighbourhoods\" = which neighbourhood/area is best to stay in or explore,\n  \"out_of_scope\": true if the message asks for anything else (flights, restaurants, weather forecasts, safety ratings of people, general questions, writing tasks), otherwise false.\nRules:\n- Fill a field only if THIS message states it. Never guess and never fill in defaults; use null.\n- If the message just answers the assistant's previous question (shown below), fill the field it answers and leave \"tasks\" as [].\n- Greetings or thanks alone: all fields null, tasks [], out_of_scope false."
+   },
+   {
+    "role": "user",
+    "content": "Assistant's previous question: none\nUser message: Check in May 10th 2027, check out May 12th, $250 a night, 2 people"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-3c4ad0c3-4280-4ebc-9a72-566c9ddd426d",
+  "object": "chat.completion",
+  "created": 1796530345,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"city\": null,\n  \"check_in\": \"2027-05-10\",\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 250,\n  \"month\": null,\n  \"preferences\": [],\n  \"tasks\": [\"hotels\"],\n  \"out_of_scope\": false\n}",
+     "reasoning": "We need to extract details.\n\nCity: none mentioned, so null.\n\nCheck_in: \"May 10th 2027\". Today's date is 2026-12-05. May 10 2027 is future, so check_in = 2027-05-10.\n\nCheck_out not needed but nights can be computed: check-out May 12th 2027 => nights = 2 (12-10). So nights = 2.\n\nGuests: \"2 people\" => 2.\n\nmax_price_per_night: $250 => 250.\n\nmonth: user asks about month? They mention May, but month field is \"the month the user asks about as a number\". They are specifying check-in month, not asking about month to visit. The spec: month the user asks about. They are not asking about best month, just giving dates. Probably month null. But they mention May, but that's part of date, not a query about month. I think month should be null because not asking about month. The field is for when they ask about a month (e.g., \"what's best month?\"). So null.\n\npreferences: none besides price, guests, dates. Could include maybe none. So [].\n\ntasks: they want hotels (find, book, price). So \"hotels\". Also maybe \"compare_sites\"? Not mentioned. So tasks = [\"hotels\"].\n\nout_of_scope: false.\n\nReturn JSON."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.221615443,
+   "prompt_tokens": 617,
+   "prompt_time": 0.16045236,
+   "completion_tokens": 379,
+   "completion_time": 0.779169384,
+   "total_tokens": 996,
+   "total_time": 0.939621744,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 295
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_5a93aea882",
+  "x_groq": {
+   "id": "req_01m94rv4k2e9tvbhgae4zyqwqr",
+   "seed": 326524748
+  },
+  "service_tier": "on_demand"
+ }
+}
