@@ -50,14 +50,15 @@ def search_hotels(check_in, nights, guests, max_price, month=None, count=80, ref
         params = {"hotel_key": hotel["hotel_key"], "chk_in": check_in, "chk_out": check_out,
                   "adults": guests, "rooms": 1, "currency": "USD"}
         rates = []
-        # After 5 failures in a row the service is treated as down: only the cache is read.
+        # After 3 failed live calls in a row the service is treated as down: only the cache is
+        # read for the remaining hotels, so a dead service costs seconds, not minutes.
         try:
-            data, meta = fetch_json(RATES_URL, params, refresh and failures < 5)
+            data, meta = fetch_json(RATES_URL, params, refresh, cache_only=failures >= 3)
             rates = data["result"].get("rates") or []
             metas.append(meta)
             row["retrieved_at"] = meta["retrieved_at"]
             row["source"] = meta["source"]
-            failures = failures + 1 if refresh and meta["source"] == "cache" else 0
+            failures = failures + 1 if meta.get("fallback") else 0
         except (requests.RequestException, ValueError, RuntimeError, KeyError) as err:
             failures += 1
             print(f"No price for {hotel['name']}: {err}")

@@ -83,7 +83,9 @@ def score_attractions(places, hotels, incidents):
 
 def score_neighbourhoods(places, hotels, incidents, budget):
     names = incidents.index
-    in_budget = hotels[hotels["cheapest_price"] <= budget]
+    # No budget given (e.g. "best places in March"): count every priced hotel, not none.
+    priced = hotels[hotels["cheapest_price"].notna()]
+    in_budget = priced[priced["cheapest_price"] <= budget] if budget else priced
     df = pd.DataFrame(index=names)
     df["attractions"] = places["neighbourhood"].value_counts().reindex(names, fill_value=0)
     df["avg_incidents"] = incidents.round(1)
