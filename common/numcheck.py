@@ -30,12 +30,18 @@ import re
 # "-12%" both describe the same value, and a dash is often a range or a hyphen, as in 2022-2024).
 NUMBER = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+)?(\.\d+)?(?![\w])")
 LIST_MARKER = re.compile(r"^\s*\d+[.)]\s+", flags=re.M)
+# Some models (gpt-oss-120b among them) group thousands with a no-break or thin space, or a
+# full-width comma, instead of a plain comma: "1\u202f044.3". Without this, "1" and "044.3" would
+# be read as two numbers and a correct summary rejected. Only these characters are joined, and
+# only when exactly three digits follow, so "2022 2023" or "5 100" with a normal space are untouched.
+GROUP_SEP = re.compile(r"(?<=\d)[\u00a0\u2007\u2009\u202f\uff0c](?=\d{3}(?!\d))")
 
 
 def _numbers_in_text(text):
     """All numbers in a piece of text, as (as_written, value, decimals)."""
     found = []
-    for m in NUMBER.finditer(text or ""):
+    text = GROUP_SEP.sub("", text or "")
+    for m in NUMBER.finditer(text):
         whole, frac = m.group(1), m.group(2)
         if not whole and not frac:
             continue
