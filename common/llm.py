@@ -29,6 +29,7 @@ reply comes back with finish_reason "length" and no content. When that happens w
 with a larger limit and less thinking (LONG_ANSWER below), and LAST_CALL records it.
 """
 import json
+import os
 import re
 import time
 
@@ -158,6 +159,11 @@ def _call_with_retries(provider, model, system, user, max_age_hours, long_answer
             return _call_once(provider, model, system, user, max_age_hours, long_answer)
         except cache.ServiceUnavailable as exc:   # HTTP error or no answer, and nothing cached
             last_error = exc
+            # Offline (cache only) and this request was never asked before: waiting cannot
+            # help, so fail at once instead of spending a minute on retries.
+            if os.environ.get("SAFESTAY_OFFLINE") == "1":
+                raise LLMError(f"{provider}: offline (cache only) and this request is not "
+                               "in the cache") from None
             if attempt < RETRIES:
                 time.sleep(wait)
                 wait *= 2
@@ -184,7 +190,9 @@ def chat(provider, model, system, user, max_age_hours=None):
         used_provider, used_model = provider, model
     except LLMError:
         # Ground rules: if Groq is unavailable, use a free OpenRouter model as a backup and say so.
-        if provider != "groq" or not config.has("OPENROUTER_API_KEY"):
+        # Not in offline mode: the backup would only hit the same empty cache.
+        if (provider != "groq" or not config.has("OPENROUTER_API_KEY")
+                or os.environ.get("SAFESTAY_OFFLINE") == "1"):
             raise
         used_provider, used_model = "openrouter", OPENROUTER_MODEL
         try:
