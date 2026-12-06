@@ -7,6 +7,7 @@ common.cache.cached_get once that is written.
 """
 import hashlib
 import json
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,27 +20,40 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "cache"
 OUTPUT_DIR = ROOT / "output"
 HEADERS = {"User-Agent": "SafeStay-CS4371-Group44"}
+# (connect, read) seconds. A slow or dead service must not hold up a search for minutes.
+TIMEOUT = (5, 20)
 _last_call = {}
 
 
-def fetch_json(url, params=None, refresh=False):
-    """Return (data, meta). Uses the cache unless refresh=True; falls back to the cache if a call fails."""
+def fetch_json(url, params=None, refresh=False, cache_only=False):
+    """Return (data, meta). Uses the cache unless refresh=True; falls back to the cache if a call fails.
+
+    The web app's sidebar switches work here too: SAFESTAY_OFFLINE=1 (or cache_only=True) answers
+    from the cache only, and SAFESTAY_FORCE_LIVE=xotelo forces live calls to hosts containing "xotelo".
+    """
     host = urlparse(url).netloc
+    offline = cache_only or os.environ.get("SAFESTAY_OFFLINE") == "1"
+    forced = [s for s in os.environ.get("SAFESTAY_FORCE_LIVE", "").split(",") if s.strip()]
+    if any(s.strip() in host for s in forced):
+        refresh = True
     key = hashlib.sha256(json.dumps([url, params], sort_keys=True).encode()).hexdigest()[:24]
     path = CACHE_DIR / host / f"{key}.json"
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
-    def from_cache():
-        return saved["data"], {"source": "cache", "retrieved_at": saved["retrieved_at"]}
+    def from_cache(fallback=False):
+        return saved["data"], {"source": "cache", "retrieved_at": saved["retrieved_at"],
+                               "fallback": fallback}
 
-    if saved and not refresh:
+    if saved and (not refresh or offline):
         return from_cache()
+    if offline:
+        raise RuntimeError(f"{host}: offline (cache only) and no cached response")
     try:
         wait = 1.1 - (time.time() - _last_call.get(host, 0))  # at least 1 s between calls
         if wait > 0:
             time.sleep(wait)
         _last_call[host] = time.time()
-        reply = requests.get(url, params=params, headers=HEADERS, timeout=90)
+        reply = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
         reply.raise_for_status()
         data = reply.json()
         if isinstance(data, dict) and data.get("error"):
@@ -47,7 +61,7 @@ def fetch_json(url, params=None, refresh=False):
     except (requests.RequestException, ValueError, RuntimeError) as err:
         if saved:
             print(f"WARNING: {host} failed ({err}). Using cached copy ({age(saved['retrieved_at'])} old).")
-            return from_cache()
+            return from_cache(fallback=True)
         raise
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path.parent.mkdir(parents=True, exist_ok=True)
