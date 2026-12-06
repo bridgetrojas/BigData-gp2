@@ -1,0 +1,59 @@
+{
+ "retrieved_at": "2026-12-05T04:21:38+00:00",
+ "service": "groq",
+ "method": "POST",
+ "url": "https://api.groq.com/openai/v1/chat/completions",
+ "params": {},
+ "request_body": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit."
+   },
+   {
+    "role": "user",
+    "content": "Month: January\nTop places (CSV):\nname,type,lat,lon,neighbourhood,has_wikipedia,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_price,score\nWWII Pacific War Memorial Hall,museum,37.793272,-122.4063714,Chinatown,True,155.3,41,The Mosser,77.0,0.85\nTransamerica Pyramid,attraction,37.7951663,-122.4027858,Chinatown,True,155.3,27,Grant Plaza Hotel,100.0,0.85\nGolden Gate Fortune Cookie Factory,attraction,37.795699,-122.407349,Chinatown,True,155.3,26,Grant Plaza Hotel,100.0,0.85\nCity Lights Booksellers,attraction,37.7976347,-122.4065733,Chinatown,True,155.3,19,Grant Plaza Hotel,100.0,0.85\nMarini Plaza,park,37.8004625,-122.4106512,Chinatown,True,155.3,12,Hilton San Francisco Financial District,162.0,0.85\nCalifornia Society of Pioneers Museum and Library,museum,37.7999996,-122.4596162,Presidio,True,9.0,0,,,0.8\nHouse of Air,theme_park,37.8049318,-122.468617,Presidio,True,9.0,0,,,0.8\nPresidio Tunnel Tops,park,37.8028951,-122.4562926,Presidio,True,9.0,0,,,0.8\nMarshall's Beach,attraction,37.8018486,-122.4800506,Presidio,True,9.0,0,,,0.8\nWalt Disney Family Museum,museum,37.8013693,-122.4587099,Presidio,True,9.0,0,,,0.8\n\nTop neighbourhoods (CSV):\nneighbourhood,attractions,avg_incidents,hotels_in_budget,median_price,score,has_hotel,first_year,last_year\nFinancial District/South Beach,49,523.0,4,162.0,0.546,True,2022,2024\nNob Hill,18,269.3,9,146.0,0.467,True,2022,2024\nTenderloin,18,1032.7,9,150.0,0.397,True,2022,2024\nSouth of Market,13,831.7,8,128.0,0.346,True,2022,2024\nChinatown,15,155.3,1,162.0,0.325,True,2022,2024\n"
+   }
+  ]
+ },
+ "status": 200,
+ "data": {
+  "id": "chatcmpl-7343dc8d-5ffb-46cb-add2-68c0703affa1",
+  "object": "chat.completion",
+  "created": 1796444498,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**January snapshot for travelers**\n\n- **Chinatown** hosts 15 attractions and sees an average of **155.3 reported incidents** for the month (2022\u20112024). The area offers 1 budget\u2011friendly hotel, with the cheapest stay at the Grant Plaza Hotel for **$100**. Highlights include the WWII Pacific War Memorial Hall (41 nearby hotels, cheapest at The Mosser for **$77**), the Transamerica Pyramid (27 nearby hotels) and the Golden Gate Fortune Cookie Factory (26 nearby hotels).\n\n- **Presidio** features 5 attractions and records an average of **9.0 reported incidents** for the month. While no budget hotels are listed within 1\u202fkm of the sites, the neighborhood\u2019s parks and museums\u2014such as the Presidio Tunnel Tops and the Walt Disney Family Museum\u2014are free to explore.\n\n- **Financial District/South Beach** contains 49 attractions and registers an average of **523.0 reported incidents** for the month. Four budget hotels are available, with a median price of **$162**; the Hilton San Francisco Financial District is the reference point for that price.\n\n- **Nob Hill** offers 18 attractions and sees an average of **269.3 reported incidents** for the month. Nine budget hotels are on the market, with a median nightly rate of **$146**.\n\n- **Tenderloin** also has 18 attractions and records the highest average of **1,032.7 reported incidents** for the month. Nine budget hotels are listed, with a median price of **$150**.\n\n- **South of Market** includes 13 attractions and reports an average of **831.7 reported incidents** for the month. Eight budget hotels are available, with a median price of **$128**.\n\n**Top places to consider visiting** (all in Chinatown):  \n1. WWII Pacific War Memorial Hall \u2013 41 hotels within 1\u202fkm, cheapest stay **$77**.  \n2. Transamerica Pyramid \u2013 27 hotels within 1\u202fkm.  \n3. Golden Gate Fortune Cookie Factory \u2013 26 hotels within 1\u202fkm.  \n\nThese numbers give a clear picture of activity levels, accommodation options, and price points across the five neighborhoods for January. Safe travels!",
+     "reasoning": "We need to write a short traveler-friendly summary using only the numbers in the data. Talk about 'reported incidents'; never call an area dangerous or safe. Cover all 5 neighbourhoods. Do not mention scores. Do not give overall ranges. Prices are US dollars. avg_incidents is for the whole neighbourhood that month, not for one attraction. Always call it the average reported incidents for that month over 2022-2024, never a total. Name at least 3 of the top places to visit.\n\nWe have data for January. Need to include numbers only from data. Use numbers like avg_incidents per neighbourhood, number of hotels within 1km for each attraction? Probably we can mention number of hotels within 1km for attractions. Use cheapest_price. Use number of attractions per neighbourhood. Use hotels_in_budget and median_price from top neighbourhoods.\n\nWe must not mention scores. Must not give overall ranges (like \"between X and Y\"?). So just give specific numbers.\n\nWe need to cover all 5 neighbourhoods: Chinatown, Presidio, Financial District/South Beach, Nob Hill, Tenderloin, South of Market. Actually top neighbourhoods list includes Financial District/South Beach, Nob Hill, Tenderloin, South of Market, Chinatown. That's 5. Presidio is not in top neighbourhoods list but appears in attractions list. We need to cover all 5 neighbourhoods, which are those top neighbourhoods. But also need to mention Presidio? The instruction: \"Cover all 5 neighbourhoods.\" The data includes 5 top neighbourhoods: Financial District/South Beach, Nob Hill, Tenderloin, South of Market, Chinatown. So we must mention each.\n\nWe need to name at least 3 top places to visit. From top places list, we can name WWII Pacific War Memorial Hall, Transamerica Pyramid, Golden Gate Fortune Cookie Factory, City Lights Booksellers, Marini Plaza, etc. Provide numbers like hotels within 1km, cheapest price.\n\nWe must use only numbers from data. So any numbers we mention must be present. For example, average reported incidents for Chinatown is 155.3, for Presidio 9.0, for Financial District/South Beach 523.0, Nob Hill 269.3, Tenderloin 1032.7, South of Market 831.7.\n\nWe can mention number of attractions per neighbourhood: Financial District/South Beach 49, Nob Hill 18, Tenderloin 18, South of Market 13, Chinatown 15.\n\nHotels in budget: Financial District 4, Nob Hill 9, Tenderloin 9, South of Market 8, Chinatown 1.\n\nMedian price: Financial District $162, Nob Hill $146, Tenderloin $150, South of Market $128, Chinatown $162.\n\nFor attractions: hotels within 1km numbers: WWII Pacific War Memorial Hall 41, Transamerica Pyramid 27, Golden Gate Fortune Cookie Factory 26, City Lights Booksellers 19, Marini Plaza 12. Cheapest hotel and price: The Mosser $77, Grant Plaza Hotel $100, Hilton San Francisco Financial District $162.\n\nWe must not mention scores. Also not give overall ranges. So we can give specific numbers.\n\nWrite short traveler-friendly summary. Use numbers only from data. Avoid calling area dangerous or safe. Use phrase \"average reported incidents for that month over 2022-2024\". Provide at least 3 top places.\n\nLet's craft.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.176320467,
+   "prompt_tokens": 789,
+   "prompt_time": 0.039662375,
+   "completion_tokens": 1178,
+   "completion_time": 2.4454642189999998,
+   "total_tokens": 1967,
+   "total_time": 2.485126594,
+   "completion_tokens_details": {
+    "reasoning_tokens": 708
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_02b0d31eca",
+  "x_groq": {
+   "id": "req_01m926z7mzez3vb3jbppndt8n8",
+   "seed": 327707361
+  },
+  "service_tier": "on_demand"
+ }
+}

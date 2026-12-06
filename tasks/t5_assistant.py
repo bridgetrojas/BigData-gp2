@@ -30,6 +30,7 @@ Design decisions (explain these in the report):
 """
 import calendar
 import json
+import os
 import re
 import time
 from datetime import date, datetime, timedelta
@@ -64,6 +65,7 @@ SF_NAMES = {"san francisco", "sf", "san fran", "san francisco, ca", "san francis
             "san francisco, california", "the city"}
 MAX_DAYS_AHEAD = 330          # Xotelo only prices dates that can still be booked (~11 months)
 MAX_ROWS_TO_LLM = 15
+HOTEL_COUNT = int(os.environ.get("SAFESTAY_HOTEL_COUNT", "30"))
 
 SOURCE_INCIDENTS = ("Reported incidents: SFPD Incident Reports (data.sf.gov, dataset wg3w-h783), "
                     "2022-2024, cleaned and summarised with Spark (Tasks 1 and 2).")
@@ -388,8 +390,11 @@ def get_best_months():
 
 def get_hotels(req):
     from tasks import t4_hotels
+    # The assistant prices HOTEL_COUNT hotels (Task 4's own output uses 80). Each new date costs
+    # one Xotelo call per hotel, 1 s apart, so fewer hotels keeps a first search near half a minute.
     df, meta = t4_hotels.search_hotels(req["check_in"], req["nights"], req["guests"],
-                                       req.get("max_price_per_night"), req["month"])
+                                       req.get("max_price_per_night") or 10_000, req["month"],
+                                       count=HOTEL_COUNT)
     return df, meta
 
 
@@ -606,7 +611,8 @@ def _nearby(hotels, in_budget, name_col, req):
 def _nearby_from_hotel(row, hotels, name_col, price):
     from tasks import t4_hotels
     key = _col(hotels, "hotel_key", "key")
-    near = t4_hotels.nearby(row[key] if key else row[name_col], radius_km=2)
+    # pass this search's prices, otherwise nearby() reads the saved Task 4 run (other dates)
+    near = t4_hotels.nearby(row[key] if key else row[name_col], radius_km=2, df=hotels)
     pc = _price_col(near)
     return str(row[name_col]), (near.sort_values(pc) if pc else near)
 

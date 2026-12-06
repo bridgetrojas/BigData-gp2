@@ -50,7 +50,7 @@ if "messages" not in st.session_state:
 with st.sidebar:
     st.header("SafeStay")
     st.caption(f"Trip planner for {config.CITY}, built on open city data.")
-    st.button("New conversation", on_click=new_conversation, type="primary", use_container_width=True)
+    st.button("New conversation", on_click=new_conversation, type="primary", width="stretch")
 
     st.subheader("Details collected so far")
     req = st.session_state.conv_state["request"]
@@ -64,7 +64,7 @@ with st.sidebar:
         "Preferences": ", ".join(req.get("preferences") or []) or "-",
     }
     st.dataframe(pd.DataFrame({"Field": shown.keys(), "Value": [str(v) for v in shown.values()]}),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
 
     st.subheader("Data mode")
     live = st.toggle("Live hotel prices", value=False,
@@ -76,7 +76,7 @@ with st.sidebar:
 
     st.subheader("Transcript")
     t_title = st.text_input("Title", placeholder="e.g. missing budget")
-    if st.button("Save transcript", use_container_width=True,
+    if st.button("Save transcript", width="stretch",
                  disabled=not st.session_state.messages):
         path = t5.save_transcript(st.session_state.messages, t_title or None)
         st.success(f"Appended to {path.relative_to(config.ROOT)}")
@@ -97,7 +97,7 @@ def show_message(m):
         st.markdown(md(m["content"]))
         for title, df in m.get("tables", []):
             st.caption(md(title))
-            st.dataframe(df, hide_index=True, use_container_width=True)
+            st.dataframe(df, hide_index=True, width="stretch")
         if m.get("sources"):
             st.caption("**Sources:** " + md(" • ".join(m["sources"])))
 
@@ -115,7 +115,8 @@ with chat_tab:
         user_msg = {"role": "user", "content": prompt}
         st.session_state.messages.append(user_msg)
         show_message(user_msg)
-        with st.spinner("Working on it..."):
+        with st.spinner("Working on it... (a hotel search for new dates fetches live prices "
+                        "and can take about a minute the first time)"):
             out = t5.respond(prompt, st.session_state.conv_state)
         st.session_state.conv_state = out["state"]
         reply = {"role": "assistant", "content": out["text"], "kind": out["kind"],
@@ -184,10 +185,10 @@ with map_tab:
 
     if attractions is not None:
         st.subheader(f"Top 10 places to visit in {month_name}")
-        st.dataframe(attractions.head(10), hide_index=True, use_container_width=True)
+        st.dataframe(attractions.head(10), hide_index=True, width="stretch")
     if hoods is not None:
         st.subheader(f"Top 5 neighbourhoods in {month_name}")
-        st.dataframe(hoods.head(5), hide_index=True, use_container_width=True)
+        st.dataframe(hoods.head(5), hide_index=True, width="stretch")
 
     st.caption("**Sources:** " + md(" • ".join(
         notes + [t5.SOURCE_OSM, t5.SOURCE_INCIDENTS, "Hotels: Task 4 (output/t4_hotels.csv)."])))
