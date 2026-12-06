@@ -439,6 +439,8 @@ Rules:
 - in_one_of_the_5_busiest_areas_this_month = false means the hotel is outside that month's 5 busiest areas, NOT that its area has no reported incidents. Every area has some reported incidents.
 - Say "reported incidents". Never call an area or hotel safe, unsafe, dangerous, rough or sketchy, and say nothing about the people who live there. Fewer reported incidents is not a guarantee of safety.
 - Hotel prices are nightly prices in US dollars from the booking sites named in the facts; mention when they were retrieved.
+- Do not comment on details the traveler did not give (dates, guests, budget); answer what was asked.
+- If the request has no max_price_per_night, hotels_in_budget counts every hotel with a price: call them "hotels with prices", not "budget hotels".
 - If a part of the request has no facts (listed under "unavailable"), say briefly that it is unavailable right now.
 - At most 180 words. Plain text or a short bullet list. Do not add a sources section; the app shows sources."""
 
@@ -456,6 +458,8 @@ def answer(req):
         "nights": req.get("nights"), "guests": req.get("guests"),
         "max_price_per_night": budget, "preferences": req.get("preferences") or [],
     }}
+    # Leave out details the user never gave, so the model does not list them as "missing".
+    facts["request"] = {k: v for k, v in facts["request"].items() if v not in (None, [])}
     tables, sources, unavailable = [], [], []
 
     def attempt(label, fn):
